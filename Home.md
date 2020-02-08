@@ -12,7 +12,7 @@ A **YAML Path** is a *human-friendly* means of identifying or searching for one 
 
 At its inception, the YAML Path project was created for two primary reasons:
 
-1. Standardize the most intuitive way to describe nodes in YAML and JSON data, and
+1. Standardize the most intuitive way to describe nodes -- the complex keys and values -- in YAML and JSON data, and
 2. Make trivial a means of *accessing* and *editing* YAML and JSON data, notably from the command-line.
 
 For the first objective, guidance was taken from sources like Puppet's Hiera engine and the W3C XPath standard.  For the second, considerable expertise in command-line and file parsing was applied toward implementing this YAML Path standard via as simple an API as possible.  This project also supplies reference command-line implementations of the API, enabling YAML Path consumers to try it out right away.
