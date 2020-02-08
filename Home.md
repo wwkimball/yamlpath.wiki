@@ -16,3 +16,7 @@ At its inception, the YAML Path project was created for two primary reasons:
 2. Make trivial a means of *accessing* and *editing* YAML and JSON data, notably from the command-line.
 
 For the first objective, guidance was taken from sources like Puppet's Hiera engine and the W3C XPath standard.  For the second, considerable expertise in command-line and file parsing was applied toward implementing this YAML Path standard via as simple an API as possible.  This project also supplies reference command-line implementations of the API, enabling YAML Path consumers to try it out right away.
+
+In other words, this project strives to allow users and other developers to **parse and edit** YAML, EYAML, JSON, and compatible data streams and files with as *little effort* as possible.  Sure, many people can write their own program to read such data but it takes a lot of code and intimate knowledge of the data to reliably zero-in on any particular piece of data; more so to affect changes to the data without corrupting it or crashing in the process.  This project abstracts away all of the boilerplate, the error-handling, and the guesswork of writing your own code to perform the same tasks while promoting an intuitive means of addressing the desired data elements.
+
+This project also adds advanced query capabilities not otherwise available from stock data parsers.
