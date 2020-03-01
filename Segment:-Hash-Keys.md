@@ -53,5 +53,5 @@ some_hash:
           key:
             -
             -
-            - value1
+            - value2
 ```
