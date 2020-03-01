@@ -1,0 +1,28 @@
+# Segment: Hash Keys
+
+When your YAML data contains a Hash data structure, use the Hash Keys as named identifiers to select them.  For example:
+
+```yaml
+some_hash_name:
+  child: value
+  child2: value2
+  childN: valueN
+```
+
+To select `value2` from this data, use this YAML Path:  `some_hash_name.child2` or `/some_hash_name/child2`.
+
+## Unlimited Depth
+
+No matter how deeply nested your Hash data is, YAML Path can find the data you need.  For example:
+
+```yaml
+a_hash:
+  with:
+    any:
+      depth:
+        of:
+          child:
+            nodes: some_value
+```
+
+To select `some_value` from this YAML data, use this YAML Path: `a_hash.with.any.depth.of.child.nodes` or `/a_hash/with/any/depth/of/child/nodes`
