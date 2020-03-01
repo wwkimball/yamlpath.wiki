@@ -14,7 +14,7 @@ Select the entire anchored hash, `anchored_hash`, via the name of its anchor:  `
 
 # Especially Useful for Anchor Lists
 
-This segment type is especially useful for selecting named anchor values from the typical `aliases:` list, commonly used in YAML files to define a unified location for any values that are used more than once elsewhere within the same YAML file.  For example:
+This segment type is especially useful for selecting named anchor values from the typical `aliases:` list, commonly used in YAML files to define a unified location for any scalar values that are used more than once elsewhere within the same YAML file.  For example:
 
 ```yaml
 aliases:
