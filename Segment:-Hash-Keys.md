@@ -55,3 +55,13 @@ some_hash:
             -
             - value2
 ```
+
+# Escape Symbols
+
+YAML Path recognizes the '\' symbol to ignore (escape) all special symbols -- including the '\' symbol, itself -- in Hash Key names so as to avoid triggering unwanted segment identification.  This can be used to avoid employing String demarcation symbols, though it may be more symbol utilization for key names with more than one special symbol.  Rewriting the (Demarcation Within Key Name)[#demarcation-within-key-names] examples with the escape symbol would yield these YAML Paths:
+
+* some_hash.a\.child\.with\.dotted\.key\.2
+* some_hash.a\.child\.with\.dotted\.key\.2
+* /some_hash/a.child.with.dotted.key.2
+
+Note the third example was unaffected because the `.` is not mistaken for a YAML Path segment separator when using forward-slash notation.  However, if the YAML data were to have a key named something like `key_with/forward/slashes/in_its_name`, and you wanted to use forward-slash notation anyway, you'd have to escape those forward-slashes like this:  `key_with\/forward\/slashes\/in_its_name`.
