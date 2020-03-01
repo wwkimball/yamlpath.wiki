@@ -1,4 +1,4 @@
-# Segment: Array Element Selection
+# Segment: Array Elements
 
 When your YAML data contains an array, select an element via its 0-based element index.  There are two forms of this type of segment selector:
 
