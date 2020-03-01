@@ -17,7 +17,7 @@ For example:
 
 Select `elementN` using this YAML Path:  `[4]` or `/4`
 
-# Named arrays:
+# Named Arrays
 
 YAML Path enables selecting elements of named arrays, like:
 
