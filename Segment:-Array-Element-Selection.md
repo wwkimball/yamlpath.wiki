@@ -1,6 +1,11 @@
 # Segment: Array Element Selection
 
-When your YAML data contains an array, select an element via its 0-based element index.  For example:
+When your YAML data contains an array, select an element via its 0-based element index.  There are two forms of this type of segment selector:
+
+* When using dot notation, an element selector is the element index number wrapped in square brackets:  `[0]`
+* When using forward-slash notation, an element selector is the bare element index number:  `/0`
+
+For example:
 
 ```yaml
 - element0
