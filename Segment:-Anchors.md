@@ -1,5 +1,3 @@
-# Segment: Anchors
-
 When your YAML data contains Anchors, you can select them by their unique name.  For example:
 
 ```yaml
@@ -14,9 +12,9 @@ another_anchored_hash: &anchor2
 
 Select the entire anchored hash, `anchored_hash`, via the name of its anchor:  `&anchor1` or `/&anchor1`
 
-## Especially Useful for Anchor Tables
+# Especially Useful for Anchor Lists
 
-This segment type is especially useful for selecting named anchor values from the typical `aliases:` array, commonly used in YAML files to define a lookup table of anchors.  For example:
+This segment type is especially useful for selecting named anchor values from the typical `aliases:` list, commonly used in YAML files to define a unified location for any values that are used more than once elsewhere within the same YAML file.  For example:
 
 ```yaml
 aliases:
