@@ -25,7 +25,7 @@ a_hash:
 
 To select `some_value` from this YAML data, use this YAML Path: `a_hash.with.any.depth.of.child.nodes` or `/a_hash/with/any/depth/of/child/nodes`
 
-# Demarcation Within Key Name
+# Demarcation For Key Names
 
 Users may sometimes encounter YAML with weird characters within key names.  For example, a user may prefer to use dot-notation for YAML Paths but suddenly encounter Hash keys with dots in their names.  YAML Path solves this situation by permitting String demarcation symbols in key names.
 
@@ -58,7 +58,7 @@ some_hash:
 
 # Escape Symbols
 
-YAML Path recognizes the '\' symbol to ignore (escape) all special symbols -- including the '\' symbol, itself -- in Hash Key names so as to avoid triggering unwanted segment identification.  This can be used to avoid employing String demarcation symbols, though it may be more symbol utilization for key names with more than one special symbol.  Rewriting the [Demarcation Within Key Name](#demarcation-within-key-names) examples with the escape symbol would yield these YAML Paths:
+YAML Path recognizes the '\' symbol to ignore (escape) all special symbols -- including the '\' symbol, itself -- in Hash Key names so as to avoid triggering unwanted segment identification.  This can be used to avoid employing String demarcation symbols, though it may be more symbol utilization for key names with more than one special symbol.  Rewriting the [Demarcation For Key Names](#demarcation-for-key-names) examples with the escape symbol would yield these YAML Paths:
 
 * some_hash.a\.child\.with\.dotted\.key\.2
 * some_hash.a\.child\.with\.dotted\.key\.2
