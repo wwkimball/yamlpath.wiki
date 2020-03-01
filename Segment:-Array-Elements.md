@@ -17,6 +17,20 @@ For example:
 
 Select `elementN` using this YAML Path:  `[4]` or `/4`
 
+# Named arrays:
+
+YAML Path enables selecting elements of named arrays, like:
+
+```yaml
+some_array:
+  - element1
+  - element2
+  - element...
+  - elementN
+```
+
+To select `elementN` from this array, simply employ the array's name as a prefix for the element index:  `some_array[3]` or `/some_array/3`
+
 # Unlimited Depth
 
 No matter how deeply nested your data is, YAML Path can find the data you need.  For example:
