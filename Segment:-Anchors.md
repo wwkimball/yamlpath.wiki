@@ -24,4 +24,4 @@ aliases:
   - &anchorD 5280
 ```
 
-You could select the value, `Another value`, by using its array element index -- if you knew it -- or more simply by its known anchor name, like so:  `aliases[&anchorB]` or `/aliases/&anchorB`.
+You could select the value, `Another value`, by using its array element index -- if you knew it -- or more simply by its known anchor name, like so:  `aliases[&anchorB]` or `/aliases/&anchorB`.  Please note that the `&` symbol is required to indicate an anchor name.
