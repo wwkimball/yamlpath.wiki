@@ -5,6 +5,8 @@ When your YAML data contains an array, select an element via its 0-based element
 * When using dot notation, an element selector is the element index number wrapped in square brackets:  `[0]`
 * When using forward-slash notation, an element selector is the bare element index number:  `/0`
 
+A third form of this selector is available when using dot-notation but it is a less precise, implicit selection.  It is identical to a Hash Key selection in that you can use the bare array element index, like:  `0`.  While this will work, the alternative syntax is usually preferred for its precision.
+
 For example:
 
 ```yaml
