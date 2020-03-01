@@ -36,8 +36,22 @@ some_hash:
   a.child.with.dotted.key.N: valueN
 ```
 
-When you want to access `value1`, YAML Path permits these forms (note that forward-slash notation obviates the need for String demarcation on these particular dotted keys):
+When you want to access `value2`, YAML Path permits these forms (note that forward-slash notation obviates the need for String demarcation on these particular dotted keys):
 
 * some_hash."a.child.with.dotted.key.2"
 * some_hash.'a.child.with.dotted.key.2'
 * /some_hash/a.child.with.dotted.key.2
+
+For the same key, if you forget to demarcate it properly, YAML Path will expect the YAML data to be structured like this:
+
+```yaml
+some_hash:
+  a:
+    child:
+      with:
+        dotted:
+          key:
+            -
+            -
+            - value1
+```
