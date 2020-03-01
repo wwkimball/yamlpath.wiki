@@ -1,5 +1,3 @@
-# Segment: Array Elements
-
 When your YAML data contains an array, select an element via its 0-based element index.  There are two forms of this type of segment selector:
 
 * When using dot notation, an element selector is the element index number wrapped in square brackets:  `[0]`
@@ -19,7 +17,7 @@ For example:
 
 Select `elementN` using this YAML Path:  `[4]` or `/4`
 
-## Unlimited Depth
+# Unlimited Depth
 
 No matter how deeply nested your data is, YAML Path can find the data you need.  For example:
 
