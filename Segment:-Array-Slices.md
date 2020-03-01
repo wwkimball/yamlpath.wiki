@@ -18,3 +18,5 @@ To select elements 2 through 4, you can use any of these forms:
 * `[2:-2]`
 * `[-5:-2]`
 * `[-5:5]`
+
+The `[]` pair is always required, even when using forward-slash notation.
