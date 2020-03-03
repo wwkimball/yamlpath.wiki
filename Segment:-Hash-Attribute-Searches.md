@@ -4,6 +4,14 @@ One of the more powerful YAML Path segment types, Hash attribute searches enable
 * Search the value of a named attribute
 * Search the Hash's key names
 
+The general form of a search is `KEY[ATTRIBUTE OPERATOR TERM]` with white-space being optional, where:
+
+* `KEY` is the name of the Hash to search; leave empty for searching the document root.
+* `[` and `]` are both required.
+* `ATTRIBUTE` is the name of the Hash's immediate child key (or one child key of each Hash in an Array of Hashes) to search values of, or `.` to search the names of those keys.
+* `OPERATOR` is one of the [Supported Search Operators](#supported-search-operators) listed below.
+* `TERM` is the value to seek.
+
 # Supported Search Operators
 
 The following search operators are supported in all Hash attribute searches:
