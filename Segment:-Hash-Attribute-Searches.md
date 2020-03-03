@@ -10,7 +10,7 @@ The general form of a search is `KEY[ATTRIBUTE OPERATOR TERM]` with white-space 
 * `[` and `]` are both required.
 * `ATTRIBUTE` is the name of the Hash's immediate child key (or one child key of each Hash in an Array of Hashes) to search values of, or `.` to search the names of those keys.
 * `OPERATOR` is one of the [Supported Search Operators](#supported-search-operators) listed below.
-* `TERM` is the value to seek.  If the term contains white-space, it must use String demarcation (`'` or `"`).  If the term is a Regular Expression, it must use any non-white-space demarcation symbol.
+* `TERM` is the value to seek.  If the term contains white-space, it must use String demarcation (`'` or `"`).  If the term is a Regular Expression, it must use any non-white-space demarcation symbol.  Escape symbols (`\`) are permitted within String values but not Regular Expressions.
 
 # Supported Search Operators
 
