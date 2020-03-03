@@ -4,6 +4,21 @@ One of the more powerful YAML Path segment types, Hash attribute searches enable
 * Search the value of a named attribute
 * Search the Hash's key names
 
+# Supported Search Operators
+
+The following search operators are supported in all Hash attribute searches:
+
+* `=` (or `==`):  tests for identical values.
+* `<`: returns results less than a test value.
+* `>`: returns results greater than a test value.
+* `<=`: returns results less than or equal to a test value.
+* `>=`: returns results greater than or equal to a test value.
+* `^`: returns results which start with a given term.
+* `$`: returns results which end with a given term.
+* `%`: returns results which contain a given term.
+* `~`: returns results which match a Regular Expression.  For this special operator, the next non-white-space character becomes the Regular Expression demarcation symbol, marking both the start and end of the expression.  While the most popular symbol is the `/`, virtually any symbol can be used.
+* `!`: inverts the search.  This special symbol can appear anywhere before the search operand, though it is most often placed immediately before the operator it inverts.  Double-inversion is meaningless -- most likely a composition error -- so it is deliberately trapped and will generate an exception.
+
 # Searching an Array of Hashes
 
 ```yaml
