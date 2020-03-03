@@ -1,4 +1,4 @@
-One of YAML Path's more novel capabilities, it can return the value of one key from each Hash in an Array of Hashes.  This is expressed by indicating the desired sub key name from the parent Hash, omitting an element reference.  For example:
+One of YAML Path's more novel capabilities, it can return the value of one key from each Hash in an Array of Hashes.  Called a "pass-through" selection, this is expressed by indicating the desired sub key name from the parent Hash, omitting an element reference.  For example:
 
 ```
 warriors:
