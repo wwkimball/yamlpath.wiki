@@ -121,3 +121,27 @@ But we still end up with 3 separate answers.  In order to produce just one answe
 Now, what if the user is required to eliminate any steps from the "happy path" which have been disabled?  The data provides unique identifiers for each step along with an Array of disabled identifiers.  We can use subtraction to remove elements of one Collector from its predecessor result.  While we won't be able to return the remaining actions from the sample data (a more elaborate data set would use Anchored Hashes to replicate the steps being used in more than one place), we can still produce a set of permissible step identifiers.
 
 All step identifiers of the "happy path" can be known by using addition:  `(/standard[.!='']/id) + (/change/id)`.  All disabled identifiers can be known with a single [Hash Keys](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys) query because it is already an Array:  `/disabled_ids`.  In order to subtract the disabled identifiers from the collected "happy path" identifiers, all must be in Collectors, so we just need to wrap the disabled identifiers `(/disabled_ids)` and apply math:  `(/standard[.!='']/id) + (/change/id) - (/disabled_ids)` produces the expected result, `[0, 1, 2, 4]`.
+
+# Order of Operations
+
+Collector math is performed from left-to-right.  However, you can override this behavior by wrapping sets of Collectors within other Collectors.  For example:
+
+```
+list1:
+  - a
+  - b
+  - c
+list2:
+  - d
+  - e
+  - f
+exclude:
+  - c
+  - d
+```
+
+`(/list1) + (/list2)` produces `[a, b, c, d, e, f]`
+`(/list1) - (/exclude)` produces `[a, b]`
+`(/list2) - (/exclude)` produces `[e, f]`
+`(/list1) + (/list2) - (/exclude)` produces `[a, b, e, f]`
+`(/list1) + ((/list2) - (/exclude))` produces `[a, b, c, e, f]`
