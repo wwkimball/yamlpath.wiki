@@ -99,3 +99,11 @@ YAML Path also enables searching a Hash's keys rather than their values.  Simply
 0.095
 0.355
 ```
+
+Bonus:  How might you determine why the patient whose contrast CT scan visited the hospital with abdominal discomfort?  You could use a tool like yaml-paths, like so:
+
+```
+# Find results with a greater than 1 in 3 probability:
+$ yaml-paths --search='>0.33' --values contrast_ct.yaml 
+contrast_ct.small_bowel_obstruction: 0.355
+```
