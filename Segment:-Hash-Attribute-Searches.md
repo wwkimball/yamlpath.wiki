@@ -73,7 +73,7 @@ car:
   year: 1994
 ```
 
-Perhaps more useful for validation purposes, YAML Path enables searching a named attribute of a Hash against a condition.  Using the `car` data above, a user might wish to validate that the "object" result is expected by comparing one of its attribute against a known condition.  For example:
+Perhaps more useful for validation purposes, YAML Path enables searching a named attribute of a Hash against a condition.  Using the `car` data above, a user might wish to validate that the "object" result is expected by comparing one of its attributes against a known condition.  For example:
 
 * Does the result contain a `car` made after 1970?  `car[year > 1970]` returns `1994`; getting the value at all indicates the result is valid.
 * Is the `car` a Ford?  `car[make = Ford]` returns nothing; getting no result from the query indicates the object does not match the expectation.
