@@ -1,33 +1,10 @@
-One of the more powerful YAML Path segment types, Hash attribute searches enable users to select from a Hash's immediate children only those which match some criteria.  This includes searching attributes of an array of hashes.  There are three forms of this search:
+One of the more powerful YAML Path segment types, Hash attribute searches enable users to select from a Hash's immediate children only those which match some criteria.  This includes searching attributes of an Array of Hashes.  There are three forms of this search:
 
 * Search the value of a named attribute in each element of an array-of-hashes
 * Search the value of a named attribute
 * Search the Hash's key names
 
-The general form of a search is `KEY[ATTRIBUTE OPERATOR TERM]` with white-space being optional, where:
-
-* `KEY` is the name of the Hash to search; leave empty for searching the document root.
-* `[` and `]` are both required.
-* `ATTRIBUTE` is the name of the Hash's immediate child key (or one child key of each Hash in an Array of Hashes) to search values of, or `.` to search the names of those keys.
-* `OPERATOR` is one of the [Supported Search Operators](#supported-search-operators) listed below.
-* `TERM` is the value to seek.  If the term contains white-space, it must use String demarcation (`'` or `"`).  If the term is a Regular Expression, it must use any non-white-space demarcation symbol.  Escape symbols (`\`) are permitted within String values but become a literal part of Regular Expressions rather than an escape symbol.
-
-# Supported Search Operators
-
-The following search operators are supported in all Hash attribute searches:
-
-* `=` (or `==`):  tests for identical values.
-* `<`: returns results less than a test value.
-* `>`: returns results greater than a test value.
-* `<=`: returns results less than or equal to a test value.
-* `>=`: returns results greater than or equal to a test value.
-* `^`: returns results which start with a given term.
-* `$`: returns results which end with a given term.
-* `%`: returns results which contain a given term.
-* `=~`: returns results which match a Regular Expression.  For this special operator, the next non-white-space character becomes the Regular Expression demarcation symbol, marking both the start and end of the expression.  While the most popular symbol is the `/`, virtually any symbol can be used provided the symbol does not appear within the expression.  Note that within the regular expression, escape symbols are not possible and will instead become a literal part of the expression.
-* `!`: inverts the search.  This special symbol can appear anywhere before the search operand, though it is most often placed immediately before the operator it inverts.  Double-inversion is meaningless -- most likely a composition error -- so it is deliberately trapped and will generate an exception.
-
-Non-demarcated white-space symbols are removed from search expressions.  When the test value must contain white-space characters, demarcate the test value as any String using `'` or `"` pairs: `hash[attribute = "string with spaces"]`.
+Along with the examples below, see [Search Expressions](https://github.com/wwkimball/yamlpath/wiki/Search-Expressions) for details of how to express Hash Attribute Searches.
 
 # Searching an Array of Hashes
 
