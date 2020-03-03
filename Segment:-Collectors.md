@@ -128,20 +128,20 @@ Collector math is performed from left-to-right.  However, you can override this 
 
 ```
 list1:
-  - a
-  - b
-  - c
+  - 1
+  - 2
+  - 3
 list2:
-  - d
-  - e
-  - f
+  - 4
+  - 5
+  - 6
 exclude:
-  - c
-  - d
+  - 3
+  - 4
 ```
 
-`(/list1) + (/list2)` produces `[a, b, c, d, e, f]`
-`(/list1) - (/exclude)` produces `[a, b]`
-`(/list2) - (/exclude)` produces `[e, f]`
-`(/list1) + (/list2) - (/exclude)` produces `[a, b, e, f]`
-`(/list1) + ((/list2) - (/exclude))` produces `[a, b, c, e, f]`
+* `(/list1) + (/list2)` produces `[1, 2, 3, 4, 5, 6]`
+* `(/list1) - (/exclude)` produces `[1, 2]`
+* `(/list2) - (/exclude)` produces `[5, 6]`
+* `(/list1) + (/list2) - (/exclude)` produces `[1, 2, 5, 6]`
+* `(/list1) + ((/list2) - (/exclude))` produces `[1, 2, 3, 5, 6]`
