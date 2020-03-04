@@ -1,4 +1,4 @@
-A YAML Path is comprised of segments.  Each segment indicates part of the navigation instructions through the source data.  Some segments select a single precise node while others are capable of selecting more than one.  Most segment types move the internal pointer through the source data, adjusting the basis for the next segment.  YAML Path understands these segment types:
+A YAML Path is comprised of segments.  Each segment indicates part of the navigation instructions through the source data.  Some segment types select a single precise node while others are capable of selecting more than one.  Most segment types move the internal pointer through the source data, adjusting the basis for the next segment.  YAML Path understands these segment types:
 
 * [Anchors](https://github.com/wwkimball/yamlpath/wiki/Segment:-Anchors)
 * [Array Elements](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Elements)
