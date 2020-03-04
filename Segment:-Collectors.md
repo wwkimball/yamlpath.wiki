@@ -144,4 +144,7 @@ exclude:
 * `(/list1) - (/exclude)` produces `[1, 2]`
 * `(/list2) - (/exclude)` produces `[5, 6]`
 * `(/list1) + (/list2) - (/exclude)` produces `[1, 2, 5, 6]`
+* `((/list1) - (/exclude)) + (/list2)` produces `[1, 2, 4, 5, 6]`
 * `(/list1) + ((/list2) - (/exclude))` produces `[1, 2, 3, 5, 6]`
+
+Only Collectors can be used in Collector Math.  You cannot, for example, execute a YAML Paths like `/list1 - /exclude` or `(/list1) - /exclude`.
