@@ -28,3 +28,9 @@ The following search operators are supported in all Hash attribute searches:
 * `!`: inverts the search.  This special symbol can appear anywhere before the search operand, though it is most often placed immediately before the operator it inverts.  Double-inversion is meaningless -- most likely a composition error -- so it is deliberately trapped and will generate an exception.
 
 Non-demarcated white-space symbols are removed from search expressions.  When the test value must contain white-space characters, demarcate the test value as any String using `'` or `"` pairs: `hash[attribute = "string with spaces"]`.
+
+# Useful Search Tricks
+
+Here are some search expressions which may be especially useful to some needs.
+
+* When searching through nested Hash structures, you can use `[.!='']` to select every child of the present Hash.  It translates to, "select each value for which the name of its key is not empty".
