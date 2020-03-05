@@ -12,7 +12,7 @@ This project strives to allow users and other developers to **parse and edit** Y
 
 ## What is a YAML Path?
 
-A **YAML Path** is a *human-friendly* means of identifying or searching for one *or more* nodes within [YAML](https://yaml.org/), [EYAML](https://github.com/voxpupuli/hiera-eyaml), or compatible data structures like [JSON](https://www.json.org/) using intuitive [path segment notation](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path).  The core idea here is to make it *easy* to find or change the data users need from the command-line, other text input, or Python API.  In fact, multiple representations of YAML Paths are supported, enabling users to express paths in whatever way is most intuitive to them.
+Expressed using [standardized, intuitive path segment notation](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path), a **YAML Path** is a *human-friendly* means of identifying or searching for one *or more* nodes within [YAML](https://yaml.org/), [EYAML](https://github.com/voxpupuli/hiera-eyaml), or compatible data structures like [JSON](https://www.json.org/).  The core idea here is to make it *easy* to find or change the data users need from the command-line, other text input, or Python API.  In fact, multiple representations of YAML Paths are supported, enabling users to express paths in whatever way is most intuitive to them.
 
 > **Wait... did you say JSON**?  Yes; any valid JSON is also valid YAML, so YAML Paths also work perfectly well against JSON data.
 
