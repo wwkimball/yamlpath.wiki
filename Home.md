@@ -21,7 +21,7 @@ A **YAML Path** is a *human-friendly* means of identifying or searching for one 
 When everyone follows the same standard, everything "just works" and users can context-switch from one tool to another without encountering syntax differences for the same conceptual needs.  The YAML Path standard was developed based on a study of other popular technologies which employ complex data navigation capabilities.  Two were selected:
 
 * [Puppet's Hiera](https://puppet.com/docs/puppet/latest/hiera_automatic.html#hiera_dotted_notation):  dotted notation for accessing "key.subkey" nodes, string demarcation for embedded path delimiters, and path delimiter escaping
-* [W3C's XPath](https://www.w3.org/TR/xpath/all/):  forward-slash notation for accessing nodes and square-bracket notation for search expressions
+* [W3C's XPath](https://www.w3.org/TR/xpath/all/):  forward-slash notation for accessing "/key/subkey" nodes and square-bracket notation for search expressions
 
 Not every YAML/Compatible parsing or editing tool can do everything.  Users will eventually need to employ more than one such tool.  Some tools will even die off, forcing users to transition to its replacement.  Adopting the YAML Path standard specifically helps users enjoy predictable outcomes when transitioning from one YAML/Compatible tool to another.
 
