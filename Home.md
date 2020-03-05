@@ -5,8 +5,8 @@
 The YAML Path project provides three things:
 
 1. A [standard](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path) which defines intuitive, command-line friendly syntax for interacting with complex YAML and compatible (JSON, EYAML, etc.) data.
-2. A rich set of trivial (light-weight and cross-platform) command-line tools (CLI) for reading and editing YAML and compatible (JSON, EYAML, etc.) data via YAML Paths.
-3. A reusable Python library designed with a simple API which enables other projects to employ YAML Paths.
+2. A [rich set of trivial (light-weight and cross-platform) command-line tools (CLI)](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools) for reading and editing YAML and compatible (JSON, EYAML, etc.) data via YAML Paths.
+3. A [reusable Python library](https://github.com/wwkimball/yamlpath/wiki/Python-Library) designed with a simple API which enables other projects to employ YAML Paths.
 
 This project strives to allow users and other developers to **parse and edit** YAML, EYAML, JSON, and compatible data streams and files with as *little effort* and maximum compatibility as possible.  It also provides for advanced query capabilities not otherwise available from most other data parsers.
 
