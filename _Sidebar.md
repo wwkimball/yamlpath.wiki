@@ -2,4 +2,5 @@
 * [Segments of a YAML Path](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path)
 * [Search Expressions](https://github.com/wwkimball/yamlpath/wiki/Search-Expressions)
 * [Command-Line (CLI) Tools](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools)
+* [Python Library](https://github.com/wwkimball/yamlpath/wiki/Python-Library)
 * [README File](https://github.com/wwkimball/yamlpath/blob/master/README.md)
