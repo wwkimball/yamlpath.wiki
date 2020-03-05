@@ -5,7 +5,7 @@
 The YAML Path project provides three things:
 
 1. A standard which defines intuitive, command-line friendly syntax for interacting with complex YAML/Compatible data.
-2. A set of trivial (light-weight and cross-platform) command-line tools for reading and editing YAML/Compatible data.
+2. A rich set of trivial (light-weight and cross-platform) command-line tools (CLI) for reading and editing YAML/Compatible data.
 3. Reusable Python libraries designed with a simple API to easily enable other projects to employ YAML Paths.
 
 ## What is a YAML Path?
