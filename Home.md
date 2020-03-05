@@ -2,7 +2,7 @@
 
 [The README file](https://github.com/wwkimball/yamlpath/blob/master/README.md) touches on all of the major aspects of this YAML Path project.  This Wiki provides a deeper dive into some of them.
 
-The YAML Path project provides three things:
+The YAML Path project provides:
 
 1. A [standard](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path) which defines intuitive, command-line friendly syntax for interacting with complex YAML and compatible (JSON, EYAML, etc.) data.
 2. A [rich set of trivial (light-weight and cross-platform) command-line tools (CLI)](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools) for reading and editing YAML and compatible (JSON, EYAML, etc.) data via YAML Paths.
