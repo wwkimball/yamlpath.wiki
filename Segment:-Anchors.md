@@ -10,7 +10,7 @@ another_anchored_hash: &anchor2
   own: children
 ```
 
-Select the entire anchored hash, `anchored_hash`, via the name of its anchor:  `&anchor1` or `/&anchor1`
+Select the entire anchored hash, `anchored_hash`, via the name of its anchor:  `&anchor1` or `/&anchor1`  Note that Anchors are identified via the required `&` symbol.
 
 # Especially Useful for Anchor Lists
 
@@ -24,4 +24,4 @@ aliases:
   - &anchorD 5280
 ```
 
-You could select the value, `Another value`, by using its array element index -- if you knew it -- or more simply by its known anchor name, like so:  `aliases[&anchorB]` or `/aliases/&anchorB`.  Please note that the `&` symbol is required to indicate an anchor name.
+You could select the value, `Another value`, by using its array element index -- if you knew it -- or more simply by its known anchor name, like so:  `aliases[&anchorB]` or `/aliases/&anchorB`.  Please note that the `&` symbol is always required to indicate an Anchor name.  When selecting an Anchor from a list, the `[]` pair is also required.
