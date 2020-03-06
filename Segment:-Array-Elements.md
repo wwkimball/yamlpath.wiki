@@ -1,9 +1,9 @@
-When your YAML data contains an array, select an element via its 0-based element index.  There are two forms of this type of segment selector:
+When your YAML data contains an Array, select an element via its 0-based index.  There are two forms of this type of segment selector:
 
-* When using dot notation, an element selector is the element index number wrapped in square brackets:  `[0]`
+* When using dotted notation, an element selector is the element index number wrapped in square brackets:  `[0]`
 * When using forward-slash notation, an element selector is the bare element index number:  `/0`
 
-A third form of this selector is available when using dot-notation but it is a less precise, implicit selection.  It is identical to a Hash Key selection in that you can use the bare array element index, like:  `0`.  While this will work, the alternative syntax is usually preferred for its precision.
+A third form of this selector is available when using dotted notation but it is a less precise, implicit selection.  It is identical to a Hash Key selection in that you can use the bare Array element index, like:  `0`.  While this will work, the alternative syntax is usually preferred for its explicit precision.
 
 For example:
 
@@ -29,7 +29,7 @@ some_array:
   - elementN
 ```
 
-To select `elementN` from this array, simply employ the array's name as a prefix for the element index:  `some_array[3]` or `/some_array/3`
+To select `elementN` from this Array, simply employ the Array's name as a prefix for the element index:  `some_array[3]` or `/some_array/3`
 
 # Unlimited Depth
 
