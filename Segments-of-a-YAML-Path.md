@@ -32,7 +32,7 @@ To navigate to `element1` of the `array_values` key within the complex `hash` da
 
 1. `hash`:  A [Hash Key](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys); in this case the data root is itself a Hash data structure with `hash` being one of its top-most keys.
 2. `array_values`:  Another [Hash Key](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys); in this case it is a child key of the parent `hash`.
-3. `[1]`:  An [Array Element Index](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Elements); in this case selecting the *second* element of the array, because Arrays use 0-based indexing (the *first* element of every array it always at index 0).
+3. `[1]`:  An [Array Element Index](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Elements); in this case selecting the *second* element of the array, because Arrays use 0-based indexing (the *first* element of every array is always at index 0).
 
 How would you select an `array_of_hashes` entity with the phrase `else` in its `name`?  Along with deterministic selection, YAML Path also provides for searching capabilities, which can return 0 or more results.  Using a [Hash Attribute Search](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Attribute-Searches) segment, you could write:  `hash.array_of_hashes[name % else]` and get back the entire matching child Hash, `{"id": 1, "name": "something else"}`.
 
