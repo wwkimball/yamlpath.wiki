@@ -471,3 +471,75 @@ Of note:
 1. `--query="/publications/books/'A Novel'"` now has `glossy` and `serial_number` attributes.
 1. `--query="/publications/books/'A Tech Manual'"` also now has both `glossy` and `serial_number` attributes but lost its `author` attribute.
 1. All other answers are identical.
+
+### Rename Conflicting Hash Anchors
+
+In most -- but certainly not all -- cases, this is the best Anchor conflict resolution option.  It wholly preserves every Anchored Hash and their Aliases, fully preserving the crucial data from all merged documents.  When setting `--anchors=rename` or `-a rename`, a more useful document is generated for this example use-case:
+
+```yaml
+---
+publication_defaults: &pubdefs
+  publisher: UNKNOWN
+  publication_year: UNKNOWN
+book_defaults: &defaults
+  author: UNKNOWN
+magazine_defaults: &defaults_1
+  glossy: false
+  serial_number: UNKNOWN
+publications:
+  books:
+    'A Novel':
+      <<: [*pubdefs, *defaults]
+      author: John Doe
+      publisher: Books-R-Us
+    'A Tech Manual':
+      <<: [*pubdefs, *defaults]
+      publication_year: 1998
+      contributing_authors:
+        - Jane Doe
+        - Billy Bob Joe Frank
+  magazines:
+    'Video Games Today':
+      <<: [*pubdefs, *defaults_1]
+      glossy: true
+      publication_year: 1994
+      serial_number: 7
+    'Bigger Trucks':
+      <<: [*pubdefs, *defaults_1]
+      publication_year: 2020
+```
+
+The Anchor conflict was resolved by renaming the conflicting Anchor from the RHS document to `&defaults_1`.  At this point, no data was lost and the original queries return the same results from the two original documents excepting that we must use the new Anchor name to find the new definition of `magazine_defaults` by its Anchor name.  [NOTE:  We could just search for `/magazine_defaults` to find it but if we *had* to search by its Anchor name, it will have changed in the merged document.]  The original queries against the merged document now return the original data:
+
+```shell
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query='/&pubdefs' -
+{"publisher": "UNKNOWN", "publication_year": "UNKNOWN"}
+
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query='/&defaults' -
+{"author": "UNKNOWN"}
+
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query='/&defaults_1' -
+{"glossy": false, "serial_number": "UNKNOWN"}
+
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/books/'A Novel'" -
+{"author": "John Doe", "publisher": "Books-R-Us", "publication_year": "UNKNOWN"}
+
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/books/'A Tech Manual'" -
+{"publication_year": 1998, "contributing_authors": ["Jane Doe", "Billy Bob Joe Frank"], "publisher": "UNKNOWN", "author": "UNKNOWN"}
+
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/magazines/'Video Games Today'" -
+{"glossy": true, "publication_year": 1994, "serial_number": 7, "publisher": "UNKNOWN"}
+
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/magazines/'Bigger Trucks'" -
+{"publication_year": 2020, "publisher": "UNKNOWN", "glossy": false, "serial_number": "UNKNOWN"}
+```
+
+With a now-complete data-set, we could run some more interesting queries, like:
+
+```shell
+# Identify all KNOWN Publication Years in ALL of the publications:
+yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/[.!='']/[.!='']/[publication_year!=UNKNOWN]" -
+1998
+1994
+2020
+```
