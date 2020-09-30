@@ -83,6 +83,8 @@ rhs_exclusive:
   - true
 ```
 
+Notice that only the `rhs_exclusive` Array in **RHS.yaml** was retained from the RHS document.
+
 ## Overwrite LHS Arrays
 
 Should you need to completely overwrite preexisting Array elements in the LHS document, retaining only LHS Arrays with no Arrays in the RHS document at the same locations, use `--arrays=right` or `-A right`.  Doing so produces this result from the example documents:
@@ -100,6 +102,8 @@ lhs_exclusive:
 rhs_exclusive:
   - true
 ```
+
+Notice that the only Array from **LHS.yaml** to survive the merge was that in `lhs_exclusive`.
 
 ## Accept Only Unique Elements
 
@@ -120,3 +124,5 @@ lhs_exclusive:
 rhs_exclusive:
   - true
 ```
+
+Notice that all duplicate Array elements from the RHS document were discarded during the merge.
