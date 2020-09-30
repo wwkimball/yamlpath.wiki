@@ -8,12 +8,14 @@
     1. [Right Hash Anchor Override](#right-hash-anchor-override)
     1. [Rename Conflicting Hash Anchors](#rename-conflicting-hash-anchors)
 1. [Configuration File Options](#configuration-file-options)
+    1. [Configuration File Section: defaults](#configuration-file-section--defaults)
+    1. [Configuration File Section: rules](#configuration-file-section--rules)
 
 ## Introduction
 
 The `yaml-merge` command-line tool enables users to control how it handle *conflicting* Anchors during a merge operation.  Non-conflicting Anchors are automatically merged and the definition-use order between each Anchor and its Aliases is preserved during the merge.  An Anchor conflict occurs only when the same Anchor name is used in both of the LHS and RHS documents *and* the Anchored value is different between them.
 
-Any attempt to merge with Anchor conflicts when using default options will result in an error.  This is because the `yaml-path` tool will refuse any operation which would destroy data unless the user explicitly instructs it to do so, and how.  Not all Anchor conflict resolution options are destructive; the `rename` option reserves all Anchors and their Aliases in both documents by uniquely renaming conflicting Anchors and Aliases in the RHS document.
+Any attempt to merge with Anchor conflicts when using default options will result in an error.  This is because the `yaml-merge` tool will refuse any operation which would destroy data unless the user explicitly instructs it to do so, and how.  Not all Anchor conflict resolution options are destructive; the `rename` option reserves all Anchors and their Aliases in both documents by uniquely renaming conflicting Anchors and Aliases in the RHS document.
 
 But what are Anchors?  In short:
 
@@ -547,4 +549,26 @@ yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publicatio
 
 ## Configuration File Options
 
-The `yaml-path` tool can read per YAML Path merging options from an INI-Style configuration file via its `--config` (`-c`) argument.  Whereas the `--anchors` (`-a`) argument supplies an overarching Anchor conflict resolution, using a configuration file permits far more precise resolutions whenever you need a different resolution for specific parts of the merge documents.
+While the `yaml-merge` tool can read per YAML Path merging options from an INI-Style configuration file via its `--config` (`-c`) argument, this is not supported for Anchor conflict resolutions.  You can however, set a default resolution in the `[defaults]` section.
+
+### Configuration File Section: defaults
+
+The `[defaults]` section permits a key named, `anchors`, which behaves identically to the `--anchors` (`-a`) command-line argument to the `yaml-merge` tool.  The `[defaults]anchors` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like either of these supported variants:
+
+File **merge-options-traditional.ini**
+
+```ini
+[defaults]
+anchors = rename
+```
+
+File **merge-options-python.ini**
+
+```ini
+[defaults]
+anchors: rename
+```
+
+### Configuration File Section: rules
+
+At this time, Anchors are handled only in the document-wide scope.  The `[rules]` section does not support specifying per YAML Path Anchor resolution options.
