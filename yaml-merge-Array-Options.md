@@ -3,6 +3,9 @@
 1. [Block RHS Elements](#block-rhs-elements)
 1. [Overwrite LHS Arrays](#overwrite-lhs-arrays)
 1. [Accept Only Unique Elements](#accept-only-unique-elements)
+1. [Configuration File Options](#configuration-file-options)
+    1. [Configuration File Section: defaults](#configuration-file-section--defaults)
+    1. [Configuration File Section: rules](#configuration-file-section--rules)
 
 ## Introduction
 
@@ -126,3 +129,58 @@ rhs_exclusive:
 ```
 
 Notice that all duplicate Array elements from the RHS document were discarded during the merge.
+
+## Configuration File Options
+
+The `yaml-merge` tool can read per YAML Path merging options from an INI-Style configuration file via its `--config` (`-c`) argument.  Whereas the `--arrays` (`-A`) argument supplies an overarching mode for merging Arrays, using a configuration file permits far more precise control whenever you need a different mode for specific parts of the merge documents.
+
+### Configuration File Section: defaults
+
+The `[defaults]` section permits a key named, `arrays`, which behaves identically to the `--arrays` (`-A`) command-line argument to the `yaml-merge` tool.  The `[defaults]arrays` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like either of these supported variants:
+
+File **merge-options-traditional.ini**
+
+```ini
+[defaults]
+arrays = rename
+```
+
+File **merge-options-python.ini**
+
+```ini
+[defaults]
+arrays: rename
+```
+
+### Configuration File Section: rules
+
+The `[rules]` section takes any YAML Paths as keys and any of the Array merge modes that are available to the `--arrays` (`-A`) command-line argument.  This enables extremely fine precision for applying the available modes.
+
+Using the same two documents as all prior examples, adding a configuration file with these contents:
+
+```ini
+[rules]
+/strings = left
+/integers = right
+```
+
+... would produce this merged document:
+
+```yaml
+---
+strings:
+  - one
+  - two
+integers:
+  - 2
+  - 3
+lhs_exclusive:
+  - true
+rhs_exclusive:
+  - true
+```
+
+Notice the following:
+
+1. The Array at `/strings` retained only elements from **LHS.yaml** due to the INI-defined rule which applied to it:  `left`.
+1. The Array at `/integers` was wholly overwritten by the elements from **RHS.yaml** due to the INI-defined rule which applied to it:  `right`.
