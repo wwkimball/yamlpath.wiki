@@ -21,7 +21,7 @@ But what are Anchors?  In short:
 
 > Anchors are a *name* assigned to a Scalar or Hash (AKA: Map, Dictionary) YAML data element.  This name is prefixed with an `&` sign.  Beyond that point within the *same* YAML document, the data which was "anchored" can be re-used any number of times by referencing the Anchor via its Alias form whereby the `&` is replaced with an `*` sign.
 
-In other words, YAML defines two kinds of Anchors.  **Scalar Anchors** define reusable Scalar values (which are String, Integer, Float, Boolean, etc. data types).  **Hash Anchors** (AKA **Map Anchors** or **Dictionary Anchors**).  To date, there is no definition in YAML for an **Array Anchor** (AKA **List Anchor** AKA **Sequence Anchor**).
+In other words, YAML defines two kinds of Anchors.  **Scalar Anchors** define reusable Scalar values (which are String, Integer, Float, Boolean, etc. data types).  **Hash Anchors** (AKA **Map Anchors** or **Dictionary Anchors**).  To date, there is no definition in YAML for an **Array Anchor** (AKA **List Anchor** or **Sequence Anchor**).
 
 Each of these Anchor types will be explored in how they are merged based on user option selection.  When there is no conflict, RHS Anchors are merged into the LHS document no matter what Anchor merge option is selected.  In order to resolve Anchor conflicts, the `yaml-merge` tool's available Anchor merge options include:
 
