@@ -2,6 +2,11 @@
 1. [Scalar Anchors](#scalar-anchors)
     1. [Left Scalar Anchor Override](#left-scalar-anchor-override)
     1. [Right Scalar Anchor Override](#right-scalar-anchor-override)
+    1. [Rename Conflicting Scalar Anchors](#rename-conflicting-scalar-anchors)
+1. [Hash Anchors](#hash-anchors)
+    1. [Left Hash Anchor Override](#left-hash-anchor-override)
+    1. [Right Hash Anchor Override](#right-hash-anchor-override)
+    1. [Rename Conflicting Hash Anchors](#rename-conflicting-hash-anchors)
 
 ## Introduction
 
@@ -11,7 +16,7 @@ Any attempt to merge with Anchor conflicts when using default options will resul
 
 But what are Anchors?  In short:
 
-> Anchors are a *name* assigned to a Scalar or Hash YAML data element.  This name is prefixed with an `&` sign.  Beyond that point within the YAML data, the data which was "anchored" can be re-used any number of times by referencing the Anchor via its Alias form whereby the `&` is replaced with an `*` sign.
+> Anchors are a *name* assigned to a Scalar or Hash (AKA: Map, Dictionary) YAML data element.  This name is prefixed with an `&` sign.  Beyond that point within the *same* YAML document, the data which was "anchored" can be re-used any number of times by referencing the Anchor via its Alias form whereby the `&` is replaced with an `*` sign.
 
 In other words, YAML defines two kinds of Anchors.  **Scalar Anchors** define reusable Scalar values (which are String, Integer, Float, Boolean, etc. data types).  **Hash Anchors** (AKA **Map Anchors** or **Dictionary Anchors**).  To date, there is no definition in YAML for an **Array Anchor** (AKA **List Anchor** AKA **Sequence Anchor**).
 
