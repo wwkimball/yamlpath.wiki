@@ -7,6 +7,7 @@
     1. [Left Hash Anchor Override](#left-hash-anchor-override)
     1. [Right Hash Anchor Override](#right-hash-anchor-override)
     1. [Rename Conflicting Hash Anchors](#rename-conflicting-hash-anchors)
+1. [Configuration File Options](#configuration-file-options)
 
 ## Introduction
 
@@ -543,3 +544,7 @@ yaml-merge --anchors=rename LHS2b.yaml RHS2.yaml | yaml-get --query="/publicatio
 1994
 2020
 ```
+
+## Configuration File Options
+
+The `yaml-path` tool can read per YAML Path merging options from an INI-Style configuration file via its `--config` (`-c`) argument.  Whereas the `--anchors` (`-a`) argument supplies an overarching Anchor conflict resolution, using a configuration file permits far more precise resolutions whenever you need a different resolution for specific parts of the merge documents.
