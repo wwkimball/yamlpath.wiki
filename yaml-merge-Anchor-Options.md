@@ -205,7 +205,7 @@ Hash Anchors are quite a bit more complex than Scalar Anchors.  In turn, they ar
 
 A simple example might be a short set of publications, like:
 
-File: **LHS2.yaml**
+File: **LHS2a.yaml**
 
 ```yaml
 book_defaults: &defaults
@@ -244,6 +244,162 @@ yaml-get --query="/publications/books/'A Tech Manual'" LHS2.yaml
 
 You can see the that each book record always has all of the fields provided by the `&defaults` Anchored Hash, even when the data for the book is not specified.  Further, novel fields in a book record extend the definition of the record, beyond the fields provided by the default.
 
-Note that it is convention to place the Hash Merge Operator as the first child of a Hash being merged but it could be at any child position within the Hash.  The specification (draft) for this operator specifically stipulates that a Hash merge will never overwrite any existing keys already defined within the target Hash, whether they come before or after the operator.  This holds true when merging multiple Anchored Hashes into the same Hash; only the first instance of any given key from the Anchored Hash is used and any locally-defined keys always override same-named keys from the Anchored Hash.
+Note that it is convention to place the Hash Merge Operator as the first child of a Hash being internally merged. However, the operator could be at any child position within the Hash.  The specification (draft) for this operator specifically stipulates that a YAML Hash Merge Operator will never cause any existing keys already defined within the target Hash to be overwritten.  This holds true when merging multiple Anchored Hashes into the same Hash; only the first instance of any given unused key from the Anchored Hash is merged in, and any locally-defined keys always override same-named keys from the Anchored Hash.
 
-Let's take a look at how the `yaml-merge` tool interacts with these, particularly when a conflict is detected.
+Hash Anchors get even more delightfully complex than this, enabling further specialization and reuse of Hash fragments.  Let's say that book and magazine publications share *some* attributes, but not *all*.  Further, let's assume our data provider keeps book data apart from magazine data in some back-end storage solution.  Should we need to merge such data together for further aggregation or analysis, we could encounter an Anchor merge conflict.
+
+Take these two YAML files for example:
+
+File: **LHS2b.yaml**
+
+```yaml
+publication_defaults: &pubdefs
+  publisher: UNKNOWN
+  publication_year: UNKNOWN
+
+book_defaults: &defaults
+  author: UNKNOWN
+
+publications:
+  books:
+    'A Novel':
+      <<:
+        - *pubdefs
+        - *defaults
+      author: John Doe
+      publisher: Books-R-Us
+    'A Tech Manual':
+      <<: [*pubdefs, *defaults]
+      publication_year: 1998
+      contributing_authors:
+        - Jane Doe
+        - Billy Bob Joe Frank
+```
+
+File: **RHS2.yaml**
+
+```yaml
+publication_defaults: &pubdefs
+  publisher: UNKNOWN
+  publication_year: UNKNOWN
+
+magazine_defaults: &defaults
+  glossy: false
+  serial_number: UNKNOWN
+
+publications:
+  magazines:
+    'Video Games Today':
+      <<: [*pubdefs, *defaults]
+      glossy: true
+      publication_year: 1994
+      serial_number: 7
+    'Bigger Trucks':
+      <<: [*pubdefs, *defaults]
+      publication_year: 2020
+```
+
+We are now composing our records by using Anchored Hash fragments.  In our fictional case, each record uses both fragments but this needn't always be the case.  Purely for demonstration, **LHS2b.yaml** presents the YAML Merge Operator's arguments (both Aliases) in two styles:  block and flow.  By convention, flow style is normally used but the two forms are equivalent.  The `yaml-merge` tool uses the flow style when writing out its results.
+
+Excepting that the `&defaults` Anchored Hash is now a fragment, performing the same queries as before against **LHS2b.yaml** yields the same answers:
+
+```shell
+yaml-get --query='/&pubdefs' LHS2b.yaml
+{"publisher": "UNKNOWN", "publication_year": "UNKNOWN"}
+
+yaml-get --query='/&defaults' LHS2b.yaml
+{"author": "UNKNOWN"}
+
+yaml-get --query="/publications/books/'A Novel'" LHS2b.yaml
+{"author": "John Doe", "publisher": "Books-R-Us", "publication_year": "UNKNOWN"}
+
+yaml-get --query="/publications/books/'A Tech Manual'" LHS2b.yaml
+{"publication_year": 1998, "contributing_authors": ["Jane Doe", "Billy Bob Joe Frank"], "publisher": "UNKNOWN", "author": "UNKNOWN"}
+```
+
+For contrast with later examples, here are some queries against **RHS2.yaml**:
+
+```shell
+yaml-get --query='/&pubdefs' RHS2.yaml
+{"publisher": "UNKNOWN", "publication_year": "UNKNOWN"}
+
+yaml-get --query='/&defaults' RHS2.yaml
+{"glossy": false, "serial_number": "UNKNOWN"}
+
+yaml-get --query="/publications/magazines/'Video Games Today'" RHS2.yaml
+{"glossy": true, "publication_year": 1994, "serial_number": 7, "publisher": "UNKNOWN"}
+
+yaml-get --query="/publications/magazines/'Bigger Trucks'" RHS2.yaml
+{"publication_year": 2020, "publisher": "UNKNOWN", "glossy": false, "serial_number": "UNKNOWN"}
+```
+
+Can you see where an Anchor merge conflict will occur when we attempt to merge **RHS2.yaml** into **LHS2b.yaml**?  Answer:  the `&defaults` Anchor name is being used on two different Hashes between **LHS2b.yaml** and **RHS2.yaml**; this is the conflict.  The `&pubdefs` Anchor is non-conflicting because the Hash defined in both documents is identical.
+
+Let's take a look at the various means by which the `yaml-merge` tool can deal with this conflict.  Some are more useful than others.
+
+### Left Hash Anchor Override
+
+When you are absolutely certain that *all* Hash Anchor definitions in the LHS document are absolute and mustn't be overridden by any RHS re-definitions, use `--anchors=left` or `-a left`.  Doing so in the example case produces this document:
+
+```yaml
+---
+publication_defaults: &pubdefs
+  publisher: UNKNOWN
+  publication_year: UNKNOWN
+book_defaults: &defaults
+  author: UNKNOWN
+magazine_defaults: *defaults
+publications:
+  books:
+    'A Novel':
+      <<: [*pubdefs, *defaults]
+      author: John Doe
+      publisher: Books-R-Us
+    'A Tech Manual':
+      <<: [*pubdefs, *defaults]
+      publication_year: 1998
+      contributing_authors:
+        - Jane Doe
+        - Billy Bob Joe Frank
+  magazines:
+    'Video Games Today':
+      <<: [*pubdefs, *defaults]
+      glossy: true
+      publication_year: 1994
+      serial_number: 7
+    'Bigger Trucks':
+      <<: [*pubdefs, *defaults]
+      publication_year: 2020
+```
+
+You can see that the conflicting definition of `&defaults` from the RHS document was overwritten by the LHS definition.  This resulted in some expected data loss; the keys unique to `magazine_defaults` were destroyed to make `magazine_defaults` a copy of `publication_defaults`.  For our case, this isn't particularly helpful but it is exactly what we instructed `yaml-merge` to do.
+
+If we re-run every query against the merged result, we see some interesting -- albeit unhelpful -- changes:
+
+```shell
+yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query='/&pubdefs' -
+{"publisher": "UNKNOWN", "publication_year": "UNKNOWN"}
+
+yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query='/&defaults' -
+{"author": "UNKNOWN"}
+{"author": "UNKNOWN"}
+
+yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/books/'A Novel'" -
+{"author": "John Doe", "publisher": "Books-R-Us", "publication_year": "UNKNOWN"}
+
+yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/books/'A Tech Manual'" -
+{"publication_year": 1998, "contributing_authors": ["Jane Doe", "Billy Bob Joe Frank"], "publisher": "UNKNOWN", "author": "UNKNOWN"}
+
+yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/magazines/'Video Games Today'" -
+{"glossy": true, "publication_year": 1994, "serial_number": 7, "publisher": "UNKNOWN", "author": "UNKNOWN"}
+
+yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/magazines/'Bigger Trucks'" -
+{"publication_year": 2020, "publisher": "UNKNOWN", "author": "UNKNOWN"}
+```
+
+Of note:
+
+1. `--query='/&defaults'` now returns two matches rather than just one.  This is because `magazine_defaults` is both a complete duplicate of `book_defaults` and still a separate Hash in the document.
+1. `--query="/publications/magazines/'Video Games Today'"` now has an `author` attribute, injected from the re-defined `&defaults` Anchored Hash.
+1. `--query="/publications/magazines/'Bigger Trucks'"` now has an `author` attribute (same reason as above) and lost its `glossy` attribute (because we destroyed it by forcing the left Anchor definition to overwrite the RHS definition.
+1. All other answers are identical.
