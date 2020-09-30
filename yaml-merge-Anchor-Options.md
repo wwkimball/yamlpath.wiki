@@ -8,8 +8,8 @@
     1. [Right Hash Anchor Override](#right-hash-anchor-override)
     1. [Rename Conflicting Hash Anchors](#rename-conflicting-hash-anchors)
 1. [Configuration File Options](#configuration-file-options)
-    1. [Configuration File Section: defaults](#configuration-file-section--defaults)
-    1. [Configuration File Section: rules](#configuration-file-section--rules)
+    1. [Configuration File Section: defaults](#configuration-file-section-defaults)
+    1. [Configuration File Section: rules](#configuration-file-section-rules)
 
 ## Introduction
 
