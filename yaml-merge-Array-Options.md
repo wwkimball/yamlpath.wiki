@@ -4,8 +4,8 @@
 1. [Overwrite LHS Arrays](#overwrite-lhs-arrays)
 1. [Accept Only Unique Elements](#accept-only-unique-elements)
 1. [Configuration File Options](#configuration-file-options)
-    1. [Configuration File Section: defaults](#configuration-file-section--defaults)
-    1. [Configuration File Section: rules](#configuration-file-section--rules)
+    1. [Configuration File Section: defaults](#configuration-file-section-defaults)
+    1. [Configuration File Section: rules](#configuration-file-section-rules)
 
 ## Introduction
 
