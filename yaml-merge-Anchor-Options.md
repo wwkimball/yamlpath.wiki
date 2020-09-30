@@ -49,7 +49,12 @@ a_hash:
     integer_alias: *scalar_anchor_integer
 ```
 
-Were you to query the YAML file at `/a_hash/which_reuses/those_anchors/string_alias` (or `a_hash.which_reuses.those_anchors.string_alias`), you'd get back `This is a reusable String value`.
+Were you to query the YAML file at `/a_hash/which_reuses/those_anchors/string_alias` (or `a_hash.which_reuses.those_anchors.string_alias`), you'd get back `This is a reusable String value`:
+
+```shell
+yaml-get --query=/a_hash/which_reuses/those_anchors/string_alias LHS1.yaml
+This is a reusable String value
+```
 
 We can impose an Anchor conflict by attempting to merge with:
 
@@ -66,7 +71,12 @@ another_hash:
   another_alias_integer: *scalar_anchor_integer
 ```
 
-Notice that RHS1.yaml redefines `&scalar_anchor_string` but *not* `&scalar_anchor_integer`.  In this case, only `&scalar_anchor_string` is in conflict.  A query against `/another_hash/another_alias_string` (or `another_hash.another_alias_string`) in RHS1.yaml would yield `A DIFFERENT STRING VALUE`.
+Notice that RHS1.yaml redefines `&scalar_anchor_string` but *not* `&scalar_anchor_integer`.  In this case, only `&scalar_anchor_string` is in conflict.  A query against `/another_hash/another_alias_string` (or `another_hash.another_alias_string`) in RHS1.yaml would yield the expected value:
+
+```shell
+yaml-get --query=/another_hash/another_alias_string RHS1.yaml
+A DIFFERENT STRING VALUE
+```
 
 The next sub-sections are examples of the various ways to deal with such an Anchor conflict.
 
@@ -96,8 +106,95 @@ another_hash:
 
 Notice that the RHS Anchors were turned into Aliases of the same-named LHS Anchors.  Because the default option for Arrays is to preserve `all` elements from both documents during the merge, the `aliases:` array receives the redefined Anchors-as-Aliases from the RHS document.  This is normal and you can [override this behavior](yaml-merge-Array-Options).
 
-If you were to repeat the previous two queries against the merged document, you'd get:
+If you were to repeat the previous two queries against the merged document, and inspect the resulting `aliases:` Array, you'd get:
 
-1. `/a_hash/which_reuses/those_anchors/string_alias` = This is a reusable String value
-1. `/another_hash/another_alias_string` = This is a reusable String value
+```shell
+yaml-merge --anchors=left LHS1.yaml RHS1.yaml | yaml-get --query=/a_hash/which_reuses/those_anchors/string_alias -
+This is a reusable String value
 
+yaml-merge --anchors=left LHS1.yaml RHS1.yaml | yaml-get --query=/another_hash/another_alias_string -
+This is a reusable String value
+
+yaml-merge --anchors=left LHS1.yaml RHS1.yaml | yaml-get --query=/aliases -
+["This is a reusable String value", 5280, "This is a reusable String value", 5280]
+```
+
+### Right Scalar Anchor Override
+
+You can instruct `yaml-merge` to override the value of conflicting Anchors in the LHS document.  By setting `--anchors=right` or `-a right`, `yaml-merge` would produce this output:
+
+```yaml
+---
+aliases:
+  - &scalar_anchor_string A DIFFERENT STRING VALUE
+  - &scalar_anchor_integer 5280
+  - *scalar_anchor_string
+  - *scalar_anchor_integer
+a_hash:
+  which_reuses:
+    those_anchors:
+      string_alias: *scalar_anchor_string
+      integer_alias: *scalar_anchor_integer
+  in_several_places:
+    string_alias: *scalar_anchor_string
+    integer_alias: *scalar_anchor_integer
+another_hash:
+  another_alias_string: *scalar_anchor_string
+  another_alias_integer: *scalar_anchor_integer
+```
+
+Notice that the conflicting RHS Anchor (`&scalar_anchor_string`) has replaced the original LHS value.  As with the `right` behavior and because the default option for Arrays is to preserve `all` elements from both documents during the merge, the `aliases:` array again shows the redefined Anchors-as-Aliases from the LHS and RHS documents.  This is normal and you can [override this behavior](yaml-merge-Array-Options).
+
+If you were to repeat the previous two queries against the merged document, and inspect the resulting `aliases:` Array, you'd get:
+
+```shell
+yaml-merge --anchors=right LHS1.yaml RHS1.yaml | yaml-get --query=/a_hash/which_reuses/those_anchors/string_alias -
+A DIFFERENT STRING VALUE
+
+yaml-merge --anchors=right LHS1.yaml RHS1.yaml | yaml-get --query=/another_hash/another_alias_string -
+A DIFFERENT STRING VALUE
+
+yaml-merge --anchors=right LHS1.yaml RHS1.yaml | yaml-get --query=/aliases -
+["A DIFFERENT STRING VALUE", 5280, "A DIFFERENT STRING VALUE", 5280]
+```
+
+### Rename Conflicting Scalar Anchors
+
+You may not always wish to override the values of Scalar Anchors during a merge.  In some cases, such collisions may be accidental and you really need both documents' Anchors to be preserved during the merge.  For this and similar cases, `yaml-merge` supports a `rename` option for handling Anchor collisions.  By setting `--anchors=rename` or `-a rename`, `yaml-merge` would produce this output:
+
+```yaml
+---
+aliases:
+  - &scalar_anchor_string This is a reusable String value
+  - &scalar_anchor_integer 5280
+  - &scalar_anchor_string_1 A DIFFERENT STRING VALUE
+  - *scalar_anchor_integer
+a_hash:
+  which_reuses:
+    those_anchors:
+      string_alias: *scalar_anchor_string
+      integer_alias: *scalar_anchor_integer
+  in_several_places:
+    string_alias: *scalar_anchor_string
+    integer_alias: *scalar_anchor_integer
+another_hash:
+  another_alias_string: *scalar_anchor_string_1
+  another_alias_integer: *scalar_anchor_integer
+```
+
+Notice that the conflicting RHS Anchor (`&scalar_anchor_string`) was renamed to `&scalar_anchor_string_1`.  Throughout the rest of the merged document, all uses of the previously-conflicting Anchor name have been renamed to match this change, fully preserving both the LHS and RHS documents in the merged result.  Note also that the non-conflicting anchor (`&scalar_anchor_integer`) caused no disruption and seamlessly integrated with the LHS original.  Because the default option for Arrays is to preserve `all` elements from both documents during the merge, the `aliases:` array again shows the redefined Anchor-as-Alias for this non-conflicting element.  This is normal and you can [override this behavior](yaml-merge-Array-Options).
+
+If you were to repeat the previous two queries against the merged document, and inspect the resulting `aliases:` Array, you'd get:
+
+```shell
+yaml-merge --anchors=rename LHS1.yaml RHS1.yaml | yaml-get --query=/a_hash/which_reuses/those_anchors/string_alias -
+This is a reusable String value
+
+yaml-merge --anchors=rename LHS1.yaml RHS1.yaml | yaml-get --query=/another_hash/another_alias_string -
+A DIFFERENT STRING VALUE
+
+yaml-merge --anchors=rename LHS1.yaml RHS1.yaml | yaml-get --query=/aliases -
+["This is a reusable String value", 5280, "A DIFFERENT STRING VALUE", 5280]
+```
+
+In most cases, this is probably the preferred outcome.
