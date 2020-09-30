@@ -399,7 +399,75 @@ yaml-merge --anchors=left LHS2b.yaml RHS2.yaml | yaml-get --query="/publications
 
 Of note:
 
-1. `--query='/&defaults'` now returns two matches rather than just one.  This is because `magazine_defaults` is both a complete duplicate of `book_defaults` and still a separate Hash in the document.
+1. `--query='/&defaults'` now returns two matches rather than just one.  This is because `magazine_defaults` is both a complete duplicate of `book_defaults` and still a separate Hash in the root of the document.
 1. `--query="/publications/magazines/'Video Games Today'"` now has an `author` attribute, injected from the re-defined `&defaults` Anchored Hash.
 1. `--query="/publications/magazines/'Bigger Trucks'"` now has an `author` attribute (same reason as above) and lost its `glossy` attribute (because we destroyed it by forcing the left Anchor definition to overwrite the RHS definition.
+1. All other answers are identical.
+
+### Right Hash Anchor Override
+
+When you are absolutely certain that *all* Hash Anchor re-definitions in the RHS document are absolute and *must* overwrite any conflicting LHS definitions, use `--anchors=right` or `-a right`.  Doing so in the example case produces this document:
+
+```yaml
+---
+publication_defaults: &pubdefs
+  publisher: UNKNOWN
+  publication_year: UNKNOWN
+book_defaults: &defaults
+  glossy: false
+  serial_number: UNKNOWN
+magazine_defaults: *defaults
+publications:
+  books:
+    'A Novel':
+      <<: [*pubdefs, *defaults]
+      author: John Doe
+      publisher: Books-R-Us
+    'A Tech Manual':
+      <<: [*pubdefs, *defaults]
+      publication_year: 1998
+      contributing_authors:
+        - Jane Doe
+        - Billy Bob Joe Frank
+  magazines:
+    'Video Games Today':
+      <<: [*pubdefs, *defaults]
+      glossy: true
+      publication_year: 1994
+      serial_number: 7
+    'Bigger Trucks':
+      <<: [*pubdefs, *defaults]
+      publication_year: 2020
+```
+
+You can see that the conflicting definition of `&defaults` from the RHS document overwrote the original LHS definition.  The `book_defaults` Hash was overwritten with the structure and content of `magazine_defaults` from the RHS document.  This resulted in some expected data loss; the keys unique to `book_defaults` were destroyed to make it a full copy of `magazine_defaults`.  As with [Left Hash Anchor Override](#left-hash-anchor-override), this isn't particularly helpful but it is exactly what we instructed `yaml-merge` to do.
+
+If we re-run every query against the merged result, we see some interesting -- arguably unhelpful -- changes:
+
+```shell
+yaml-merge --anchors=right LHS2b.yaml RHS2.yaml | yaml-get --query='/&pubdefs' -
+{"publisher": "UNKNOWN", "publication_year": "UNKNOWN"}
+
+yaml-merge --anchors=right LHS2b.yaml RHS2.yaml | yaml-get --query='/&defaults' -
+{"glossy": false, "serial_number": "UNKNOWN"}
+{"glossy": false, "serial_number": "UNKNOWN"}
+
+yaml-merge --anchors=right LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/books/'A Novel'" -
+{"author": "John Doe", "publisher": "Books-R-Us", "publication_year": "UNKNOWN", "glossy": false, "serial_number": "UNKNOWN"}
+
+yaml-merge --anchors=right LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/books/'A Tech Manual'" -
+{"publication_year": 1998, "contributing_authors": ["Jane Doe", "Billy Bob Joe Frank"], "publisher": "UNKNOWN", "glossy": false, "serial_number": "UNKNOWN"}
+
+yaml-merge --anchors=right LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/magazines/'Video Games Today'" -
+{"glossy": true, "publication_year": 1994, "serial_number": 7, "publisher": "UNKNOWN"}
+
+yaml-merge --anchors=right LHS2b.yaml RHS2.yaml | yaml-get --query="/publications/magazines/'Bigger Trucks'" -
+{"publication_year": 2020, "publisher": "UNKNOWN", "glossy": false, "serial_number": "UNKNOWN"}
+```
+
+Of note:
+
+1. `--query='/&defaults'` again returns two matches rather than just one.  This is because `magazine_defaults` is both a complete duplicate of the redefined `book_defaults` Hash and still a separate Hash in the root of the document.
+1. `--query="/publications/books/'A Novel'"` now has `glossy` and `serial_number` attributes.
+1. `--query="/publications/books/'A Tech Manual'"` also now has both `glossy` and `serial_number` attributes but lost its `author` attribute.
 1. All other answers are identical.
