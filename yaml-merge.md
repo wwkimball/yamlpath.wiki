@@ -12,10 +12,10 @@ YAML/Compatible document at any YAML Path, accepting such input from
 STDIN (the `-` pseudo-file), other compatible files, or both.  The tool accepts
 2 or more YAML_FILEs as input.  Any one of them except the first (left-most)
 can be the `-` pseudo-file.  Content is merged from the files, one at a time
-from right-to-left, into the first file's content.  This is known as "RHS into
-LHS" merging (Right-Hand-Side content is merged into the Left-Hand-Side
-document).  No files are changed by this process; merging is performed entirely in
-memory.
+in sequence from left-to-right, into the first file's content.  This is known
+as "RHS into LHS" merging (Right-Hand-Side content is merged into the
+Left-Hand-Side document).  No files are changed by this process; merging is
+performed entirely in memory.
 
 The `yaml-merge` tool defaults to writing its merged results to STDOUT.  In
 order to direct the results to another file, you can set the `--output` (`-o`)
