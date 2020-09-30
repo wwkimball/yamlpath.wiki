@@ -63,9 +63,11 @@ These include:
 2. File fragment merge where only the desired RHS data is written and a
    `--mergeat` (`-m`) indicates where within the LHS document this RHS data is
    to be merged.
-3. CLI-supplied merge data where only the desired RHS data is written in JSON
-   or JSON-like form (JSON without all the quoting) and a `--mergeat` (`-m`)
-   indicates where within the LHS document this RHS data is to be merged.
+3. CLI-supplied merge data where only the desired RHS data is fed to `yaml-merge`
+   via STDIN and a `--mergeat` (`-m`) indicates where within the LHS document
+   this RHS data is to be merged.  The RHS data can be a proper YAML document, a
+   proper JSON string, or a Python JSON-like string (without all the quoting of
+   proper JSON).
 
 The following sections demonstrate all three approaches.
 
