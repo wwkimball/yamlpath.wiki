@@ -5,6 +5,8 @@
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
 
+This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
+
 ## Introduction
 
 The `yaml-merge` command-line tool enables users to control how it merges Hashes (AKA Maps or Dictionaries).  By default, Hashes are deeply merged together with data from the RHS document overriding data in the LHS document wherever both Hashes share structure.  Any additional structure in the RHS Hashes is added to the LHS Hashes.  The available Hash merge options include:
