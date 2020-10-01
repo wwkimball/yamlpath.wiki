@@ -135,6 +135,39 @@ Note the spaces around the `=` sign are optional but only an `=` sign may be use
 
 ### Configuration File Section: rules
 
-The `[rules]` section takes any YAML Paths as keys and any of the Array merge modes that are available to the `--hashes` (`-H`) command-line argument.  This enables extremely fine precision for applying the available modes.
+The `[rules]` section takes any YAML Paths as keys and any of the Hash merge modes that are available to the `--hashes` (`-H`) command-line argument.  This enables extremely fine precision for applying the available modes.
 
-(TBD)
+To demonstrate, add this config.ini file along with the sample documents from above:
+
+```ini
+[rules]
+/hash/structure/with/several = left
+/hash/even = left
+```
+
+All together, the command to execute would become `yaml-merge --config=config.ini LHS.yaml RHS.yaml` and the merge output becomes:
+
+```yaml
+---
+hash:
+  structure:
+    with:
+      several: levels
+      having: data
+    and:
+      data: keys
+  even: more
+  more: structure
+lhs_exclusive:
+  key: value
+rhs_exclusive:
+  another_key: another value
+```
+
+Notice:
+
+1. This overrode the default merge mode of `deep` for exactly two Hash nodes.  Overall, a `deep` merge was still performed.
+1. The `/hash/structure/with/several` node became `levels` from the *LHS* document rather than `leaves` from the RHS document.
+1. The `/hash/even` node similarly became `more` rather than `less`.
+
+Any nodes can be targeted with the YAML Paths set in `[rules]`.  Be sure to specify a correct merge mode for the type of *every* node that is selected.  In other words, don't try to set an Array or Array-of-Hashes exclusive mode to a Hash node.  Setting incompatible merge rules will result in an error and cancellation of the merge.
