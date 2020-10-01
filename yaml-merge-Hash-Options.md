@@ -120,21 +120,16 @@ The `yaml-merge` tool can read per YAML Path merging options from an INI-Style c
 
 ### Configuration File Section: defaults
 
-The `[defaults]` section permits a key named, `hashes`, which behaves identically to the `--hashes` (`-H`) command-line argument to the `yaml-merge` tool.  The `[defaults]hashes` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like either of these supported variants:
+The `[defaults]` section permits a key named, `hashes`, which behaves identically to the `--hashes` (`-H`) command-line argument to the `yaml-merge` tool.  The `[defaults]hashes` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like:
 
-File **merge-options-traditional.ini**
+File **merge-options.ini**
 
 ```ini
 [defaults]
 hashes = deep
 ```
 
-File **merge-options-python.ini**
-
-```ini
-[defaults]
-hashes: deep
-```
+Note the spaces around the `=` sign are optional but only an `=` sign may be used to separate each key from its value.
 
 ### Configuration File Section: rules
 
