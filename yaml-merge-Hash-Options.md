@@ -167,7 +167,7 @@ rhs_exclusive:
 Notice:
 
 1. This overrode the default merge mode of `deep` for exactly two Hash nodes.  Overall, a `deep` merge was still performed.
-1. The `/hash/structure/with/several` node became `levels` from the *LHS* document rather than `leaves` from the RHS document.
+1. The `hash.structure.with.several` node became `levels` from the *LHS* document rather than `leaves` from the RHS document.
 1. The `/hash/even` node similarly became `more` rather than `less`.
 
 Any nodes can be targeted with the YAML Paths set in `[rules]`.  Be sure to specify a correct merge mode for the type of *every* node that is selected.  In other words, don't try to set an Array or Array-of-Hashes exclusive mode to a Hash node.  Setting incompatible merge rules will result in an error and cancellation of the merge.
