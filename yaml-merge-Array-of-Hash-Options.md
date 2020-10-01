@@ -1,4 +1,5 @@
 1. [Introduction](#introduction)
+1. [Merging All Records Together](#merging-all-records-together)
 1. [Configuration File Options](#configuration-file-options)
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
@@ -49,9 +50,39 @@ baubles:
     price: 10.5
   - name: Oddball
     sku: 0-000-3
-    price: 25.99
-    weight: 25kg
     description: This ball is odd
 ```
+
+## Merging All Records Together
+
+This is the default mode and ensures that every AoH element from every merge document is retained, including duplicates. No effort is made to identify or use an identity key.  When the two example documents are merged with `--aoh=all` or -O all, the resulting document becomes:
+
+```yaml
+---
+baubles:
+  - name: Doohickey
+    sku: 0-000-1
+    price: 4.75
+    weight: 2.7g
+  - name: Doodad
+    sku: 0-000-2
+    price: 10.5
+    weight: 5g
+  - name: Oddball
+    sku: 0-000-3
+    price: 25.99
+    weight: 25kg
+  - name: Fob
+    sku: 0-000-4
+    price: 0.99
+    weight: 18mg
+  - name: Doohickey
+    price: 10.5
+  - name: Oddball
+    sku: 0-000-3
+    description: This ball is odd
+```
+
+For this particular data-set, this merge mode isn't especially helpful.  However, it would be perfect for a data-set which comprised AoH elements such that duplicates are desired.
 
 (more to come)
