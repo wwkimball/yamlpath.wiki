@@ -55,7 +55,7 @@ baubles:
 
 ## Merging All Records Together
 
-This is the default mode and ensures that every AoH element from every merge document is retained, including duplicates. No effort is made to identify or use an identity key.  When the two example documents are merged with `--aoh=all` or -O all, the resulting document becomes:
+This is the default mode and ensures that every AoH element from every merge document is retained, including duplicates. No effort is made to identify or use an identity key.  When the two example documents are merged with `--aoh=all` or `-O all`, the resulting document becomes:
 
 ```yaml
 ---
