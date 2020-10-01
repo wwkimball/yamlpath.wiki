@@ -20,7 +20,10 @@ performed entirely in memory.
 The `yaml-merge` tool defaults to writing its merged results to STDOUT.  In
 order to direct the results to another file, you can set the `--output` (`-o`)
 argument, or redirect output using the operators specific to your operating
-system, like `>` and `>>`.
+system, like `>` and `>>`.  Whether the merged document is written to a file
+or STDOUT, it will have been stripped of all comments and empty lines.  This
+is necessary because there isn't a simple way to merge the arbitrary text of
+comments while retaining their relative position to other nodes.
 
 Not all merges are possible.  There is no logical way to merge a Scalar or
 Array into a Hash without specifying a key to receive the new data (say, by
