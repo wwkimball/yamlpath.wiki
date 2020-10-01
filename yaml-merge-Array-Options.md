@@ -7,6 +7,8 @@
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
 
+This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
+
 ## Introduction
 
 The `yaml-merge` command-line tool enables users to control how it merges Arrays (AKA Lists or Sequences).  This is different from merging [Arrays-of-Hashes, discussed elsewhere](yaml-merge-Array-of-Hash-Options).  By default, every Array element in the RHS document will be appended to LHS Arrays at the same location.  The available Array merge options include:
