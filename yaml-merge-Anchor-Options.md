@@ -553,21 +553,16 @@ While the `yaml-merge` tool can read per YAML Path merging options from an INI-S
 
 ### Configuration File Section: defaults
 
-The `[defaults]` section permits a key named, `anchors`, which behaves identically to the `--anchors` (`-a`) command-line argument to the `yaml-merge` tool.  The `[defaults]anchors` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like either of these supported variants:
+The `[defaults]` section permits a key named, `anchors`, which behaves identically to the `--anchors` (`-a`) command-line argument to the `yaml-merge` tool.  The `[defaults]anchors` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like:
 
-File **merge-options-traditional.ini**
+File **merge-options.ini**
 
 ```ini
 [defaults]
 anchors = rename
 ```
 
-File **merge-options-python.ini**
-
-```ini
-[defaults]
-anchors: rename
-```
+Note the spaces around the `=` sign are optional but only an `=` sign may be used to separate each key from its value.
 
 ### Configuration File Section: rules
 
