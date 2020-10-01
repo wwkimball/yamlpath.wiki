@@ -141,7 +141,7 @@ To demonstrate, add this config.ini file along with the sample documents from ab
 
 ```ini
 [rules]
-/hash/structure/with/several = left
+hash.structure.with.several = left
 /hash/even = left
 ```
 
