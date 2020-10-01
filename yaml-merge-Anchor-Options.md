@@ -11,6 +11,8 @@
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
 
+This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
+
 ## Introduction
 
 The `yaml-merge` command-line tool enables users to control how it handles *conflicting* Anchors during a merge operation.  Non-conflicting Anchors are automatically merged and the definition-use order between each Anchor and its Aliases is preserved during the merge.  An Anchor conflict occurs only when the same Anchor name is used in both of the LHS and RHS documents *and* the Anchored value is different between them.
