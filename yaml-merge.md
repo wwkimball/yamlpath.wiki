@@ -24,10 +24,10 @@ together data fragments or even arbitrary data structure rather than premade, ot
 Users have complete control over how the merge is performed.  Default merging behaviors can be adjusted via CLI arguments to `yaml-merge`.  Where greater
 precision is required, an INI-Style configuration file can be provided via the `--config` (`-c`) argument.  These advanced merge control behaviors are explored elsewhere:
 
-* [[yaml-merge Anchor Options]]
 * [[yaml-merge Array Options]]
 * [[yaml-merge Hash Options]]
 * [[yaml-merge Array-of-Hash Options]]
+* [[yaml-merge Anchor Options]]
 * [[yaml-merge Configuration File]]
 
 ## Simple Example
