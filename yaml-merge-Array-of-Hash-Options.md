@@ -1,5 +1,9 @@
 1. [Introduction](#introduction)
 1. [Merging All Records Together](#merging-all-records-together)
+1. [Deeply Merge Records Together](#deeply-merge-records-together)
+1. [Block RHS Records](#block-rhs-records)
+1. [Overwrite LHS Records](#overwrite-lhs-records)
+1. [Accept Only Unique Records](#accept-only-unique-records)
 1. [Configuration File Options](#configuration-file-options)
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
@@ -22,6 +26,7 @@ File:  **LHS.yaml**
 
 ```yaml
 ---
+---
 baubles:
   - name: Doohickey
     sku: 0-000-1
@@ -35,6 +40,18 @@ baubles:
     sku: 0-000-3
     price: 25.99
     weight: 25kg
+coordinates:
+  - x: 4
+    y: -2
+  - x: 1
+    y: -1
+  - x: 0
+    y: 0
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
 ```
 
 File:  **RHS.yaml**
@@ -51,6 +68,18 @@ baubles:
   - name: Oddball
     sku: 0-000-3
     description: This ball is odd
+coordinates:
+  - x: 0
+    y: 0
+  - x: 1
+    y: 1
+  - x: 4
+    y: 2
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
 ```
 
 ## Merging All Records Together
@@ -81,8 +110,213 @@ baubles:
   - name: Oddball
     sku: 0-000-3
     description: This ball is odd
+coordinates:
+  - x: 4
+    y: -2
+  - x: 1
+    y: -1
+  - x: 0
+    y: 0
+  - x: 0
+    y: 0
+  - x: 1
+    y: 1
+  - x: 4
+    y: 2
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
 ```
 
 For this particular data-set, this merge mode isn't especially helpful.  However, it would be perfect for a data-set which comprised AoH elements such that duplicates are desired.
+
+## Deeply Merge Records Together
+
+For the sample data-set, this is the most useful AoH merge mode for `baubles` but it is destructive to `coordinates`, so use this very powerful mode with deliberate intent.  A deep merge treats each AoH element as if it were a data record.  Each such record is uniquely identified by an identity key which is used during the merge to match records together.
+
+An identity key is required for this mode.  If any record is found without this key name, the merge is aborted and an error emitted.  Under default conditions, an implicit identity key is determined; the first key name of the first *RHS* AoH record becomes the identity key for the entire merge.  Users can explicitly instruct `yaml-merge` to use a different identity key for each AoH in the data by using [a configuration file](#configuration-file-options).
+
+When `--aoh=deep` or `-O deep` are set, the sample documents produce this result:
+
+```yaml
+---
+baubles:
+  - name: Doohickey
+    sku: 0-000-1
+    price: 10.5
+    weight: 2.7g
+  - name: Doodad
+    sku: 0-000-2
+    price: 10.5
+    weight: 5g
+  - name: Oddball
+    sku: 0-000-3
+    price: 25.99
+    weight: 25kg
+    description: This ball is odd
+  - name: Fob
+    sku: 0-000-4
+    price: 0.99
+    weight: 18mg
+coordinates:
+  - x: 4
+    y: 2
+  - x: 1
+    y: 1
+  - x: 0
+    y: 0
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0```
+
+In this case, `name` was implicitly determined to be the identity key for the `baubles` merge and `x` for `coordinates`.  This worked especially well for the baubles, reducing 6 records to just 4 by correctly merging updates from the RHS document into the LHS document and appending one novel record to the end of the LHS set.  However, using `x` as the identity key for those coordinates destroyed about half of the records.  They were really destroyed; the records were just merged by matching `x` values, overwriting the `y` field at each match.  As both `lhs_unique` and `rhs_unique` had no counterparts in the opposite merge documents, they were brought into the final result without change.
+
+## Block RHS Records
+
+It is possible to entirely discard all AoH records from the RHS document at any location where the LHS document already presents AoH records.  For any parent location present in both document, the records in the RHS document are not evaluated, they are simply discarded.  Any AoH records located in the RHS document where the LHS document has none, are added.
+
+Using `--aoh=left` or `-O left` with the sample documents produces this result:
+
+```yaml
+---
+baubles:
+  - name: Doohickey
+    sku: 0-000-1
+    price: 4.75
+    weight: 2.7g
+  - name: Doodad
+    sku: 0-000-2
+    price: 10.5
+    weight: 5g
+  - name: Oddball
+    sku: 0-000-3
+    price: 25.99
+    weight: 25kg
+coordinates:
+  - x: 4
+    y: -2
+  - x: 1
+    y: -1
+  - x: 0
+    y: 0
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
+```
+
+As you can see, none of the `baubles` or `coordinates` records from the RHS document appear in the outcome.  Because both `lhs_exclusive` and `rhs_exclusive` had no counterpart in their opposite documents, they were added unchanged to the merged document.
+
+## Overwrite LHS Records
+
+It is also possible to completely discard all AoH records in the LHS document where there are also AoH records in the RHS document at identical location.  Setting `--aoh=right` or `-O right` produces this result:
+
+```yaml
+---
+baubles:
+  - name: Fob
+    sku: 0-000-4
+    price: 0.99
+    weight: 18mg
+  - name: Doohickey
+    price: 10.5
+  - name: Oddball
+    sku: 0-000-3
+    description: This ball is odd
+coordinates:
+  - x: 0
+    y: 0
+  - x: 1
+    y: 1
+  - x: 4
+    y: 2
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
+```
+
+Inverse the behavior of [Block RHS Records](#block-rhs-records), this merge discards every `baubles` and `coordinates` AoH record from the LHS document because the RHS document also defined the same AoHs.  Again, because both `lhs_exclusive` and `rhs_exclusive` had no counterpart in their opposite documents, they were added unchanged to the merged document.
+
+## Accept Only Unique Records
+
+Some data-sets simply need to be de-duplicated.  In this mode, each RHS record is compared in its entirety against every record in the LHS AoH.  When there is any difference at all, the RHS record is appended to the LHS AoH set.  The record is otherwise discarded.
+
+Setting `--aoh=unique` or `-O unique`, the sample documents produce this result:
+
+```yaml
+---
+baubles:
+  - name: Doohickey
+    sku: 0-000-1
+    price: 4.75
+    weight: 2.7g
+  - name: Doodad
+    sku: 0-000-2
+    price: 10.5
+    weight: 5g
+  - name: Oddball
+    sku: 0-000-3
+    price: 25.99
+    weight: 25kg
+  - name: Fob
+    sku: 0-000-4
+    price: 0.99
+    weight: 18mg
+  - name: Doohickey
+    price: 10.5
+  - name: Oddball
+    sku: 0-000-3
+    description: This ball is odd
+coordinates:
+  - x: 4
+    y: -2
+  - x: 1
+    y: -1
+  - x: 0
+    y: 0
+  - x: 1
+    y: 1
+  - x: 4
+    y: 2
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
+```
+
+This result is more interesting for the `coordinates` AoH than for `baubles` or the two exclusive AoH sets.  You can see that for coordinates, the duplicate `(0,0)` record was discarded.  As there were no *entirely* duplicate AoH records for `baubles` -- recall that the `unique` mode gives no consideration to identity keys -- every record from RHS was appended to the LHS list.
 
 (more to come)
