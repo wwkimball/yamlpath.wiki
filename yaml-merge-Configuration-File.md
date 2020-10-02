@@ -7,7 +7,7 @@ This document is part of the body of knowledge about [[yaml-merge]], one of the 
 
 The `yaml-merge` command-line tool accepts configuration in the form of command-line arguments and an INI-style configuration file.  Users instruct `yaml-merge` to read from their configuration file via the `--config` or `-c` command-line argument.
 
-A configuration file for the `yaml-merge` command looks for three sections:
+A configuration file for the `yaml-merge` command supports these sections:
 
 1. `[defaults]` controls overarching (default) modes for the various merge categories.
 1. `[rules]` specifies YAML Paths and the merge mode to be applied to that node and its child nodes (unless overridden by another rule).
