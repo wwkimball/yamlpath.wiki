@@ -11,4 +11,41 @@ The following sections will explore some of the rudimentary and more interesting
 
 ## Simple Uses
 
+The simplest use of `yaml-get` is to retrieve a single Scalar (one number, a text phrase, or true/false) value.  Consider the following sample file:
+
+```yaml
+---
+aliases:
+  - &some_integer 5280
+  - &some_float 3.14159265385
+  - &some_string This is a (character-)string, also known as "text".
+  - &some_boolean true
+
+single_level_hash:
+  concrete_key: With a concrete value.
+  aliased_integer: *some_integer
+  aliases_float: *some_float
+  aliases_string: *some_string
+  aliased_boolean: *some_boolean
+
+deeply:
+  nested:
+    hash:
+      - data
+      - structure
+    with:
+      - 2.718281828
+      - *some_float
+  at:
+    different:
+      levels:  with
+      various: data
+    elements:
+      including: aliases
+      like: *some_boolean
+      and: *some_string
+```
+
+This data uses YAML Anchors and Aliases to re-use certain data in multiple places, called "leaf nodes" or just "nodes".
+
 (more to come)
