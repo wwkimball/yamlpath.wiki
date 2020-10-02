@@ -27,7 +27,6 @@ File:  **LHS.yaml**
 
 ```yaml
 ---
----
 baubles:
   - name: Doohickey
     sku: 0-000-1
