@@ -7,6 +7,7 @@
 1. [Configuration File Options](#configuration-file-options)
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
+    1. [Configuration File Section: keys](#configuration-file-section-keys)
 
 This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
 
@@ -397,3 +398,92 @@ Notice:
 
 1. The `baubles` AoH was deeply merged, producing the ideal result whereby the RHS records updated matching LHS records and new RHS records were appended to the LHS set.
 1. The `/coordinates` AoH was uniquely merged, producing the ideal result for it whereby duplicate coordinates were removed.
+
+### Configuration File Section: keys
+
+Like the `[rules]` section, the `[keys]` section takes any YAML Paths as keys.  In contrast, each entry specifies the identity key for the AoH at the specified YAML Path, overriding implicit identity key detection for the targeted AoHs.
+
+Consider the `baubles` AoH in the previous samples.  Using only `yaml-merge`, how would you rename the Doohickey to a Whatchamacallit?  There are at least two ways.
+
+#### Case-by-Case Identity Keys
+
+First, create a new merge document, **RHS2.yaml**, with this content:
+
+```yaml
+---
+baubles:
+  - name: Whatchamacallit
+    sku: 0-000-1
+```
+
+Then, change the INI configuration file to:
+
+```ini
+[rules]
+baubles = deep
+/coordinates = unique
+
+[keys]
+/baubles[name = Whatchamacallit] = sku
+```
+
+Finally, merge all three documents together and verify the results.  `yaml-merge --config=config.ini LHS.yaml RHS.yaml RHS2.yaml` produces:
+
+```yaml
+---
+baubles:
+  - name: Whatchamacallit
+    sku: 0-000-1
+    price: 10.5
+    weight: 2.7g
+  - name: Doodad
+    sku: 0-000-2
+    price: 10.5
+    weight: 5g
+  - name: Oddball
+    sku: 0-000-3
+    price: 25.99
+    weight: 25kg
+    description: This ball is odd
+  - name: Fob
+    sku: 0-000-4
+    price: 0.99
+    weight: 18mg
+coordinates:
+  - x: 4
+    y: -2
+  - x: 1
+    y: -1
+  - x: 0
+    y: 0
+  - x: 1
+    y: 1
+  - x: 4
+    y: 2
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
+```
+
+Notice that all updates from **RHS.yaml** were applied to the `baubles` in **LHS.yaml** by merging on `name` and then **RHS2.yaml** successfully turned the Doohickey into a Whatchamacallit by merging on `sku`.
+
+#### Direct Edit
+
+We could alternatively just take the challenge literally and employ `yaml-merge` like a fancy version of `yaml-set`:
+
+```shell
+# Begin by displaying the starting name of each bauble:
+yaml-get --query='(/baubles/name)' LHS.yaml 
+["Doohickey", "Doodad", "Oddball"]
+
+# Then, rename only the bauble record named Doohickey:
+echo Whatchamacallit | yaml-merge --mergeat=/baubles[name=Doohickey]/name LHS.yaml - | yaml-get --query='(/baubles/name)' -
+["Whatchamacallit", "Doodad", "Oddball"]
+```
