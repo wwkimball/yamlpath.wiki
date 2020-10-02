@@ -1,5 +1,6 @@
 1. [Introduction](#introduction)
 1. [Deep Merges](#deep-merges)
+1. [Block RHS Hashes](#block-rhs-hashes)
 1. [Overwrite LHS Hashes](#overwrite-lhs-hashes)
 1. [Configuration File Options](#configuration-file-options)
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
