@@ -144,7 +144,7 @@ File **merge-options.ini**
 
 ```ini
 [defaults]
-arrays = rename
+arrays = all
 ```
 
 Note the spaces around the `=` sign are optional but only an `=` sign may be used to separate each key from its value.
