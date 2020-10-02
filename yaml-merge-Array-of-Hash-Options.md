@@ -317,6 +317,83 @@ rhs_exclusive:
     action: exit 0
 ```
 
-This result is more interesting for the `coordinates` AoH than for `baubles` or the two exclusive AoH sets.  You can see that for coordinates, the duplicate `(0,0)` record was discarded.  As there were no *entirely* duplicate AoH records for `baubles` -- recall that the `unique` mode gives no consideration to identity keys -- every record from RHS was appended to the LHS list.
+This result is more interesting for the `coordinates` AoH than for `baubles` or the two exclusive AoH sets.  You can see that for coordinates, the duplicate `{x = 0, y = 0}` record was discarded.  As there were no *entirely* duplicate AoH records for `baubles` -- recall that the `unique` mode gives no consideration to identity keys -- every record from RHS was appended to the LHS list.
 
-(more to come)
+## Configuration File Options
+
+The `yaml-merge` tool can read per YAML Path merging options from an INI-Style configuration file via its `--config` (`-c`) argument.  Whereas the `--aoh` (`-O`) argument supplies an overarching mode for merging AoHs, using a configuration file permits far more precise control whenever you need a different mode for specific parts of the merge documents.
+
+### Configuration File Section: defaults
+
+The `[defaults]` section permits a key named, `aoh`, which behaves identically to the `--aoh` (`-O`) command-line argument to the `yaml-merge` tool.  The `[defaults]aoh` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like:
+
+File **merge-options.ini**
+
+```ini
+[defaults]
+aoh = all
+```
+
+Note the spaces around the `=` sign are optional but only an `=` sign may be used to separate each key from its value.
+
+### Configuration File Section: rules
+
+The `[rules]` section takes any YAML Paths as keys and any of the AoH merge modes that are available to the `--aoh` (`-O`) command-line argument.  This enables extremely fine precision for applying the available modes.
+
+Using the same two documents as all prior examples, adding a configuration file with these contents:
+
+```ini
+[rules]
+baubles = deep
+/coordinates = unique
+```
+
+... would produce this merged document:
+
+```yaml
+---
+baubles:
+  - name: Doohickey
+    sku: 0-000-1
+    price: 10.5
+    weight: 2.7g
+  - name: Doodad
+    sku: 0-000-2
+    price: 10.5
+    weight: 5g
+  - name: Oddball
+    sku: 0-000-3
+    price: 25.99
+    weight: 25kg
+    description: This ball is odd
+  - name: Fob
+    sku: 0-000-4
+    price: 0.99
+    weight: 18mg
+coordinates:
+  - x: 4
+    y: -2
+  - x: 1
+    y: -1
+  - x: 0
+    y: 0
+  - x: 1
+    y: 1
+  - x: 4
+    y: 2
+lhs_exclusive:
+  - step: 1
+    action: echo Hello, lefties of the World!
+  - step: 2
+    action: exit 0
+rhs_exclusive:
+  - step: 1
+    action: echo Hello, righties of the World!
+  - step: 2
+    action: exit 0
+```
+
+Notice:
+
+1. The `baubles` AoH was deeply merged, producing the ideal result whereby the RHS records updated matching LHS records and new RHS records were appended to the LHS set.
+1. The `/coordinates` AoH was uniquely merged, producing the ideal result for it whereby duplicate coordinates were removed.
