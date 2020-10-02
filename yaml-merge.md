@@ -19,7 +19,7 @@ using `--mergeat`/`-m`).  Two documents with conflicting Anchors cannot be merge
 coallesced, like merging a Hash or Scalar into an Array will result in merely adding the new data as a new element of the Array.
 
 With the `--mergeat` (`-m`) argument, you can direct all RHS content to one or more LHS destinations indicated via YAML Path.  This enables users to merge
-together data fragments or even arbitrary data structure rather than premade, otherwise complete documents.  Specifying a YAML Path which matches zero nodes however will result in an error message.
+together data fragments or even arbitrary data structure rather than premade, otherwise complete documents.  Specifying a YAML Path which matches zero nodes will result in the missing structure being created on-the-fly, if possible.
 
 Users have complete control over how the merge is performed.  Default merging behaviors can be adjusted via CLI arguments to `yaml-merge`.  Where greater
 precision is required, an INI-Style configuration file can be provided via the `--config` (`-c`) argument.  These advanced merge control behaviors are explored elsewhere:
