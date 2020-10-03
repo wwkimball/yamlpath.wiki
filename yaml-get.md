@@ -31,7 +31,37 @@ Suppose you're after whatever data is at `this.several` (also `/this/several`):
 # Read the Scalar value into a variable your script can use
 thisSeveral=$(yaml-get --query=this.several get1.yaml)
 
-# Do something with the data
+# Do something with the value
 echo "Got:  ${thisSeveral}"
 ```
 
+This prints:  `Got:  levels`.
+
+In some cases, the Scalar you want is exactly one element of an Array.
+
+File:  **get2.yaml**
+
+```yaml
+another:
+  hash:
+    - with
+    - its
+    - own
+  child:
+    - nodes
+    - and
+    - data
+```
+
+Should you need the second entry of the Array at `/another/child` in your script, you would:
+
+```shell
+#!/bin/bash
+# Read the Scalar value into a variable your script can use
+thisSeveral=$(yaml-get --query=/another/child[1] get2.yaml)
+
+# Do something with the value
+echo "Got:  ${thisSeveral}"
+```
+
+This prints `Got:  and`.
