@@ -1,5 +1,5 @@
 1. [Introduction](#introduction)
-1. [Simple Uses](#simple-uses)
+1. [Reading Scalar Data Into Shell Scripts](#reading-scalar-data-into-shell-scripts)
 
 ## Introduction
 
@@ -7,45 +7,31 @@ The `yaml-get` command-line tool queries YAML/JSON/compatible data, returning th
 
 Users instruct `yaml-get` where to find its results via the `--query` (`-p`) argument, which accepts a [YAML Path](Segments-of-a-YAML-Path).  Should there be any issues automatically inferring the segment notation (dot [.] versus forward-slash [/]) used for this argument, the `--pathsep` (`-t`) argument can be used to force the notation.
 
-The following sections will explore some of the rudimentary and more interesting capabilities of this tool.
+Data access using YAML Paths via `yaml-get` is already well covered in the various discussions about [[Segments-of-a-YAML-Path]] and will not be repeated here.  Rather, this page will present some tasks which can be solved by using `yaml-get` and in some cases, in concert with other YAML Path tools.
 
-## Simple Uses
+## Reading Scalar Data Into Shell Scripts
 
-The simplest use of `yaml-get` is to retrieve a single Scalar (one number, a text phrase, or true/false) value.  Consider the following sample file:
+Scalar data is any single, simple piece of data like a number, string (text), or boolean (true/false).  In the simplest case, you want just one such piece of data from a YAML/JSON/EYAML/compatible file into your shell script.  Take for example this data file:
+
+File:  **get1.yaml**
 
 ```yaml
----
-aliases:
-  - &some_integer 5280
-  - &some_float 3.14159265385
-  - &some_string This is a (character-)string, also known as "text".
-  - &some_boolean true
-
-single_level_hash:
-  concrete_key: With a concrete value.
-  aliased_integer: *some_integer
-  aliases_float: *some_float
-  aliases_string: *some_string
-  aliased_boolean: *some_boolean
-
-deeply:
-  nested:
-    hash:
-      - data
-      - structure
-    with:
-      - 2.718281828
-      - *some_float
-  at:
-    different:
-      levels:  with
-      various: data
-    elements:
-      including: aliases
-      like: *some_boolean
-      and: *some_string
+this:
+  is:
+    a:
+      hash: data
+    structure: with
+  several: levels
 ```
 
-This data uses YAML Anchors and Aliases to re-use certain data in multiple places, called "leaf nodes" or just "nodes".
+Suppose you're after whatever data is at `this.several` (also `/this/several`):
 
-(more to come)
+```shell
+#!/bin/bash
+# Read the Scalar value into a variable your script can use
+thisSeveral=$(yaml-get --query=this.several get1.yaml)
+
+# Do something with the data
+echo "Got:  ${thisSeveral}"
+```
+
