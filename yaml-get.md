@@ -65,3 +65,5 @@ echo "Got:  ${thisSeveral}"
 ```
 
 This prints `Got:  and`.
+
+What if you need the *last* array element and don't know how many elements there are?  `yaml-get` permits using a negative index to draw from the end of an Array with `-1` being the last element, `-2` being the second-to-last, and so on.
