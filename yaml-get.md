@@ -14,7 +14,7 @@ Data access using YAML Paths via `yaml-get` is already well covered in the vario
 
 ## Reading Scalar Data Into Shell Scripts
 
-Scalar data is any single, simple piece of data like a number, string (text), or boolean (true/false).  In the simplest case, you want just one such piece of data from a YAML/JSON/EYAML/compatible file into your shell script.  The following sections explore gathering a single Scalar value from different kinds of YAML data structures.
+Scalar data is any single, simple piece of data like a number, string (text), or boolean (true/false).  In the simplest case, you want to read just one such piece of data from a YAML/JSON/EYAML/compatible file into your shell script.  The following sections explore gathering a single Scalar value from different kinds of YAML data structures.
 
 ### Scalar Hash Properties
 
@@ -62,7 +62,7 @@ another:
     - data
 ```
 
-Should you need the second entry of the Array at `/another/child` in your script, you would:
+Should you need the second entry of the Array at `/another/child` in your script, you would first remember that the first index of an Array is `0` (not `1`) and then write something like:
 
 ```shell
 #!/bin/bash
@@ -75,7 +75,7 @@ echo "Got:  ${thisSeveral}"
 
 This prints `Got:  and`.
 
-What if you need the *last* array element and don't know how many elements there are?  `yaml-get` permits using a negative index to draw from the end of an Array with `-1` being the last element, `-2` being the second-to-last, and so on.
+What if you need the *last* array element and don't know how many elements there are?  `yaml-get` permits using a negative index to draw from the end of an Array with `-1` being the last element (because `-0` is not different from `0`), `-2` being the second-to-last, and so on.
 
 ### Scalar Array-of-Hash (Object) Properties
 
@@ -103,7 +103,7 @@ connections:
       pass: ENC[DEF0123ABD456789]
 ```
 
-Note that because this example file holds secrete, is an EYAML file.  All of the values encrypted with `ENC[...some hex...]` cannot be read with the correct encryption key.  The `yaml-get` tool fully understands EYAML encryption but needs the key to decrypt the value for your shell script.  Any attempt to access the value without the key will result in an error like, "`CRITICAL:  Unable to decrypt value!  Please verify you are using the correct old EYAML keys and the value is not corrupt:  ENC[0A1B2C3D4E5F6789]`".  Setting up and using EYAML encryption keys to protect secrets in YAML files is beyond the scope of this tutorial, so please research EYAML should you be interested in this extremely useful technology.  For now, assume the correct keys are in use and are accessible to `yaml-get` in the expected default location.
+Note that because this example file holds secrets, is an EYAML file.  All of the values encrypted with `ENC[...some hex...]` cannot be read without the correct encryption key.  The `yaml-get` tool fully understands EYAML encryption but needs the key to decrypt the value for your shell script.  Any attempt to access the value without the key will result in an error like, "`CRITICAL:  Unable to decrypt value!  Please verify you are using the correct old EYAML keys and the value is not corrupt:  ENC[0A1B2C3D4E5F6789]`".  Setting up and using EYAML encryption keys to protect secrets in YAML files is beyond the scope of this tutorial, so please research EYAML should you be interested in this extremely useful technology.  For now, assume the correct keys are in use and are accessible to `yaml-get` in the expected default location.
 
 A trivial query for a shell script might be, "What is the user-name for the reports database connection?"  We could answer it like this:
 
@@ -113,12 +113,12 @@ A trivial query for a shell script might be, "What is the user-name for the repo
 reportsUser=$(yaml-get --query=connections.database[name=reports].user get3.yaml)
 
 # Use the value
-some-db-client --user=$reportsUser --other-params --etc
+some-db-client --user="$reportsUser" --other-params --etc
 ```
 
-Note that using YAML Path enabled us to *search* the database connections for one with a known name.  YAML Path enables many other ways to search for a value, say when you don't actually know the full name, or need to use a RegEx to find it.
+Note that using YAML Path enabled us to *search* the database connections for one with a known name (`name=reports`).  YAML Path empowers many other ways to search for a value, like when you don't actually know the full name or need to use a RegEx to find it.  You can even search against a property other than `name` in the same ways.
 
-What if we needed a more complex answer, like, "List the names of all database connections with host-names outside of domain1.tld."  Try this:
+What if we needed a more complex answer like, "List the names of all database connections with host-names outside of domain1.tld."  Try this:
 
 ```shell
 #!/bin/bash
