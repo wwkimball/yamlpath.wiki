@@ -1,5 +1,7 @@
 1. [Introduction](#introduction)
 1. [Reading Scalar Data Into Shell Scripts](#reading-scalar-data-into-shell-scripts)
+    1. [Scalar Hash Properties](#scalar-hash-properties)
+    1. [Scalar Array Elements](#scalar-array-elements)
 
 ## Introduction
 
@@ -11,7 +13,11 @@ Data access using YAML Paths via `yaml-get` is already well covered in the vario
 
 ## Reading Scalar Data Into Shell Scripts
 
-Scalar data is any single, simple piece of data like a number, string (text), or boolean (true/false).  In the simplest case, you want just one such piece of data from a YAML/JSON/EYAML/compatible file into your shell script.  Take for example this data file:
+Scalar data is any single, simple piece of data like a number, string (text), or boolean (true/false).  In the simplest case, you want just one such piece of data from a YAML/JSON/EYAML/compatible file into your shell script.  The following sections explore gathering a single Scalar value from different kinds of YAML data structures.
+
+### Scalar Hash Properties
+
+Take for example this data file:
 
 File:  **get1.yaml**
 
@@ -36,6 +42,8 @@ echo "Got:  ${thisSeveral}"
 ```
 
 This prints:  `Got:  levels`.
+
+### Scalar Array Elements
 
 In some cases, the Scalar you want is exactly one element of an Array.
 
@@ -67,3 +75,7 @@ echo "Got:  ${thisSeveral}"
 This prints `Got:  and`.
 
 What if you need the *last* array element and don't know how many elements there are?  `yaml-get` permits using a negative index to draw from the end of an Array with `-1` being the last element, `-2` being the second-to-last, and so on.
+
+### Scalar Array-of-Hash (Object) Properties
+
+(more to come)
