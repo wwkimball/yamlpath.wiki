@@ -2,6 +2,7 @@
 1. [Reading Scalar Data Into Shell Scripts](#reading-scalar-data-into-shell-scripts)
     1. [Scalar Hash Properties](#scalar-hash-properties)
     1. [Scalar Array Elements](#scalar-array-elements)
+    1. [Scalar Array-of-Hash (Object) Properties](#scalar-array-of-hash-object-properties)
 
 ## Introduction
 
@@ -78,4 +79,64 @@ What if you need the *last* array element and don't know how many elements there
 
 ### Scalar Array-of-Hash (Object) Properties
 
-(more to come)
+The data is sometimes comprised of an Array-of-Hashes (AKA:  Array of Objects) and you won't always know precisely where in the Array the desired Hash is.  With the immensely powerful YAML Path syntax, these cases are trivial for `yaml-get` to solve.  Suppose you have this data:
+
+File:  **get3.yaml**
+
+```yaml
+connections:
+  database:
+    - name: oltp
+      host: oltp.domain1.tld
+      port: 5280
+      user: ENC[A1B2C3D4E5F67890]
+      pass: ENC[ABCDEF0123456789]
+    - name: reports
+      host: reports.domain1.tld
+      port: 5280
+      user: ENC[0A1B2C3D4E5F6789]
+      pass: ENC[0123456789ABCDEF]
+    - name: consumer-db
+      host: consumer1.domain2.tld
+      port: 5280
+      user: ENC[FEDCBA9876543210]
+      pass: ENC[DEF0123ABD456789]
+```
+
+Note that because this example file holds secrete, is an EYAML file.  All of the values encrypted with `ENC[...some hex...]` cannot be read with the correct encryption key.  The `yaml-get` tool fully understands EYAML encryption but needs the key to decrypt the value for your shell script.  Any attempt to access the value without the key will result in an error like, "`CRITICAL:  Unable to decrypt value!  Please verify you are using the correct old EYAML keys and the value is not corrupt:  ENC[0A1B2C3D4E5F6789]`".  Setting up and using EYAML encryption keys to protect secrets in YAML files is beyond the scope of this tutorial, so please research EYAML should you be interested in this extremely useful technology.  For now, assume the correct keys are in use and are accessible to `yaml-get` in the expected default location.
+
+A trivial query for a shell script might be, "What is the user-name for the reports database connection?"  We could answer it like this:
+
+```shell
+#!/bin/bash
+# Get the decrypted value from the YAML file
+reportsUser=$(yaml-get --query=connections.database[name=reports].user get3.yaml)
+
+# Use the value
+some-db-client --user=$reportsUser --other-params --etc
+```
+
+Note that using YAML Path enabled us to *search* the database connections for one with a known name.  YAML Path enables many other ways to search for a value, say when you don't actually know the full name, or need to use a RegEx to find it.
+
+What if we needed a more complex answer, like, "List the names of all database connections with host-names outside of domain1.tld."  Try this:
+
+```shell
+#!/bin/bash
+# We are expecting 0-N results, so gather them into an Array
+externalHosts=($(yaml-get --query='/connections/database[!host$domain1.tld]/name' get3.yaml))
+
+# List out the matches
+if [ 0 -eq "${#externalHosts[@]}" ]; then
+    echo "No external database connections."
+else
+    for connectionName in "${externalHosts[@]}"; do
+        echo "External database connection name:  ${connectionName}"
+    done
+fi
+```
+
+With the example data, this script writes out:
+
+```text
+External database connection name:  consumer-db
+```
