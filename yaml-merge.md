@@ -1,8 +1,5 @@
 1. [Introduction](#introduction)
-1. [Simple Example](#simple-example)
-    1. [Whole File Merge](#whole-file-merge)
-    1. [Document Fragment Merge](#document-fragment-merge)
-    1. [CLI-Supplied Data](#cli-supplied-data)
+1. [Self-Help Documentation](#self-help-documentation)
 
 ## Introduction
 
@@ -30,74 +27,99 @@ precision is required, an INI-Style configuration file can be provided via the `
 * [[yaml-merge Anchor Options]]
 * [[yaml-merge Configuration File]]
 
-## Simple Example
+This page explores the various command-line arguments understood by `yaml-merge`. For real-world examples of using it, please check [[yaml-merge Examples]].
 
-Document: *LHS.yaml*
+## Self-Help Documentation
 
-```yaml
----
-deep:
-  hash:
-    structure:
-      key: value
-      leave: intact
+When the `--help` (`-h`) flag is passed to `yaml-merge`, it generate the following documentation:
+
+```text
+usage: yaml-merge [-h] [-V] [-c CONFIG] [-a {stop,left,right,rename}]
+                  [-A {all,left,right,unique}] [-H {deep,left,right}]
+                  [-O {all,deep,left,right,unique}] [-m YAML_PATH]
+                  [-o OUTPUT | -w OVERWRITE] [-b] [-D {auto,json,yaml}] [-S]
+                  [-d | -v | -q]
+                  [YAML_FILE [YAML_FILE ...]]
+
+Merges two or more YAML/JSON/Compatible files together.
+
+positional arguments:
+  YAML_FILE             one or more YAML files to merge, order-significant;
+                        use - to read from STDIN
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -V, --version         show program's version number and exit
+  -c CONFIG, --config CONFIG
+                        INI syle configuration file for YAML Path specified
+                        merge control options
+  -a {stop,left,right,rename}, --anchors {stop,left,right,rename}
+                        means by which Anchor name conflicts are resolved
+                        (overrides [defaults]anchors set via --config|-c and
+                        cannot be overridden by [rules] because Anchors apply
+                        to the whole file); default=stop
+  -A {all,left,right,unique}, --arrays {all,left,right,unique}
+                        default means by which Arrays are merged together
+                        (overrides [defaults]arrays but is overridden on a
+                        YAML Path basis via --config|-c); default=all
+  -H {deep,left,right}, --hashes {deep,left,right}
+                        default means by which Hashes are merged together
+                        (overrides [defaults]hashes but is overridden on a
+                        YAML Path basis in [rules] set via --config|-c);
+                        default=deep
+  -O {all,deep,left,right,unique}, --aoh {all,deep,left,right,unique}
+                        default means by which Arrays-of-Hashes are merged
+                        together (overrides [defaults]aoh but is overridden on
+                        a YAML Path basis in [rules] set via --config|-c);
+                        default=all
+  -m YAML_PATH, --mergeat YAML_PATH
+                        YAML Path indicating where in left YAML_FILE the right
+                        YAML_FILE content is to be merged; default=/
+  -o OUTPUT, --output OUTPUT
+                        Write the merged result to the indicated nonexistent
+                        file
+  -w OVERWRITE, --overwrite OVERWRITE
+                        Write the merged result to the indicated file; will
+                        replace the file when it already exists
+  -b, --backup          save a backup OVERWRITE file with an extra .bak
+                        file-extension; applies only to OVERWRITE
+  -D {auto,json,yaml}, --document-format {auto,json,yaml}
+                        Force the merged result to be presented in one of the
+                        supported formats or let it automatically match the
+                        known file-name extension of OUTPUT|OVERWRITE (when
+                        provided), or match the type of the first document;
+                        default=auto
+  -S, --nostdin         Do not implicitly read from STDIN, even when there are
+                        no - pseudo-files in YAML_FILEs with a non-TTY session
+  -d, --debug           output debugging details
+  -v, --verbose         increase output verbosity
+  -q, --quiet           suppress all output except errors (implied when
+                        -o|--output is not set)
+
+            The CONFIG file is an INI file with up to three sections:
+            [defaults] Sets equivalents of -a|--anchors, -A|--arrays,
+                       -H|--hashes, and -O|--aoh.
+            [rules]    Each entry is a YAML Path assigning -A|--arrays,
+                       -H|--hashes, or -O|--aoh for precise nodes.
+            [keys]     Wherever -O|--aoh=DEEP, each entry is treated as a
+                       record with an identity key.  In order to match RHS
+                       records to LHS records, a key must be known and is
+                       identified on a YAML Path basis via this section.
+                       Where not specified, the first attribute of the first
+                       record in the Array-of-Hashes is presumed the identity
+                       key for all records in the set.
+
+            The left-to-right order of YAML_FILEs is significant.  Except
+            when this behavior is deliberately altered by your options, data
+            from files on the right overrides data in files to their left.
+            Only one input file may be the - pseudo-file (read from STDIN).
+            When no YAML_FILEs are provided, - will be inferred as long as you
+            are running this program without a TTY (unless you set
+            --nostdin|-S).  Any file, including input from STDIN, may be a
+            multi-document YAML or JSON file.
+
+            For more information about YAML Paths, please visit
+            https://github.com/wwkimball/yamlpath.
 ```
 
-There are a few ways to change `value` to `New Value`.  You could just use the `yaml-set` command rather than `yaml-merge`, like so:
-`yaml-set --change=/deep/hash/structure/key --value='New Value' LHS.yaml`
-
-But what if you don't want LHS.yaml to be modified, or you want the changed document on STDOUT, say to feed into a subsequent piped command?  This is where `yaml-merge` can help and there are multiple ways to solve these questions.  These include:
-
-1. Whole file merge where the RHS document contains the minimum data structure necessary to indicate where with the LHS document its data is to be merged.
-2. File fragment merge where only the desired RHS data is written and a `--mergeat` (`-m`) indicates where within the LHS document this RHS data is
-   to be merged.
-3. CLI-supplied merge data where only the desired RHS data is fed to `yaml-merge` via STDIN and a `--mergeat` (`-m`) indicates where within the LHS document this RHS data is to be merged.  The RHS data can be a proper YAML document, a proper JSON string, or a Python JSON-like string (without all the quoting of proper JSON).
-
-The following sections demonstrate all three approaches.
-
-### Whole File Merge
-
-You could create a complete RHS document as an entirely new YAML file, like this:
-
-Document: *RHS-FULL.yaml*
-
-```yaml
----
-deep:
-  hash:
-    structure:
-      key: New Value
-```
-
-To merge these two documents together, you'd simply execute:  `yaml-merge LHS.yaml RHS-FULL.yaml`
-
-While this would generate the desired outcome, far more complex LHS structures could be not only tedious, but also error-prone to build up a sufficient RHS document to affect the desired alteration.
-
-### Document Fragment Merge
-
-You could supply a document fragment for the RHS, like so:
-
-Document: *RHS-FRAGMENT.yaml*
-
-```yaml
----
-key: New Value
-```
-
-To merge the fragment into the whole, execute:  `yaml-merge --mergeat=/deep/hash/structure LHS.yaml RHS-FRAGMENT.yaml`
-
-### CLI-Supplied Data
-
-You could spare all versions of the RHS file and instead use STDIN to emulate a `yaml-set` call via `yaml-merge` to get the same outcome:  `echo 'New Value' | yaml-merge --mergeat=/deep/hash/structure/key LHS.yaml -`
-
-Notice that only the actual Scalar data was provided in this case because for this example, we were only trying to change a single String value.  You
-could provide the key-value pair of the destination and shorten the merge target path, like so:  `echo '{key: New Value}' | yaml-merge --mergeat=/deep/hash/structure LHS.yaml -`
-
-And naturally, any amount of the RHS can be provided as long as the supplied YAML Path places it precisely where you want it to be merged.  For example:
-
-```shell
-echo '{structure: {key: New Value}}' | \
-  yaml-merge --mergeat=/deep/hash LHS.yaml -`
-```
-
-And so on.
+(more to come)
