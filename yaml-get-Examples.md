@@ -78,7 +78,7 @@ What if you need the *last* array element and don't know how many elements there
 
 ### All Scalar Array Elements
 
-When you need to read all elements of an Array into your script, ensure that the result will be printed vertically (one element per line).  Should your query print a JSON Array where all elements are on one line, tack a `/*` (shorthand for `[.!=""]`) onto the end of your YAML Path to switch the result to one element per line.
+When you need to read all elements of an Array into your script, ensure that the result will be printed vertically (one element per line).  Should your query print a JSON Array where all elements are on one line, tack a `*` segment (shorthand for `[.!=""]`) onto the end of your YAML Path to switch the result to one element per line.
 
 For this example, let's query some real-world data.  [benoitvallon](https://github.com/benoitvallon) has graciously provided a sample set of JSON data for anyone to query, [100 Best Books](https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json).  With a simple shell script that uses `yaml-get` to search the data, we can demonstrate precisely how to capture all elements of an Array result from `yaml-get`.  As a bonus to demonstrate further that `yaml-get` plays nicely with other common command-line tools, the output will be sorted and unique.
 
