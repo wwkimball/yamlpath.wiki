@@ -13,7 +13,7 @@ This page explores various real-world use-cases for the `yaml-merge` command-lin
 
 ## Simple Example
 
-Document: *LHS.yaml*
+Document: **LHS.yaml**
 
 ```yaml
 ---
@@ -40,7 +40,7 @@ The following sections demonstrate all three approaches.
 
 You could create a complete RHS document as an entirely new YAML file, like this:
 
-Document: *RHS-FULL.yaml*
+Document: **RHS-FULL.yaml**
 
 ```yaml
 ---
