@@ -90,8 +90,9 @@ File: **query-100-best-books.sh**
 # Perform simple queries against the "100 Best Books" offered publicly at:
 # https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json
 ###############################################################################
-searchFor=${1:?"ERROR:  Please indicate which attribute to query (author, title, language, etc.)."}
+searchFor=${1:?"ERROR:  Please provide a YAML Path to query (author, title, language, etc.)."}
 BOOKS_URL=https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json
+
 # Download the file if needed
 booksFile=/tmp/books.json
 if [ ! -f "$booksFile" ]; then
