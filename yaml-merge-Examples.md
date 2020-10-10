@@ -4,6 +4,9 @@
     1. [Document Fragment Merge](#document-fragment-merge)
     1. [CLI-Supplied Data](#cli-supplied-data)
 
+
+This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
+
 ## Introduction
 
 This page explores various real-world use-cases for the `yaml-merge` command-line tool.
