@@ -2,6 +2,7 @@
 1. [Reading Scalar Data Into Shell Scripts](#reading-scalar-data-into-shell-scripts)
     1. [Scalar Hash Properties](#scalar-hash-properties)
     1. [Scalar Array Elements](#scalar-array-elements)
+    1. [All Scalar Array Elements](#all-scalar-array-elements)
     1. [Scalar Array-of-Hash (Object) Properties](#scalar-array-of-hash-object-properties)
 
 ## Introduction
@@ -74,6 +75,75 @@ echo "Got:  ${thisSeveral}"
 This prints `Got:  and`.
 
 What if you need the *last* array element and don't know how many elements there are?  `yaml-get` permits using a negative index to draw from the end of an Array with `-1` being the last element (because `-0` is not different from `0`), `-2` being the second-to-last, and so on.
+
+### All Scalar Array Elements
+
+When you need to read all elements of an Array into your script, ensure that the result will be printed vertically (one element per line).  Should your query print a JSON Array where all elements are on one line, tack a `/*` (shorthand for `[.!=""]`) onto the end of your YAML Path to switch the result to one element per line.
+
+For this example, let's query some real-world data.  [benoitvallon](https://github.com/benoitvallon) has graciously provided a sample set of JSON data for anyone to query, [100 Best Books](https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json).  With a simple shell script that uses `yaml-get` to search the data, we can demonstrate precisely how to capture all elements of an Array result from `yaml-get`.  As a bonus to demonstrate further that `yaml-get` plays nicely with other common command-line tools, the output will be sorted and unique.
+
+File: **query-100-best-books.sh**
+
+```shell
+#!/bin/bash
+###############################################################################
+# Perform simple queries against the "100 Best Books" offered publicly at:
+# https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json
+###############################################################################
+searchFor=${1:?"ERROR:  Please indicate which attribute to query (author, title, language, etc.)."}
+BOOKS_URL=https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json
+# Download the file if needed
+booksFile=/tmp/books.json
+if [ ! -f "$booksFile" ]; then
+	wget --quiet --output-document="$booksFile" $BOOKS_URL
+	if [ 0 -ne $? ]; then
+		echo "ERROR:  Unable to download the books data file!" >&2
+		exit 2
+	fi
+fi
+
+# Capture all results into an Array, using \n to separate each answer so spaces
+# in the results won't disrupt the Array structure.
+IFS=$(echo -en "\n\b")
+answerList=($(yaml-get --query="${searchFor}" "$booksFile" | sort | uniq))
+if [ 1 -gt "${#answerList[@]}" ]; then
+	echo "Query produced no matches:  ${searchFor}"
+	exit 1
+fi
+
+# Print the results
+echo "Matches:"
+for answer in "${answerList[@]}"; do
+	echo "* ${answer}"
+done
+
+cat <<EOM
+
+This "100 Best Books" data was gracoiusly provided by
+https://github.com/benoitvallon and is publicly available at
+${BOOKS_URL}
+EOM
+```
+
+This shell script accepts a YAML Path as its only input, enabling users to query for simple data like `author` to produce a lengthy report.  It also allows for more interesting queries like, "Which books were printed before year 0?"  Such a query produces:
+
+```shell
+$ ./query-100-best-books.sh '[year < 0].title'
+Matches:
+* Iliad
+* Mahabharata
+* Medea
+* Odyssey
+* Oedipus the King
+* Ramayana
+* The Aeneid
+* The Book Of Job
+* The Epic Of Gilgamesh
+
+This "100 Best Books" data was gracoiusly provided by
+https://github.com/benoitvallon and is publicly available at
+https://raw.githubusercontent.com/benoitvallon/100-best-books/master/books.json
+```
 
 ### Scalar Array-of-Hash (Object) Properties
 
