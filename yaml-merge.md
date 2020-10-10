@@ -122,4 +122,13 @@ optional arguments:
             https://github.com/wwkimball/yamlpath.
 ```
 
+For a deep dive into each of these options:
+
+* `--config` (`-c`) is discussed at [[yaml-merge Configuration File]].
+* `--anchors` (`-a`) is discussed at [[yaml-merge Anchor Options]].
+* `--arrays` (`-A`) is discussed at [[yaml-merge Array Options]].
+* `--hashes` (`-H`) is discussed at [[yaml-merge Hash Options]].
+* `--aoh` (`-O`) is discussed at [[yaml-merge Array-of-Hash Options]].
+* `--mergeat` (`-m`)
+
 (more to come)
