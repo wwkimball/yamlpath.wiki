@@ -5,18 +5,12 @@
 
 The `yaml-merge` command-line tool supports merging multiple YAML/Compatible files together.  It also enables writing arbitrary simple or complex data to a YAML/Compatible document at any YAML Path, accepting such input from STDIN (the `-` pseudo-file), other compatible files, or both.  The tool requires at least 2 YAML_FILEs as input.  Any *one* of them can be the `-` pseudo-file.  Content is merged from the files, one at a time in sequence from left-to-right, into the first file's content.  This is known as "RHS into LHS" merging (Right-Hand-Side content is merged into the Left-Hand-Side document).  No files are changed by this process; merging is performed entirely in memory.
 
-The `yaml-merge` tool defaults to writing its merged results to STDOUT.  In order to direct the results to another file, you can set the `--output` (`-o`)
-argument, or redirect output using the operators specific to your operating system, like `>` and `>>`.  Whether the merged document is written to a file
-or STDOUT, it will have been stripped of all comments and empty lines.  This is necessary because there isn't a simple way to merge the arbitrary text of
-comments while retaining their relative position to other nodes.
+The `yaml-merge` tool defaults to writing its merged results to STDOUT, suppressing all non-error messaging.  In order to direct the results to another file, you can set the `--output` (`-o`) argument, or redirect output using the operators specific to your operating system, like `>` and `>>`.  Whether the merged document is written to a file or STDOUT, it will have been stripped of all comments and empty lines.  This is necessary because there isn't a simple way to merge the arbitrary text of comments while retaining their relative position to other nodes.
 
 Not all merges are possible.  There is no logical way to merge a Scalar or Array into a Hash without specifying a key to receive the new data (say, by
 using `--mergeat`/`-m`).  Two documents with conflicting Anchors cannot be merged unless you select one of the `--anchors` (`-a`) options other than
 `stop` (the default).  When an impossible merge condition is met, the tool will stop and emit an informative error message.  Other conditions will be
 coallesced, like merging a Hash or Scalar into an Array will result in merely adding the new data as a new element of the Array.
-
-With the `--mergeat` (`-m`) argument, you can direct all RHS content to one or more LHS destinations indicated via YAML Path.  This enables users to merge
-together data fragments or even arbitrary data structure rather than premade, otherwise complete documents.  Specifying a YAML Path which matches zero nodes will result in the missing structure being created on-the-fly, if possible.
 
 Users have complete control over how the merge is performed.  Default merging behaviors can be adjusted via CLI arguments to `yaml-merge`.  Where greater
 precision is required, an INI-Style configuration file can be provided via the `--config` (`-c`) argument.  These advanced merge control behaviors are explored elsewhere:
@@ -129,6 +123,12 @@ For a deep dive into each of these options:
 * `--arrays` (`-A`) is discussed at [[yaml-merge Array Options]].
 * `--hashes` (`-H`) is discussed at [[yaml-merge Hash Options]].
 * `--aoh` (`-O`) is discussed at [[yaml-merge Array-of-Hash Options]].
-* `--mergeat` (`-m`)
-
-(more to come)
+* `--mergeat` (`-m`) enables directing all RHS content to one or more LHS destinations indicated via YAML Path.  This enables users to merge data fragments or even arbitrary data structure from the RHS rather than premade, otherwise complete documents.  Specifying a YAML Path which matches zero nodes will result in the missing structure being created on-the-fly, if possible.
+* `--output` (`-o`) is a safe document creation option; it will refuse to overwrite any pre-existing file.  Setting this option enables seeing all status messages as the merge is performed.
+* `--overwrite` (`-w`) is an unsafe document creation option; it will overwrite the target file if it already exists.  This is particularly useful when you wish to deliberately change one of the files which you are also using as an input file.  Setting this option enables seeing all status messages as the merge is performed.  When the target file does not already exist, it will be created.
+* `--backup` (`-b`) is useful only when also setting `--overwrite` (`-w`) and the target file already exists, causing the original file to be renamed before it is overwritten, giving it a .bak file extension.
+* `--document-format` (`-D`) enables overriding any inference of the output document type, whether it is written to STDOUT or any target file specified via `--output` (`-o`) or `--overwrite` (`-w`).  This is particularly useful when you wish to convert between document formats, like YAML to JSON or JSON to YAML.
+* `--nostdin` (`-S`) blocks this tool from reading STDIN content, even when it is available.
+* `--debug` (`-d`) is effective only when `--output` (`-o`) or `--overwrite` (`-w`) are also set.  This option generates a vast amount of detailed information about the documents as they are read and merged.  It is particularly helpful when tracing YAML Path behavior or troubleshooting other merge options.
+* `--verbose` (`-v`) is effective only when `--output` (`-o`) or `--overwrite` (`-w`) are also set.  This option may generate slightly more status messages as documents are read and merged.  This can be helpful when tracing the sequence of document merges.
+* `--quiet` (`-q`) is the default messaging level when the merge result is written to STDOUT.  This keeps all other messaging out of the document.  It can be manually set when also setting `--output` (`-o`) or `--overwrite` (`-w`) to mute normal messages.
