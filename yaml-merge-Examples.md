@@ -58,7 +58,7 @@ While this would generate the desired outcome, far more complex LHS structures c
 
 You could supply a document fragment for the RHS, like so:
 
-Document: *RHS-FRAGMENT.yaml*
+Document: **RHS-FRAGMENT.yaml**
 
 ```yaml
 ---
