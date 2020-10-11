@@ -12,9 +12,9 @@ This project strives to allow users and other developers to **parse and edit** Y
 
 ## What is a YAML Path?
 
-Expressed using [standardized, intuitive path segment notation](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path), a **YAML Path** is a *human-friendly* means of identifying or searching for one *or more* nodes within [YAML](https://yaml.org/), [EYAML](https://github.com/voxpupuli/hiera-eyaml), or compatible data structures like [JSON](https://www.json.org/).  The core idea here is to make it *easy* to find or change the data users need from the command-line, other text input, or Python API.  In fact, multiple representations of YAML Paths are supported, enabling users to express paths in whatever way is most intuitive to them.
+Expressed using [standardized, intuitive path segment notation](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path), a **YAML Path** is a *human-friendly* means of identifying or searching for one *or more* nodes within [YAML](https://yaml.org/), [JSON](https://www.json.org/), [EYAML](https://github.com/voxpupuli/hiera-eyaml), or compatible data structures.  The core idea here is to make it *easy* to find or change the data users need from the command-line, other text input, or Python API.  In fact, multiple representations of YAML Paths are supported, enabling users to express paths in whatever way is most intuitive to them.
 
-> **Wait... did you say JSON**?  Yes; since specification version 1.2, YAML has been a superset of JSON.  This means any valid JSON is also valid YAML, so YAML Paths also work perfectly well against JSON data.
+> **Wait... did you say JSON**?  Yes, YAML is a superset of JSON.  This means any valid JSON is also valid YAML, so YAML Paths also work perfectly well against JSON data.
 
 ## Why Adopt the YAML Path Standard?
 
