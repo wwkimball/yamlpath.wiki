@@ -2,7 +2,7 @@ There are three types of wildcard segments:
 
 1. Match every immediate child.
 1. Match every leaf node.
-1. A convenience shorthand for [Array Element Searches](Segment:-Array-Element-Searches) and [Hash Attribute Searches](Segment:-Hash-Attribute-Searches).
+1. A convenience shorthand for [Array Element Searches](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Element-Searches) and [Hash Attribute Searches](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Attribute-Searches).
 
 ## Match Every Immediate Child
 
