@@ -65,7 +65,7 @@ The `*` segment will also expand [Collector](https://github.com/wwkimball/yamlpa
 ["alpha", "bravo", "charlie", "delta", "value 1", "value 2", "", "value 3", "value 4"]
 ```
 
-Should you need to vertically expand the matches (say, to ingress them into an Array in a downstream process which doesn't readily parse JSON), you can add a `*` segment, like `((array_values.*)+(hash_structure.*))*` to produce instead:
+Should you need to vertically expand the matches (say, to ingress them into an Array in a downstream process which doesn't readily parse JSON), you can add a `*` segment, like `((array_values.*)+(hash_structure.*))*` or `/((array_values.*)+(hash_structure.*))/*` to produce instead:
 
 ```text
 alpha
@@ -84,6 +84,10 @@ value 4
 This is a standalone `**` (double star) as a YAML Path segment.  It looks like `some.path.**` or `/some/path/**`.  More segments may follow it.
 
 This is a traversal segment which causes YAML Path operations to deeply traverse the document from that point.  When there are no further segments in the YAML Path, every leaf node (Scalar value) is matched.  When the YAML Path has at least one further segment, it (and all further segments) must match subsequent nodes (anywhere deeper than that point in the document) or none are matched.  Results can be collected.
+
+### Match Every Leaf, No Matter How Deep
+
+When you want every leaf node (Scalar value) within the document from any point defined by the YAML Path prefix, use `**`.  When used at the document root, this will match every leaf node within the entire document.
 
 ## Search Shorthand
 
