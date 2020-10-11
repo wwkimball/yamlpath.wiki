@@ -10,7 +10,7 @@ This is a standalone `*` (single star) as a YAML Path segment.  It looks like `s
 
 This is identical to a Search segment where the search term is `[.!=""]`.  This translates to "match every Hash key for which its name is not empty and every Array element which is not empty".  This operator also vertically expands results from Collectors, effectively breaking them out from an Array-per-line to one-Scalar-per-line.  If you place this inside a Collector, the results will still be collected into an Array.
 
-### Single Star Examples
+### Match Every Non-Null Array Element and Every Non-Empty Hash Key
 
 When you just want every non-empty immediate child:
 
@@ -56,6 +56,8 @@ value 4
 ```
 
 Notice that the empty value for "keyM" was included in the results.  This is because -- against Hash data structures -- the `*` segment matches against *key* names, not their values.
+
+### Expand Collector Results
 
 The `*` segment will also expand [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results (breaking them out of Array form).  For example, `(array_values.*)+(hash_structure.*)` normally returns a single Array match:
 
