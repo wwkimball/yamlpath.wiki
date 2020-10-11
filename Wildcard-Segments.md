@@ -85,9 +85,127 @@ This is a standalone `**` (double star) as a YAML Path segment.  It looks like `
 
 This is a traversal segment which causes YAML Path operations to deeply traverse the document from that point.  When there are no further segments in the YAML Path, every leaf node (Scalar value) is matched.  When the YAML Path has at least one further segment, it (and all further segments) must match subsequent nodes (anywhere deeper than that point in the document) or none are matched.  Results can be collected.
 
-### Match Every Leaf, No Matter How Deep
+### No Matter How Deep
 
 When you want every leaf node (Scalar value) within the document from any point defined by the YAML Path prefix, use `**`.  When used at the document root, this will match every leaf node within the entire document.
+
+```yaml
+---
+this:
+  is:
+    a:
+      hash: data
+    structure: with
+  several: levels
+
+another:
+  hash:
+    - with
+    - its
+    - own
+  child:
+    - nodes
+    - and
+    - data
+
+yet_another_hash:
+  - name: except
+    property: this
+  - name: one
+    property: is
+  - name: comprised
+    property: of
+  - name: an
+    property: Array
+  - name: of
+    property: Hashes
+```
+
+Some examples of using `**`:
+
+* `this.**` or `/this/**`
+
+```text
+data
+with
+levels
+```
+
+* `another.**` or `/another/**`:
+
+```text
+with
+its
+own
+nodes
+and
+data
+```
+
+* `yet_another_hash.**` or `/yet_another_hash/**`:
+
+```text
+except
+this
+one
+is
+comprised
+of
+an
+Array
+of
+Hashes
+```
+
+* `**` or `/**`:
+
+```text
+data
+with
+levels
+with
+its
+own
+nodes
+and
+data
+except
+this
+one
+is
+comprised
+of
+an
+Array
+of
+Hashes
+```
+
+### Filtering the Traversal
+
+When you're not quite looking for **everything** in the document but don't know precisely where within the document the data-of-interest resides, you can filter the matches.  By adding further YAML Path segments after the `**` segment, you restrict matched nodes to only those which also match the following segments.  For example:
+
+* Using the same sample document from above, suppose you know that *somewhere* within it resides a Hash named `a` with an immediate child named `hash`.  You want whatever *that* points at.  No matter how shallow or deeply the document, you can find it using `**.a.hash` or `/**/a/hash`.  This returns:
+
+```text
+data
+```
+
+* What if you just want everything within the document which has a `name` property?  Try `**.name` or `/**/name`.  With the sample data, this yields:
+
+```text
+except
+one
+comprised
+an
+of
+```
+
+* Suppose you know some ancestor and some descendant but you don't care what's between them?  You can use multiple traversal segments.  Against the sample data, try `this.**.a.**` or `/this/**/a/**`:
+
+```text
+data
+```
 
 ## Search Shorthand
 
