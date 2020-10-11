@@ -1,3 +1,14 @@
+1. [Introduction](#introduction)
+1. [Match Every Immediate Child](#match-every-immediate-child)
+    1. [Match Every Non-Null Array Element and Every Non-Empty Hash Key](#match-every-non-null-array-element-and-every-non-empty-hash-key)
+    1. [Expand Collector Results](#expand-collector-results)
+1. [Match Every Leaf Node](#match-every-leaf-node)
+    1. [No Matter How Deep](#no-matter-how-deep)
+    1. [Filtering the Traversal](#filtering-the-traversal)
+1. [Search Shorthand](#search-shorthand)
+
+## Introduction
+
 There are three types of wildcard segments:
 
 1. Match every immediate child.
@@ -59,13 +70,13 @@ Notice that the empty value for "keyM" was included in the results.  This is bec
 
 ### Expand Collector Results
 
-The `*` segment will also expand [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results (breaking them out of Array form).  For example, `(array_values.*)+(hash_structure.*)` normally returns a single Array match:
+The `*` segment will also expand [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results (breaking them out of Array form).  For example, `(array_values.*)+(hash_structure.*)` normally returns an Array:
 
 ```text
 ["alpha", "bravo", "charlie", "delta", "value 1", "value 2", "", "value 3", "value 4"]
 ```
 
-Should you need to vertically expand the matches (say, to ingress them into an Array in a downstream process which doesn't readily parse JSON), you can add a `*` segment, like `((array_values.*)+(hash_structure.*))*` or `/((array_values.*)+(hash_structure.*))/*` to produce instead:
+Should you need to vertically expand the matches (say, to ingress them into an Array in a downstream process which doesn't readily parse JSON), you can add a `*` segment, like `((array_values.*)+(hash_structure.*))*` or `/(array_values.*)+(hash_structure.*)/*` to produce instead:
 
 ```text
 alpha
