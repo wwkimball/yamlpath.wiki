@@ -3,9 +3,9 @@
 
 ## Introduction
 
-The `yaml-merge` command-line tool supports merging multiple YAML/Compatible files together.  It also enables writing arbitrary simple or complex data to a YAML/Compatible document at any YAML Path, accepting such input from STDIN (the `-` pseudo-file), other compatible files, or both.  The tool requires at least 2 YAML_FILEs as input.  Any *one* of them can be the `-` pseudo-file.  Content is merged from the files, one at a time in sequence from left-to-right, into the first file's content.  This is known as "RHS into LHS" merging (Right-Hand-Side content is merged into the Left-Hand-Side document).  No files are changed by this process; merging is performed entirely in memory.
+The `yaml-merge` command-line tool supports merging multiple YAML/Compatible files together.  It also enables writing arbitrary simple or complex data to a YAML/JSON/Compatible document at any YAML Path, accepting such input from STDIN (the `-` pseudo-file), other compatible files, or both.  Any *one* input file may be the `-` pseudo-file (explicit or implied).  Any of the files may contain multiple documents, properly demarcated.  Content is merged from the files, one at a time in sequence from top-to-bottom, left-to-right, into the first document's content.  This is known as "RHS into LHS" merging (Right-Hand-Side content is merged into the Left-Hand-Side document).  No files are changed by this process unless you specifically instruct the tool to overwrite a pre-existing file; merging is performed entirely in memory.
 
-The `yaml-merge` tool defaults to writing its merged results to STDOUT, suppressing all non-error messaging.  In order to direct the results to another file, you can set the `--output` (`-o`) argument, or redirect output using the operators specific to your operating system, like `>` and `>>`.  Whether the merged document is written to a file or STDOUT, it will have been stripped of all comments and empty lines.  This is necessary because there isn't a simple way to merge the arbitrary text of comments while retaining their relative position to other nodes.
+The `yaml-merge` tool defaults to writing its merged results to STDOUT, suppressing all non-error messaging.  In order to direct the results to another file, you can set the `--output` (`-o`) argument (will not overwrite existing files), `--overwrite` (`-w`) argument (will overwrite an existing file), or redirect output using the operators specific to your operating system, like `>`.  When using `>>`, be sure to inject an appropriate document stop-start marker (`...\n-`) when appending to a YAML document.  Whether the merged document is written to a file or STDOUT, it will have been stripped of all comments and empty lines.  This is necessary because there isn't a simple, sensible way to merge the arbitrary text of comments while retaining their relative position to other nodes.
 
 Not all merges are possible.  There is no logical way to merge a Scalar or Array into a Hash without specifying a key to receive the new data (say, by
 using `--mergeat`/`-m`).  Two documents with conflicting Anchors cannot be merged unless you select one of the `--anchors` (`-a`) options other than
@@ -13,7 +13,7 @@ using `--mergeat`/`-m`).  Two documents with conflicting Anchors cannot be merge
 coallesced, like merging a Hash or Scalar into an Array will result in merely adding the new data as a new element of the Array.
 
 Users have complete control over how the merge is performed.  Default merging behaviors can be adjusted via CLI arguments to `yaml-merge`.  Where greater
-precision is required, an INI-Style configuration file can be provided via the `--config` (`-c`) argument.  These advanced merge control behaviors are explored elsewhere:
+precision is required, an INI-Style configuration file can be provided via the `--config` (`-c`) argument.  These advanced merge control behaviors are explored on these pages:
 
 * [[yaml-merge Array Options]]
 * [[yaml-merge Hash Options]]
