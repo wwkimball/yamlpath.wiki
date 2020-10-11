@@ -55,7 +55,7 @@ value 3
 value 4
 ```
 
-Notice that the empty value for "keyM" was included in the results.  This is because -- against Hash data structures -- the `*` segment matches against *key* names, not their values.
+Notice that the empty value for "keyM" was included in the results.  This is because -- against Hash data structures -- the `*` segment matches against *key* names, yielding whatever data they identify.
 
 ### Expand Collector Results
 
