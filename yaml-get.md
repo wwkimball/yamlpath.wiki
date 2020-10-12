@@ -23,8 +23,8 @@ a complex data-type (Array or Hash), a JSON dump is produced to represent it.
 EYAML can be employed to decrypt the values.
 
 positional arguments:
-  YAML_FILE             the YAML file to query; use - to read from STDIN or
-                        leave empty and send content via a non-TTY session
+  YAML_FILE             the YAML file to query; omit or use - to read from
+                        STDIN
 
 optional arguments:
   -h, --help            show this help message and exit
