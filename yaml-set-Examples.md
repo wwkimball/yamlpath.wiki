@@ -1,4 +1,7 @@
 1. [Introduction](#introduction)
+1. [Password Rotation](#password-rotation)
+    1. [Unverified Changes](#unverified-changes)
+    1. [Verified Changes](#verified-changes)
 
 ## Introduction
 
@@ -89,7 +92,7 @@ Note that this script requires the former password to be found at `/credentials/
 
 ### Unverified Changes
 
-It is best-practice to verify sensitive values before changing them, *when you have knowledge of the former values*.  When you do not have the old value or simply don't care, you can make an unverified change.  This would look like:  `some-password-generator | yaml-set --change=/credentials/password --saveto=/credentials/password_old --stdin --eyamlcrypt CREDENTIALS.YAML`
+When you do not have the old value, cannot verify the old value, simply don't care, or cannot risk exposing the *old* value in your machine's process list or command history, you can make an unverified change.  This would look like:  `some-password-generator | yaml-set --change=/credentials/password --saveto=/credentials/password_old --stdin --eyamlcrypt CREDENTIALS.YAML`
 
 In this example, another fictitious command, `some-password-generator`, securely produces a new password which is piped into `yaml-set` across STDIN.  This value cannot be snooped.  Further, the `yaml-set` command encrypts the value using EYAML and the system- or user-default encryption keys available to the system running the command.  The new password is not disclosed during this change and it is encrypted at storage.
 
@@ -132,4 +135,12 @@ credentials:
 
 You can see the former password was moved to a newly created key where specified, `/credentials/password_old`, and the new password was put in its place at `/credentials/password`.
 
-(more to come)
+The password will be changed on the remote system when next the helper script, ROTATE-PASSWORD.SH, runs.
+
+**WARNING**:  The ROTATE-PASSWORD.SH script -- or whatever its real-world equivalent -- must run before the above `yaml-set` command runs again lest the original password be forever lost.  This is one consequence of not verifying the old value before rotating it.  You can create one more level of defense against such an accident by adding the `--backup` flag to `yaml-set`, but that gives only one more change roll-back.  Two runs of the `yaml-set` command above would still cause the original value to be lost.
+
+### Verified Changes
+
+When possible, you should verify the old credentials before rotating them.  There are multiple means of doing so.  You could (should) first attempt to establish an ephemeral logon session using the old credentials.  This case is not presented in this discussion.  Rather, if you have access to the old credentials and don't fear exposing them to the process list on whatever machine is conducting the credential rotation, you can use `yaml-set` to enforce that the old value is presently set before attempting to change it.  Such a command would look like:  `some-password-generator | yaml-set --change=/credentials/password --saveto=/credentials/password_old --stdin --eyamlcrypt --check="THE OLD VALUE" CREDENTIALS.YAML` (where "THE OLD VALUE" is the actual, unencrypted original value).
+
+This produces output like that of [the previous case](#unverified-changes) with one exception:  should the check value be wrong, no change will be made and an informative error message will be printed to STDERR.  Because the original value is displayed on the command-line, this should be considered a last-resort assurance of valid credential rotation.
