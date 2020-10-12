@@ -16,17 +16,18 @@ usage: yaml-set [-h] [-V] -g YAML_PATH [-a VALUE | -f FILE | -i | -R LENGTH]
                 [-F {bare,boolean,default,dquote,float,folded,int,literal,squote}]
                 [-c CHECK] [-s YAML_PATH] [-m] [-b]
                 [-t ['.', '/', 'auto', 'dot', 'fslash']] [-M CHARS] [-e]
-                [-x EYAML] [-r PRIVATEKEY] [-u PUBLICKEY] [-d | -v | -q]
-                YAML_FILE
+                [-x EYAML] [-r PRIVATEKEY] [-u PUBLICKEY] [-S] [-d | -v | -q]
+                [YAML_FILE]
 
-Changes one or more Scalar values in a YAML/JSON/Compatible file at a
+Changes one or more Scalar values in a YAML/JSON/Compatible document at a
 specified YAML Path. Matched values can be checked before they are replaced to
 mitigate accidental change. When matching singular results, the value can be
 archived to another key before it is replaced. Further, EYAML can be employed
 to encrypt the new values and/or decrypt an old value before checking it.
 
 positional arguments:
-  YAML_FILE             the YAML file to update
+  YAML_FILE             the YAML file to update; omit or use - to read from
+                        STDIN
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -49,6 +50,8 @@ optional arguments:
                         characters from which to build a value for --random;
                         default=all upper- and lower-case letters and all
                         digits
+  -S, --nostdin         Do not implicitly read from STDIN, even when there is
+                        no YAML_FILE with a non-TTY session
   -d, --debug           output debugging details
   -v, --verbose         increase output verbosity
   -q, --quiet           suppress all output except errors
@@ -104,6 +107,7 @@ For a deeper dive into these options:
 * `--eyaml` (`-x`) specifies the fully-qualified path to the external `eyaml` command.  This is useful whenever you need to employ a custom version of `eyaml` or the command is not on the system PATH.
 * `--privatekey` (`-r`) specifies the EYAML private key to use with the external `eyaml` command when using `--check` (`-c`) to enforce that an old *encrypted* value is expected before replacing it.  For certain versions of the external `eyaml` command, it may also be required when encrypting new values with `--eyamlcrypt` (`-e`).  This value is necessary only when your user or system EYAML configuration does not already supply this key or you need to override it.
 * `--publickey` (`-u`) specifies the EYAML public key to use with the external `eyaml` command when using `--eyamlcrypt` (`-e`).  This value is necessary only when your user or system EYAML configuration does not already supply this key or you need to override it.
+* `--nostdin` (`-S`) is useful only when using this command-line tool in a context where data is available on STDIN but you do not wish this command to consume it *or* you need to block access to STDIN against any unintended attempts to read from it.
 * `--debug` (`-d`) generates a vast amount of detailed information as the document is parsed and the value changed.  It is particularly helpful when tracing YAML Path behavior or troubleshooting other options.
 * `--verbose` (`-v`) generates slightly more status messages as the value is changed.
 * `--quiet` (`-q`) suppresses normal status and processing messages.
