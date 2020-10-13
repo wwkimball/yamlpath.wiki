@@ -22,13 +22,21 @@ It is trivial to set precise values in YAML/JSON/EYAML/Compatible files from the
 ################################################################################
 # Aggregate and tally data, producing a simple report.
 ################################################################################
+reportFile=~/tally_report.yaml
 dateNow=$(date +%Y%m%d)
+
+# Merge all data files together (one per event source) and tally the number of
+# generated events for today, only.
 eventTally=$(yaml-merge \
                  --config=~/tally_report.ini \
-                 /var/aggregate_data/*.{yaml,json} \
+                 /var/aggregate_data/event-source-*.{yaml,json} \
              | yaml-get --query="date/${dateNow}/events/*/event_id" \
              | wc -l)
-yaml-set --change="/observations/${dateNow}" --value=$eventTally ~/tally_report.yaml
+
+# yaml-set requires the data file already exist, so make one when missing and
+# write the new tally to it.
+[ -f "$reportFile" ] || echo "---" >"$reportFile"
+yaml-set --change="/observations/${dateNow}" --value="$eventTally" "$reportFile"
 ```
 
 In this use-case, several tools are combined to parse a great many data files in order to tally the number of observed events per day.  A variable number of data files are first merged together.  From the merged result, a listing of every possible event type is made for the present day.  That list is tallied and the resulting number is stored in a shell script variable.  That variable is then written to a different data file; if the key for it doesn't already exist, it is created on-the-fly.
