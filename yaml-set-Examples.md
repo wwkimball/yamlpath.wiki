@@ -1,11 +1,36 @@
 1. [Introduction](#introduction)
+1. [Setting Values from Shell Scripts](#setting-value-from-shell-scripts)
 1. [Password Rotation](#password-rotation)
     1. [Unverified Changes](#unverified-changes)
     1. [Verified Changes](#verified-changes)
 
 ## Introduction
 
-This page explores various real-world use-cases for the [[yaml-set]] command-line tool.  This is not an exploration of the [[Segments-of-a-YAML-Path]].  Rather, some real-world use-cases will be presented here along with their solutions.
+This page explores various real-world use-cases for the [[yaml-set]] command-line tool.  This is not an exploration of the [[Segments-of-a-YAML-Path]], which are already well-covered.
+
+It is important to know that `yaml-set` exists to set exactly *one* value in an *existing* YAML/JSON/EYAML/Compatible file (even if the file is completely empty).  The structure to store the value does *not* have to pre-exist unless you set `--mustexist` (`-m`); this command can automatically build most missing structure like missing Hash keys and Array elements at any depth.
+
+Should you need to set *more than one value* at the same time or write to a file which *does not* pre-exist, use [[yaml-merge]], instead.
+
+## Setting Values from Shell Scripts
+
+It is trivial to set precise values in YAML/JSON/EYAML/Compatible files from the command-line or shell-script (or anything which can run commands or import Python libraries).  In the most rudimentary case, consider this shell script:
+
+```shell
+#!/bin/bash
+################################################################################
+# Implement a TEMPLATE data file for each new domain.  There are several places
+# within the data file where the TEMPLATE_DOMAIN would ordinarily need to be
+# updated by hand.
+################################################################################
+$newDomain=${1:?"ERROR:  You must set the new domain!"}
+domainFile="/var/www/domains/${newDomain}.json"
+rm -f "$domainFile"
+cp /var/lib/vendor/templates/domain_admin_template.json "$domainFile"
+yaml-set --change='/**/TEMPLATE_DOMAIN' --value="$newDomain" "$domainFile"
+```
+
+This simple script takes the name of a new domain, copies a template file into place, then changes *every* use of a predetermined placeholder throughout the entire data file with the new domain name.
 
 ## Password Rotation
 
