@@ -29,7 +29,7 @@ cat /var/lib/vendor/templates/domain_admin_template.json | \
     yaml-set --change='/**/TEMPLATE_DOMAIN' --value="$newDomain" >"$domainFile"
 ```
 
-This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain.
+This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain, writing the updated file into place.
 
 ## Password Rotation
 
