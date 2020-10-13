@@ -25,12 +25,11 @@ It is trivial to set precise values in YAML/JSON/EYAML/Compatible files from the
 ################################################################################
 $newDomain=${1:?"ERROR:  You must set the new domain!"}
 domainFile="/var/www/domains/${newDomain}.json"
-rm -f "$domainFile"
-cp /var/lib/vendor/templates/domain_admin_template.json "$domainFile"
-yaml-set --change='/**/TEMPLATE_DOMAIN' --value="$newDomain" "$domainFile"
+cat /var/lib/vendor/templates/domain_admin_template.json | \
+    yaml-set --change='/**/TEMPLATE_DOMAIN' --value="$newDomain" >"$domainFile"
 ```
 
-This simple script takes the name of a new domain, copies a template file into place, then changes *every* use of a predetermined placeholder throughout the entire data file with the new domain name.
+This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain.
 
 ## Password Rotation
 
