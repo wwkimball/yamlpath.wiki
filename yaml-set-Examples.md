@@ -26,7 +26,7 @@ dateNow=$(date +%Y%m%d)
 eventTally=$(yaml-merge \
                  --config=~/tally_report.ini \
                  /var/aggregate_data/*.{yaml,json} \
-             | yaml-get --query="/date/${dateNow}/events/*/event_id" \
+             | yaml-get --query="date/${dateNow}/events/*/event_id" \
              | wc -l)
 yaml-set --change="/observations/${dateNow}" --value=$eventTally ~/tally_report.yaml
 ```
