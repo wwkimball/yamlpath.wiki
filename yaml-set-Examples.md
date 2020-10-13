@@ -26,7 +26,8 @@ reportFile=~/tally_report.yaml
 dateNow=$(date +%Y%m%d)
 
 # Merge all data files together (one per event source) and tally the number of
-# generated events for today, only.
+# generated events for today, only.  Note that this is performed as a stream
+# operation; no files are changed by any of this.
 eventTally=$(yaml-merge \
                  --config=~/tally_report.ini \
                  /var/aggregate_data/event-source-*.{yaml,json} \
