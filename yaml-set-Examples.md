@@ -31,6 +31,8 @@ cat /var/lib/vendor/templates/domain_admin_template.json | \
 
 This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain, writing the updated file into place.  Note that only *whole* matches are made; any fields which combine the template variable with *anything else* are ignored.
 
+If you would rather replace anything and everything which contained the TEMPLATE_VARIABLE anywhere within it, you could use `/**/*TEMPLATE_VARIABLE*`, instead.  This however, would be less precise, replacing text like "something TEMPLATE_VARIABLE", "TEMPLATE_VARIABLE something else", and such.
+
 ## Password Rotation
 
 When dealing with secrets, use some form of encryption.  The `yaml-set` tool has native support for EYAML, which will be demonstrated here.  You can pipe in new values from any other encryption solution you have, but `yaml-set` won't be able to compare decrypted values for the `--check` (`-c`) option unless you use EYAML.
