@@ -1,5 +1,6 @@
 1. [Introduction](#introduction)
 1. [Setting Values from Shell Scripts](#setting-value-from-shell-scripts)
+    1. [Data Files As Templates](#data-files-as-templates)
 1. [Password Rotation](#password-rotation)
     1. [Unverified Changes](#unverified-changes)
     1. [Verified Changes](#verified-changes)
@@ -19,6 +20,26 @@ It is trivial to set precise values in YAML/JSON/EYAML/Compatible files from the
 ```shell
 #!/bin/bash
 ################################################################################
+# Aggregate and tally data, producing a simple report.
+################################################################################
+dateNow=$(date +%Y%m%d)
+eventTally=$(yaml-merge \
+                 --config=~/tally_report.ini \
+                 /var/aggregate_data/*.{yaml,json} \
+             | yaml-get --query="/dates/*/${dateNow}/event_id" \
+             | wc -l)
+yaml-set --change="/observations/${dateNow}" --value=$eventTally ~/tally_report.yaml
+```
+
+In this use-case, several tools are combined to parse a great many data files in order to tally the number of observed events per day.  A variable number of data files are first merged together.  From the merged result, a listing of every possible event type is made for the present day.  That list is tallied and the resulting number is stored in a shell script variable.  That variable is then written to a different data file; if the key for it doesn't already exist, it is created on-the-fly.
+
+### Data Files As Templates
+
+You can also combine `yaml-set`'s ability to stream document with YAML Path's wildcard segment to treat YAML/JSON/Compatible data files as templates.
+
+```shell
+#!/bin/bash
+################################################################################
 # Implement a TEMPLATE data file for each new domain.  There are several places
 # within the data file where the TEMPLATE_DOMAIN would ordinarily need to be
 # updated by hand.
@@ -26,10 +47,10 @@ It is trivial to set precise values in YAML/JSON/EYAML/Compatible files from the
 $newDomain=${1:?"ERROR:  You must set the new domain!"}
 domainFile="/var/www/domains/${newDomain}.json"
 cat /var/lib/vendor/templates/domain_admin_template.json | \
-    yaml-set --change='/**[.=TEMPLATE_DOMAIN]' --value="$newDomain" >"$domainFile"
+    yaml-set --change='**[.=TEMPLATE_DOMAIN]' --value="$newDomain" >"$domainFile"
 ```
 
-This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain, writing the updated file into place.  Note that only *whole* matches are made; any fields which combine the template variable with *anything else* are ignored.
+This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain, writing the updated file into place.  Note that only *exact* matches are made; any fields which combine the template variable with *anything else* are ignored.
 
 If you would rather replace anything and everything which contained the TEMPLATE_VARIABLE anywhere within it, you could use `/**/*TEMPLATE_VARIABLE*`, instead.  This however, would be less precise, replacing text like "something TEMPLATE_VARIABLE", "TEMPLATE_VARIABLE something else", and such.
 
