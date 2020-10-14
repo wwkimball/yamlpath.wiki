@@ -31,7 +31,7 @@ dateNow=$(date +%Y%m%d)
 eventTally=$(yaml-merge \
                  --config=~/tally_report.ini \
                  /var/event_data/event-source-*.{yaml,json} \
-             | yaml-get --query="/events/sources/*/date/${dateNow}/observations/*
+             | yaml-get --query="/events/sources/*/date/${dateNow}/observations/*"
              | wc -l)
 
 # yaml-set requires the data file already exist, so make one when missing and
