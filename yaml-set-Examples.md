@@ -31,7 +31,7 @@ dateNow=$(date +%Y%m%d)
 eventTally=$(yaml-merge \
                  --config=~/tally_report.ini \
                  /var/event_data/event-source-*.{yaml,json} \
-             | yaml-get --query="/date/${dateNow}/source/*/event_id" \
+             | yaml-get --query="/events/sources/*/date/${dateNow}/observations/*
              | wc -l)
 
 # yaml-set requires the data file already exist, so make one when missing and
@@ -41,6 +41,63 @@ yaml-set --change="/observations/${dateNow}" --value="$eventTally" "$reportFile"
 ```
 
 In this use-case, several tools are combined to parse a great many data files in order to tally the number of observed events per day.  A variable number of YAML and JSON data files are first merged together; none are changed by this process.  From the merged result, a listing of every possible event ID -- across all sources and types -- is made for the present day.  That list is tallied and the resulting number is stored in a shell script variable.  That variable is then written to a different YAML data file.  If the output file does not already exist, a minimally viable YAML file is created to receive the report data.  If the document structure and key for the new tally data doesn't already exist, it is created on-the-fly.
+
+To illustrate, suppose we have these two files (among many others):
+
+File: **event-source-anemometer.yaml**
+
+```yaml
+---
+events:
+  sources:
+    anemometer:
+      date:
+        20201008:
+          observations:
+            - time: 0041:33.548
+              data: 7
+              aux: NW
+            - time: 0041:33.983
+              data: 4
+              aux: N
+```
+
+File **event-source-barometer.json**
+
+```json
+{
+  "events":{
+    "sources":{
+      "barometer":{
+        "date":{
+          "20201008":{
+            "observations":[
+              {
+                "time":"0041:33.548",
+                "data":1048.72,
+                "aux":"Rising"
+              },
+              {
+                "time":"0041:33.983",
+                "data":1048.77,
+                "aux":"Rising"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Upon running the above shell script on the same day as the observations, we'd end up with a report YAML file like:
+
+```yaml
+---
+observations:
+  20201008: 4
+```
 
 ### Data Files As Templates
 
