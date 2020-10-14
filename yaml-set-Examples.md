@@ -9,9 +9,9 @@
 
 This page explores various real-world use-cases for the [[yaml-set]] command-line tool.  This is not an exploration of the [[Segments-of-a-YAML-Path]], which are already well-covered.
 
-It is important to know that `yaml-set` exists to set exactly *one* value in an *existing* YAML/JSON/EYAML/Compatible file (even if the file is completely empty).  The structure to store the value does *not* have to pre-exist unless you set `--mustexist` (`-m`); this command can automatically build most missing structure like missing Hash keys and Array elements at any depth.
+It is important to know that `yaml-set` exists to set exactly *one* value to one or more nodes simultaneously in an *existing* YAML/JSON/EYAML/Compatible file (even if the file is completely empty).  The structure to store the value does *not* have to pre-exist unless you set `--mustexist` (`-m`); this command can automatically build most missing structure like missing Hash keys and Array elements at any depth.
 
-Should you need to set *more than one value* at the same time or write to a file which *does not* pre-exist, use [[yaml-merge]], instead.
+Should you need to set *more than one discrete value* at the same time, set a complex value like an *entire* Array or Hash, or write to a file which *does not* already exist, use [[yaml-merge]], instead.
 
 ## Setting Values from Shell Scripts
 
@@ -30,8 +30,8 @@ dateNow=$(date +%Y%m%d)
 # operation; no files are changed by any of this.
 eventTally=$(yaml-merge \
                  --config=~/tally_report.ini \
-                 /var/aggregate_data/event-source-*.{yaml,json} \
-             | yaml-get --query="date/${dateNow}/events/*/event_id" \
+                 /var/event_data/event-source-*.{yaml,json} \
+             | yaml-get --query="/date/${dateNow}/source/*/event_id" \
              | wc -l)
 
 # yaml-set requires the data file already exist, so make one when missing and
