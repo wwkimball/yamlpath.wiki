@@ -5,6 +5,8 @@
 
 The `yaml-set` command-line tool enables making changes to existing YAML/JSON/Compatible data files.  Users can either change the value(s) at the end of a YAML Path, or -- in most cases -- create a novel data structure within the target file to receive the new value.  The new value can be supplied on the command-line, from STDIN, from a different file (which contains *only* the new value), or from a secure random value generator (of a specific length and for which the characters to select from can be specified).  The value can be encrypted as long as an appropriate EYAML public key is available or supplied.
 
+This command applies the same Scalar value to one or more nodes in the data file.  This precludes applying complex data like Hashes and Arrays with this tool.  To apply multiple different values in the same operation or to set complex data, use [[yaml-merge]], instead.  The `yaml-merge` command also accepts complex input from the command-line or STDIN.
+
 This page explores the various command-line arguments understood by `yaml-set`. For real-world examples of using it, please check [[yaml-set Examples]].
 
 ## Self-Help Documentation
