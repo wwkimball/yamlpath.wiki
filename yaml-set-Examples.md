@@ -99,7 +99,7 @@ observations:
   20201008: 4
 ```
 
-Now, imaging there were far more event data sources with much more data to chew.  While we could certainly perform more interesting tasks with the data at hand, this demonstration merely shows that these tools can work together to make otherwise very complex tasks, trivially simple.
+Now, imagine there were far more event data sources with much more data to chew.  While we could certainly perform more interesting tasks with the data at hand, this demonstration merely shows that these tools can work together to make otherwise very complex tasks, trivially simple.
 
 ### Data Files As Templates
 
