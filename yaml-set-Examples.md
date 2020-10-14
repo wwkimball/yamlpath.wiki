@@ -40,7 +40,7 @@ eventTally=$(yaml-merge \
 yaml-set --change="/observations/${dateNow}" --value="$eventTally" "$reportFile"
 ```
 
-In this use-case, several tools are combined to parse a great many data files in order to tally the number of observed events per day.  A variable number of data files are first merged together.  From the merged result, a listing of every possible event type is made for the present day.  That list is tallied and the resulting number is stored in a shell script variable.  That variable is then written to a different data file; if the key for it doesn't already exist, it is created on-the-fly.
+In this use-case, several tools are combined to parse a great many data files in order to tally the number of observed events per day.  A variable number of YAML and JSON data files are first merged together; none are changed by this process.  From the merged result, a listing of every possible event ID -- across all sources and types -- is made for the present day.  That list is tallied and the resulting number is stored in a shell script variable.  That variable is then written to a different YAML data file.  If the output file does not already exist, a minimally viable YAML file is created to receive the report data.  If the document structure and key for the new tally data doesn't already exist, it is created on-the-fly.
 
 ### Data Files As Templates
 
