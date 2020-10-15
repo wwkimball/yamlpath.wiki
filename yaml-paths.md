@@ -54,7 +54,7 @@ result printing options:
                         (complex results are emitted as JSON; use --expand to
                         emit only simple values)
   -F, --nofile          omit source file path and name decorators from the
-                        output (applies only when searching multiple files)
+                        output
   -X, --noexpression    omit search expression decorators from the output
   -P, --noyamlpath      omit YAML Paths from the output (useful with --values
                         or to indicate whether a file has any matches without
@@ -105,3 +105,39 @@ A search or exception EXPRESSION takes the form of a YAML Path search operator
 the left-hand operand. For more information about YAML Paths, please visit
 https://github.com/wwkimball/yamlpath.
 ```
+
+For a deeper dive into these options:
+
+* Search Filters
+    * `--search` (`-s`) is one or more [[Search Expressions]] which *include* results from the scan.  Set another `--search` (`-s`) for each expression.
+    * `--except` (`-c`) is one or more [[Search Expressions]] which *exclude* results from the scan.  Set another `--except` (`-c`) for each expression.
+    * `--refnames` (`-a`) allows the scan to evaluate the names of Anchors and Aliases.
+    * `--ignorekeynames` (`-i`) disallows searching Hash key names.  This is the default mode for key name searches.  In this mode, only Array elements and the value of Hash key-value pairs are searched.
+    * `--keynames` (`-k`) allow searching Hash key names in addition to values and Array elements.
+    * `--onlykeynames` (`-K`) restricts searching to only Hash key names, ignoring all values and Array elements; this is the opposite of the default mode.
+    * `--anchorsonly` (`-A`) restricts matching to only the original Anchor, disregarding all Aliases.  This mode *blocks traversal into Aliased Hash keys*.
+    * `--allowkeyaliases` (`-Y`) permits matching Aliased Hash keys, allowing traversal into their children nodes.  This *does not* permit matching Aliased values.  This is the default Anchor and Alias matching mode, eliminating all duplicate Aliased values.
+    * `--allowvaluealiases` (`-y`) permits matching Aliased values (Array elements and the value portion of Hash key-value pairs) but *not* Aliased Hash keys.  This mode *blocks traversal into Aliased Hash keys*.
+    * `--allowaliases` (`-l`) permits matching both Aliased Hash keys and Aliased values.  This mode is the "most noisy" in that it will match all duplicates caused by Aliased keys and values.  Since changing the Anchor for Aliases is all that is required to affect a "one version of the truth" change to a YAML data file, this is usually more noise than necessary.  However, use this mode when you specifically need to find every instance of an Anchor's use.
+
+* Search Result Display
+    * `--expand` (`-m`) vertically expands complex results, listing each Array element and Hash Key-Value pair on a separate line instead of displaying single-line JSON results.
+    * `--values` (`-L`) display the value of each match rather that just the YAML Path to the value.
+    * `--nofile` (`-F`) omit the file-name and sub-document index from the display results.
+    * `--noexpression` (`-X`) omit display of the matching Search Expression.  This decorator is normally displayed only when using more than one.
+    * `--noyamlpath` (`-P`) omit display of the matching YAML Path.  This is typically the result most users are after but when you are interested only in the `--values` (`-L`), this -- along with `--nofile` (`-L`), `--noexpression` (`-X`), and `--values` (`-L`) -- can reduce the output to just the values.
+
+* EYAML (Encrypted YAML) Data Handling
+    * `--decrypt` (`-e`) Permit decrypting encrypted values to enable matching them.  When scanning encrypted data *without* setting this option, the encrypted blob is itself searched for matches.
+    * `--eyaml` (`-x`) specifies the fully-qualified path to the external `eyaml` command.  This is useful whenever you need to employ a custom version of `eyaml` or the command is not on the system PATH.
+    * `--privatekey` (`-r`) specifies the EYAML private key to use with the external `eyaml` command when querying encrypted data.  This value is necessary only when your user or system EYAML configuration does not already supply this key or you need to override it.
+    * `--publickey` (`-u`) specifies the EYAML public key to use with the external `eyaml` command.  This value is necessary only when your user or system EYAML configuration does not already supply this key or you need to override it *and* your version of the `eyaml` command requires it to decrypt data.
+
+* Data Input
+    * `--nostdin` (`-S`) is useful only when using this command-line tool in a context where data is available on STDIN but you do not wish this command to consume it or you need to block access to STDIN against any unintended attempts to read from it.
+    * `--pathsep` (`-t`) is (rarely) used to override automatic detection of the separator used in the YAML Paths for `--search` (`-s`) and `--except` (`-c`); this is useful for "weird" YAML Paths where it would not typically be obvious which separator is in use.
+
+* Processing Output Control
+    * `--debug` (`-d`) generates a vast amount of detailed information as the document is parsed and the value changed.  It is particularly helpful when tracing YAML Path behavior or troubleshooting other options.
+    * `--verbose` (`-v`) generates slightly more status messages as the value is changed.
+    * `--quiet` (`-q`) suppresses normal status and processing messages.
