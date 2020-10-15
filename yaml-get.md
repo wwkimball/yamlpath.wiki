@@ -59,6 +59,7 @@ https://github.com/wwkimball/yamlpath.
 ```
 
 For a deeper dive into these options:
+* `YAML_FILE` the YAML/JSON/EYAML/Compatible file to parse.  When omitted or set to the `-` pseudo-file, this program will attempt to read from STDIN.
 * `--query` (`-p`) accepts a [YAML Path](Segments-of-a-YAML-Path) which comprises the query against `YAML_FILE` or STDIN (when `YAML_FILE` is not set and data is available on STDIN).
 * `--pathsep` (`-t`) is (rarely) used to override automatic detection of the separator used in the YAML Paths for `--query` (`-p`); this is useful for "weird" YAML Paths where it would not typically be obvious which separator is in use.
 * `--nostdin` (`-S`) is useful only when using this command-line tool in a context where data is available on STDIN but you do not wish this command to consume it or you need to block access to STDIN against any unintended attempts to read from it.
