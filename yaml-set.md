@@ -93,6 +93,7 @@ https://github.com/wwkimball/yamlpath.
 
 For a deeper dive into these options:
 
+* `YAML_FILE` the YAML/JSON/EYAML/Compatible file to change.  When omitted or set to the `-` pseudo-file, this program will attempt to read from STDIN.
 * `--format` (`-F`) manually specifies the precise data-type of the new value.  This can be used either to customize the presentation of values within the resulting document (like specifying multi-line text values be presented in block format, preserving or discarding new-lines), change the handling of otherwise determinate types (like deliberately wrapping numeric values in quotes), or to workaround data handling issues (some values may *seem* like one type of data when they really aren't, like Boolean True/False/On/Off/Yes/No can sometimes be misinterpreted as an Integer).
 * `--check` (`-c`) ensures the value being changed is expected, lest the change be cancelled.  This is particularly useful for automated value rotation systems which you must ensure does not run more times than required; it restricts changes only when the old value is still set.
 * `--saveto` (`-s`) copies the original value being changed to the designated YAML Path before changing it.  This is allowed only when the value being changed is singular and is most useful for value rotation solutions, such as periodic changes to credentials or other secrets.
