@@ -109,8 +109,8 @@ https://github.com/wwkimball/yamlpath.
 For a deeper dive into these options:
 
 * Search Filters
-    * `--search` (`-s`) is one or more [[Search Expressions]] which *include* results from the scan.  Set another `--search` (`-s`) for each expression.
-    * `--except` (`-c`) is one or more [[Search Expressions]] which *exclude* results from the scan.  Set another `--except` (`-c`) for each expression.
+    * `--search` (`-s`) is one or more [[Search Expressions]] -- omitting the square-brackets (`[]`) and operand, like `OPERATOR TERM` instead of `[OPERAND OPERATOR TERM]` -- which *include* results from the scan.  Set another `--search` (`-s`) for each expression.
+    * `--except` (`-c`) is one or more [[Search Expressions]]  -- omitting the square-brackets (`[]`) and operand, like `OPERATOR TERM` instead of `[OPERAND OPERATOR TERM]` -- which *exclude* results from the scan.  Set another `--except` (`-c`) for each expression.
     * `--refnames` (`-a`) allows the scan to evaluate the names of Anchors and Aliases.
     * `--ignorekeynames` (`-i`) disallows searching Hash key names.  This is the default mode for key name searches.  In this mode, only Array elements and the value of Hash key-value pairs are searched.
     * `--keynames` (`-k`) allow searching Hash key names in addition to values and Array elements.
