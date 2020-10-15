@@ -58,4 +58,13 @@ For more information about YAML Paths, please visit
 https://github.com/wwkimball/yamlpath.
 ```
 
-Users instruct `yaml-get` where to find its results via the `--query` (`-p`) argument, which accepts a [YAML Path](Segments-of-a-YAML-Path).  Should there be any issues automatically inferring the segment notation (dot [.] versus forward-slash [/]) used for this argument, the `--pathsep` (`-t`) argument can be used to force the notation.
+For a deeper dive into these options:
+* `--query` (`-p`) accepts a [YAML Path](Segments-of-a-YAML-Path) which comprises the query against `YAML_FILE` or STDIN (when `YAML_FILE` is not set and data is available on STDIN).
+* `--pathsep` (`-t`) is (rarely) used to override automatic detection of the separator used in the YAML Paths for `--query` (`-p`); this is useful for "weird" YAML Paths where it would not typically be obvious which separator is in use.
+* `--nostdin` (`-S`) is useful only when using this command-line tool in a context where data is available on STDIN but you do not wish this command to consume it or you need to block access to STDIN against any unintended attempts to read from it.
+* `--eyaml` (`-x`) specifies the fully-qualified path to the external `eyaml` command.  This is useful whenever you need to employ a custom version of `eyaml` or the command is not on the system PATH.
+* `--privatekey` (`-r`) specifies the EYAML private key to use with the external `eyaml` command when querying encrypted data.  This value is necessary only when your user or system EYAML configuration does not already supply this key or you need to override it.
+* `--publickey` (`-u`) specifies the EYAML public key to use with the external `eyaml` command.  This value is necessary only when your user or system EYAML configuration does not already supply this key or you need to override it *and* your version of the `eyaml` command requires it to decrypt data.
+* `--debug` (`-d`) generates a vast amount of detailed information as the document is parsed and the value changed.  It is particularly helpful when tracing YAML Path behavior or troubleshooting other options.
+* `--verbose` (`-v`) generates slightly more status messages as the value is changed.
+* `--quiet` (`-q`) suppresses normal status and processing messages.
