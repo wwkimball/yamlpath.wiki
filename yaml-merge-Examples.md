@@ -208,4 +208,6 @@ atomic_weights:
       maximum: 12.0116
 ```
 
-Notice that the comment at the top of the file was stripped out.  This is a side-effect of merging complex documents together wherein comments are treated as arbitrary text with no trivial means of combining.  If you really must preserve the comments in the final document, use `yaml-set`, instead.  However, adding the same record via `yaml-set` would require 6 operations, one per record field.
+As you can see, the entire new record was appended exactly where expected.  We could apply an update to one of the existing records simply by adding `--aoh=deep` to the argument list and ensuring that our command-line-supplied record had an `atomic_number` matching the record-to-be-updated.
+
+You may have noticed that the comment at the top of the file was stripped out.  This is a side-effect of merging complex documents together wherein comments are treated as arbitrary text with no trivial means of combining.  If you really must preserve the comments in the final document, use `yaml-set`, instead.  However, adding the same record via `yaml-set` would require 6 operations, one per record field.
