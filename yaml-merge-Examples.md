@@ -4,6 +4,8 @@
     1. [Document Fragment Merge](#document-fragment-merge)
     1. [CLI-Supplied Data](#cli-supplied-data)
 1. [Setting Complex Values](#setting-complex-values)
+    1. [Add an Element to the End of an Array](#add-an-element-to-the-end-of-an-array)
+    1. [Add Multiple Array Elements](#add-multiple-array-elements)
 
 This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
 
@@ -89,6 +91,33 @@ The [[yaml-set]] command-line tool is limited to writing a single Scalar value t
 
 The following are some examples of using `yaml-merge` instead of `yaml-set` for setting complex data in documents.  Remember that you have the full capabilities of the `yaml-merge` command for all of these, granting users fine-grained control over the behavior of the operation.
 
+### Add an Element to the End of an Array
+
+The `yaml-set` command can *change* the value of an element in an Array, but it cannot add a *new* element to one unless you explicitly specify the new element's index in your YAML Path.  For convenience, use `yaml-merge` in such cases:  `echo "New Element" | yaml-merge --overwrite=new-element.yaml new-element.yaml`
+
+Before:
+
+```yaml
+---
+an_array:
+  - element 0
+  - element 1
+  - element 2
+```
+
+After:
+
+```yaml
+---
+an_array:
+  - element 0
+  - element 1
+  - element 2
+  - New Element
+```
+
+You *could* accomplish the same using `yaml-set` but only if you already knew there were 3 elements at `an_array`:  `yaml-set --change=an_array[4] --value="New Element" new-element.yaml` would produce exactly the same "After" document.
+
 ### Add Multiple Array Elements
 
 When you need to add more than one element to an Array in the same, single operation, you need only to pass a JSON, Python-JSON, or YAML document into `yaml-merge` along with the target document and its `--mergeat` destination.  Consider:  `echo "[new 1, new 2, new 3]" | yaml-merge --mergeat=/an_array new-element.yaml`
@@ -117,29 +146,65 @@ an_array:
 
 Note that in this example, the "After" document was printed to STDOUT.  In order to emulate the behavior of `yaml-set` -- actually change the source document -- simply instruct `yaml-merge` to `--overwrite` the input document, like so: `echo "[new 1, new 2, new 3]" | yaml-merge --mergeat=/an_array --overwrite=new-element.yaml new-element.yaml`
 
-### Add an Element to the End of an Array
+### Add a New Record to an Array-of-Hashes
 
-The `yaml-set` command can *change* the value of an element in an Array, but it cannot add a *new* element to one unless you explicitly specify the new element's index in your YAML Path.  For convenience, use `yaml-merge` in such cases:  `echo "New Element" | yaml-merge --overwrite=new-element.yaml new-element.yaml`
+It is possible to add an entire record -- one key-value pair at a time -- to an Array-of-Hashes by using `yaml-set`.  Doing so is however, tedious and human error-prone.  When you need to add a whole record at once, use `yaml-merge`, instead.
 
-Before:
-
-```yaml
----
-an_array:
-  - element 0
-  - element 1
-  - element 2
-```
-
-After:
+In this case, we'll add a new record to the following data:
 
 ```yaml
 ---
-an_array:
-  - element 0
-  - element 1
-  - element 2
-  - New Element
+# Source: https://www.qmul.ac.uk/sbcs/iupac/AtWt/
+atomic_weights:
+  - atomic_number: 1
+    symbol: H
+    name: hydrogen
+    weights:
+      minimum: 1.00784
+      maximum: 1.00811
+  - atomic_number: 3
+    symbol: Li
+    name: lithium
+    weights:
+      minimum: 6.938
+      maximum: 6.997
+  - atomic_number: 5
+    symbol: B
+    name: boron
+    weights:
+      minimum: 10.806
+      maximum: 10.821
 ```
 
-You *could* accomplish the same using `yaml-set` but only if you already knew there were 3 elements at `an_array`:  `yaml-set --change=an_array[4] --value="New Element" new-element.yaml` would produce exactly the same "After" document.
+Per the cited table, the next record is for carbon.  We could add it with a single operation by using Python-JSON format via, `echo "{atomic_number: 6, symbol: C, name: carbon, weights: {minimum: 12.0096, maximum: 12.0116}}" | yaml-merge --mergeat=atomic_weights atomic_weights.yaml`.  We could use regular JSON or YAML as well, but Python-JSON is simpler to work with on the command-line.  This command produces:
+
+```yaml
+---
+atomic_weights:
+  - atomic_number: 1
+    symbol: H
+    name: hydrogen
+    weights:
+      minimum: 1.00784
+      maximum: 1.00811
+  - atomic_number: 3
+    symbol: Li
+    name: lithium
+    weights:
+      minimum: 6.938
+      maximum: 6.997
+  - atomic_number: 5
+    symbol: B
+    name: boron
+    weights:
+      minimum: 10.806
+      maximum: 10.821
+  - atomic_number: 6
+    symbol: C
+    name: carbon
+    weights:
+      minimum: 12.0096
+      maximum: 12.0116
+```
+
+Notice that the comment at the top of the file was stripped out.  This is a side-effect of merging complex documents together wherein comments are treated as arbitrary text with no trivial means of combining.  If you really must preserve the comments in the final document, use `yaml-set`, instead.  However, adding the same record via `yaml-set` would require 6 operations, one per record field.
