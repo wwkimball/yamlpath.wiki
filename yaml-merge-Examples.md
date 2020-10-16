@@ -6,6 +6,7 @@
 1. [Setting Complex Values](#setting-complex-values)
     1. [Add an Element to the End of an Array](#add-an-element-to-the-end-of-an-array)
     1. [Add Multiple Array Elements](#add-multiple-array-elements)
+    1. [Add a New Record to an Array-of-Hashes](#add-a-new-record-to-an-array-of-hashes)
 
 This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
 
