@@ -1,9 +1,9 @@
 1. [Introduction](#introduction)
-1. [Simple Example](#simple-example)
+1. [Rudimentary Example of Core Concepts](#rudimentary-example-of-core-concepts)
     1. [Whole File Merge](#whole-file-merge)
     1. [Document Fragment Merge](#document-fragment-merge)
     1. [CLI-Supplied Data](#cli-supplied-data)
-
+1. [Setting Complex Values](#setting-complex-values)
 
 This document is part of the body of knowledge about [[yaml-merge]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
 
@@ -11,7 +11,7 @@ This document is part of the body of knowledge about [[yaml-merge]], one of the 
 
 This page explores various real-world use-cases for the `yaml-merge` command-line tool.
 
-## Simple Example
+## Rudimentary Example of Core Concepts
 
 Document: **LHS.yaml**
 
@@ -82,3 +82,64 @@ echo '{structure: {key: New Value}}' | \
 ```
 
 And so on.
+
+## Setting Complex Values
+
+The [[yaml-set]] command-line tool is limited to writing a single Scalar value to one or more destinations in a data file.  While its core purpose is to change existing data elements, it is capable of adding limited structure to the document in order to receive the new value whenever the specified YAML Path points to a nonexistent structure (assuming you've not set `--mustexist`).  Whenever you need to set a complex Array or Hash data structure, use [[yaml-merge]], instead.  This is because writing complex data is, in fact, a merge of two documents; one of them happens to be a [document fragment that is supplied via the command-line or STDIN](#cli-supplied-data).
+
+The following are some examples of using `yaml-merge` instead of `yaml-set` for setting complex data in documents.  Remember that you have the full capabilities of the `yaml-merge` command for all of these, granting users fine-grained control over the behavior of the operation.
+
+### Add Multiple Array Elements
+
+When you need to add more than one element to an Array in the same, single operation, you need only to pass a JSON, Python-JSON, or YAML document into `yaml-merge` along with the target document and its `--mergeat` destination.  Consider:  `echo "[new 1, new 2, new 3]" | yaml-merge --mergeat=/an_array new-element.yaml`
+
+Before:
+
+```yaml
+an_array:
+  - element 0
+  - element 1
+  - element 2
+```
+
+After:
+
+```yaml
+---
+an_array:
+  - element 0
+  - element 1
+  - element 2
+  - new 1
+  - new 2
+  - new 3
+```
+
+Note that in this example, the "After" document was printed to STDOUT.  In order to emulate the behavior of `yaml-set` -- actually change the source document -- simply instruct `yaml-merge` to `--overwrite` the input document, like so: `echo "[new 1, new 2, new 3]" | yaml-merge --mergeat=/an_array --overwrite=new-element.yaml new-element.yaml`
+
+### Add an Element to the End of an Array
+
+The `yaml-set` command can *change* the value of an element in an Array, but it cannot add a *new* element to one unless you explicitly specify the new element's index in your YAML Path.  For convenience, use `yaml-merge` in such cases:  `echo "New Element" | yaml-merge --overwrite=new-element.yaml new-element.yaml`
+
+Before:
+
+```yaml
+---
+an_array:
+  - element 0
+  - element 1
+  - element 2
+```
+
+After:
+
+```yaml
+---
+an_array:
+  - element 0
+  - element 1
+  - element 2
+  - New Element
+```
+
+You *could* accomplish the same using `yaml-set` but only if you already knew there were 3 elements at `an_array`:  `yaml-set --change=an_array[4] --value="New Element" new-element.yaml` would produce exactly the same "After" document.
