@@ -110,7 +110,7 @@ You can also combine `yaml-set`'s ability to stream document with YAML Path's wi
 ################################################################################
 # Implement a TEMPLATE data file for each new domain.  There are several places
 # within the data file where the TEMPLATE_DOMAIN would ordinarily need to be
-# updated by hand.
+# updated by hand.  This script automates all of those updates.
 ################################################################################
 $newDomain=${1:?"ERROR:  You must set the new domain!"}
 domainFile="/var/www/domains/${newDomain}.json"
@@ -118,15 +118,15 @@ cat /var/lib/vendor/templates/domain_admin_template.json | \
     yaml-set --change='**[.=TEMPLATE_DOMAIN]' --value="$newDomain" >"$domainFile"
 ```
 
-This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable with the new domain, writing the updated file into place.  Note that only *exact* matches are made; any fields which combine the template variable with *anything else* are ignored.
+This simple script takes the name of a new domain, then pipes a template file through `yaml-set` which changes *every* use of a predetermined template variable to the new domain, writing the updated file into place.  Note that only *exact* matches are made; any fields which combine the template variable with *anything else* are ignored.
 
 If you would rather replace anything and everything which contained the TEMPLATE_VARIABLE anywhere within it, you could use `/**/*TEMPLATE_VARIABLE*`, instead.  This however, would be less precise, replacing text like "something TEMPLATE_VARIABLE", "TEMPLATE_VARIABLE something else", and such.
 
 ## Password Rotation
 
-When dealing with secrets, use some form of encryption.  The `yaml-set` tool has native support for EYAML, which will be demonstrated here.  You can pipe in new values from any other encryption solution you have, but `yaml-set` won't be able to compare decrypted values for the `--check` (`-c`) option unless you use EYAML.
+When dealing with secrets, use some form of encryption.  The `yaml-set` tool has native support for EYAML, which will be demonstrated here.  You can pipe in new values from any other encryption solution you have, but `yaml-set` won't be able to compare decrypted values for the `--check` (`-c`) option unless you use EYAML (should you care for a simple verification before rotation).
 
-Note that *rotating* a password is slightly different from *changing* a password.  When you *change* a password, you just write the new value to the correct field and you're done.  To *rotate* a password, you need to save off the old value so it can be used to affect the same change in some other system.  Such will be the case for this use-case.
+Note that *rotating* a password is slightly different from *changing* a password.  When you *change* a password, you just write the new value to the correct field and you're done.  To *rotate* a password, you need to save off the old value so it can be used to affect the same change in some other system.  Such will be the pattern for this use-case.
 
 For this presentation, the original YAML file will be:
 
