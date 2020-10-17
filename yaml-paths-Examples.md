@@ -102,6 +102,6 @@ secrets.yaml/0[=~/schema_?(name)*/]: connections.databases.application.exposed-c
 secrets.yaml/0[=port]: connections.databases.application.exposed-connection.port
 ```
 
-The results display every exposed secret, which file they were found in (`secrets.yaml`), which sub-document (`/0`), which search term matched, and the full YAML Path to the match.  You can further tailor the output to -- for example -- eliminate any of those components of the results or even expose the value at the end of each matching YAML Path.
+The results display every exposed secret's YAML Path, which file each was found in (`secrets.yaml`), which sub-document (`/0`), and which search term matched.  You can further tailor the output to -- for example -- eliminate any of those components of the results or even expose the value at the end of each matching YAML Path.
 
 Note that this is a naive scan for secrets.  While you can certainly add more `--search` (to capture more variations of these names) and `--except` expressions (to curtail false-positives), determined users can always craft bogus keys which would elude detection, anyway.  As such, this tool should be used only where instant results are desired *while the data is rigorously scrutinized by other special-purpose tools afterward*.
