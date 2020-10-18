@@ -7,7 +7,7 @@ The `yaml-validate` command-line tool validates one or more single- or multi-doc
 
 * When there are no issues:
 
-```shell
+```text
 $ yaml-validate valid*.*
 
 $ echo $?
@@ -16,7 +16,7 @@ $ echo $?
 
 * When there are validation errors:
 
-```shell
+```text
 $ yaml-validate invalid*.*
 invalid-multidoc.json/1 is invalid due to:
   * YAML parsing error in "invalid-multidoc.json", line 3, column 1:  expected ',' or ']', but got '['
@@ -35,7 +35,7 @@ For this demonstration, there were 4 deliberately invalid documents; YAML and JS
 
 When you want the report to also list valid documents, add the `--verbose` flag, like so:
 
-```shell
+```text
 $ yaml-validate --verbose valid*.*
 valid-multidoc.json/0 is valid.
 valid-multidoc.json/1 is valid.
@@ -52,7 +52,7 @@ $ echo $?
 
 A verbose report against all 8 valid and invalid documents would be much more noisy:
 
-```shell
+```text
 $ yaml-validate --verbose *.*
 invalid-multidoc.json/0 is valid.
 invalid-multidoc.json/1 is invalid due to:
