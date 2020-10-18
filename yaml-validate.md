@@ -33,6 +33,50 @@ $ echo $?
 
 For this demonstration, there were 4 deliberately invalid documents; YAML and JSON single- and multi-document files.  Each of the multi-document files contained 3 documents with a deliberate error on the second of each type.
 
+When you want the report to also list valid documents, add the `--verbose` flag, like so:
+
+```shell
+$ yaml-validate --verbose valid*.*
+valid-multidoc.json/0 is valid.
+valid-multidoc.json/1 is valid.
+valid-multidoc.json/2 is valid.
+valid-multidoc.yaml/0 is valid.
+valid-multidoc.yaml/1 is valid.
+valid-multidoc.yaml/2 is valid.
+valid-singledoc.json/0 is valid.
+valid-singledoc.yaml/0 is valid.
+
+$ echo $?
+0
+```
+
+A verbose report against all 8 valid and invalid documents would be much more noisy:
+
+```shell
+$ yaml-validate --verbose *.*
+invalid-multidoc.json/0 is valid.
+invalid-multidoc.json/1 is invalid due to:
+  * YAML parsing error in "invalid-multidoc.json", line 3, column 1:  expected ',' or ']', but got '['
+invalid-multidoc.yaml/0 is valid.
+invalid-multidoc.yaml/1 is invalid due to:
+  * YAML composition error in "invalid-multidoc.yaml", line 10, column 19:  found undefined alias 'alias'
+invalid-singledoc.json/0 is invalid due to:
+  * YAML parsing error in "invalid-singledoc.json", line 1, column 3:  expected the node content, but found '}'
+invalid-singledoc.yaml/0 is invalid due to:
+  * YAML syntax error in "invalid-singledoc.yaml", line 3, column 12:  mapping values are not allowed here
+valid-multidoc.json/0 is valid.
+valid-multidoc.json/1 is valid.
+valid-multidoc.json/2 is valid.
+valid-multidoc.yaml/0 is valid.
+valid-multidoc.yaml/1 is valid.
+valid-multidoc.yaml/2 is valid.
+valid-singledoc.json/0 is valid.
+valid-singledoc.yaml/0 is valid.
+
+$ echo $?
+2
+```
+
 ## Self-Help Documentation
 
 When the `--help` (`-h`) flag is passed to `yaml-validate`, it generate the following documentation:
