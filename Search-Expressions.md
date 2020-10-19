@@ -129,7 +129,7 @@ products_array:
 
 This is two different representations of the same data.  Whereas `products_hash` is a complex Hash, `products_array` is an Array-of-Hashes.
 
-Suppose you wanted all products which have a weight of 4.  You might search either using a YAML Path like `product*.*.dimensions[weight=4]`.  This will product 4 results, all of them just the number 4:
+Suppose you wanted all products which have a weight of 4.  You might search either using a YAML Path like `products_*.*.dimensions[weight=4]`.  This will produce 4 results, all of them just the number 4:
 
 ```text
 4
@@ -140,7 +140,7 @@ Suppose you wanted all products which have a weight of 4.  You might search eith
 
 That's not particularly useful unless we just wanted a tally of the total number of products with that exact weight.
 
-What if we wanted to know the availability of all products with a weight of 4?  Performing a search against descendent nodes enables this answer, `product*.*[dimensions.weight=4].availability`.  This time, we get 4 answers again.  This time however, we get the availability data for each product:
+What if we wanted to know the availability of all products with a weight of 4?  Performing a search against descendent nodes enables this answer, `products_*.*[dimensions.weight=4].availability`.  This time, we get 4 answers again.  This time however, we get the availability data for each product:
 
 ```text
 {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}
@@ -149,7 +149,7 @@ What if we wanted to know the availability of all products with a weight of 4?  
 {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}
 ```
 
-As you can see, the descendent node search yielded the topmost ancestor of each matching descendant.  This has one notable consequence for `product_hash`:  it is impossible to get the name of each matching product from this technique.  This is because the product name node is excluded from the search results by being the ancestor (not part of the search).  On the other hand, the Array-of-Hashes can return the product names because each Array element is a whole record, including each product's name as part of its record.  This works to get the name of each product with a weight of 4: `products_array[dimensions.weight==4].product`.  Because each record has a `product` field, this results in:
+As you can see, the descendent node search yielded the topmost ancestor of each matching descendant.  This has one notable consequence for `products_hash`:  it is impossible to get the name of each matching product from this technique.  This is because the product name node is excluded from the search results by being the ancestor (not part of the search).  On the other hand, the Array-of-Hashes can return the product names because each Array element is a whole record, including each product's name as part of its record.  This works to get the name of each product with a weight of 4: `products_array[dimensions.weight==4].product`.  Because each record has a `product` field, this produces:
 
 ```text
 doohickey
