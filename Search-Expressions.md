@@ -1,18 +1,25 @@
+1. [Introduction](#introduction)
+1. [Supported Search Operators](#supported-search-operators)
+1. [Searching Descendants](#searching-descendants)
+
+## Introduction
+
 YAML Path provides some segment types which support search expressions.
 
 The general form of a search is `KEY[OPERAND OPERATOR TERM]` with white-space being optional, where:
 
 * `KEY` is the name of the node (Hash, Array, or Array of Hashes) to search; leave empty for searching the document root.
 * `[` and `]` are both required.
-* `OPERAND ` has four applications:
+* `OPERAND ` has five applications:
   * When searching Hashes, this is the name of the Hash's immediate child key of which to search the value.
   * When searching Hashes, set to `.` in order to search the names of the Hash's immediate child keys.
   * When searching Arrays of Hashes, this is the name of one child key appearing in each child Hash, the value of which is to be searched.
   * When searching Arrays of scalar values, this is always `.` to indicate a search against each element.
+  * In all cases, this may be a YAML Path for searching descendent nodes within the same expression.
 * `OPERATOR` is one of the [Supported Search Operators](#supported-search-operators) listed below.
 * `TERM` is the value to seek.  If the term contains white-space, it must use String demarcation (`'` or `"`).  If the term is a Regular Expression, it must use any non-white-space demarcation symbol.  Escape symbols (`\`) are permitted within String values but become a literal part of Regular Expressions rather than an escape symbol.
 
-# Supported Search Operators
+## Supported Search Operators
 
 The following search operators are supported in all Hash searches:
 
@@ -29,8 +36,122 @@ The following search operators are supported in all Hash searches:
 
 Non-demarcated white-space symbols are removed from search expressions.  When the test value must contain white-space characters, demarcate the test value as any String using `'` or `"` pairs: `hash[OPERAND = "string with spaces"]`.
 
-# Useful Search Tricks
+## Searching Descendants
 
-Here are some search expressions which may be especially useful to some needs.
+The `OPERAND` may be a YAML Path, enabling deep searches against descendent nodes.  Any matching descendants will yield the first descendent node of the ancestor on which the Search Expression was attached.  An illustration can better explain what this means because the precise behavior may seem different -- it really isn't -- between searching Arrays-of-Hashes versus complex Hashes.
 
-* When searching through nested Hash structures, you can use `[.!='']` to select every child of the present Hash.  It translates to, "select each value for which the name of its key is not empty".
+Consider this document:
+
+```yaml
+---
+products_hash:
+  doodad:
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  doohickey:
+    availability:
+      start:
+        date: 2020-08-01
+        time: 10:00
+      stop:
+        date: 2020-09-25
+        time: 10:00
+    dimensions:
+      width: 1
+      height: 2
+      depth: 3
+      weight: 4
+  widget:
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+    dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+ 
+products_array:
+  - product: doodad
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  - product: doohickey
+    availability:
+      start:
+        date: 2020-08-01
+        time: 10:00
+      stop:
+        date: 2020-09-25
+        time: 10:00
+    dimensions:
+      width: 1
+      height: 2
+      depth: 3
+      weight: 4
+  - product: widget
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+    dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+```
+
+This is two different representations of the same data.  Whereas `products_hash` is a complex Hash, `products_array` is an Array-of-Hashes.
+
+Suppose you wanted all products which have a weight of 4.  You might search either using a YAML Path like `product*.*.dimensions[weight=4]`.  This will product 4 results, all of them just the number 4:
+
+```text
+4
+4
+4
+4
+```
+
+That's not particularly useful unless we just wanted a tally of the total number of products with that exact weight.
+
+What if we wanted to know the availability of all products with a weight of 4?  Performing a search against descendent nodes enables this answer, `product*.*[dimensions.weight=4].availability`.  This time, we get 4 answers again.  This time however, we get the availability data for each product:
+
+```text
+{"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}
+{"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}
+{"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}
+{"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}
+```
+
+As you can see, the descendent node search yielded the topmost ancestor of each matching descendant.  This has one notable consequence for `product_hash`:  it is impossible to get the name of each matching product from this technique.  This is because the product name node is excluded from the search results by being the ancestor (not part of the search).  On the other hand, the Array-of-Hashes can return the product names because each Array element is a whole record, including each product's name as part of its record.  This works to get the name of each product with a weight of 4: `products_array[dimensions.weight==4].product`.  Because each record has a `product` field, this results in:
+
+```text
+doohickey
+widget
+```
