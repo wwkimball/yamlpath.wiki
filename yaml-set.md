@@ -73,7 +73,8 @@ input options:
                         data)
   -R LENGTH, --random LENGTH
                         randomly generate a replacement value of a set length
-  -D, --delete          delete rather than change target node(s)
+  -D, --delete          delete rather than change target node(s); implies
+                        --mustexist|-m
 
 EYAML options:
   Left unset, the EYAML keys will default to your system or user defaults.
