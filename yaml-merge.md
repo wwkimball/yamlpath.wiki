@@ -35,7 +35,8 @@ usage: yaml-merge [-h] [-V] [-c CONFIG] [-a {stop,left,right,rename}]
                   [-d | -v | -q]
                   [YAML_FILE [YAML_FILE ...]]
 
-Merges two or more YAML/JSON/Compatible files together.
+Merges two or more single- or multi-document YAML/JSON/Compatible documents
+together, including complex data provided via STDIN.
 
 positional arguments:
   YAML_FILE             one or more YAML files to merge, order-significant;
