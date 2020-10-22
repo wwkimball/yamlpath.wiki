@@ -3,9 +3,11 @@
 
 ## Introduction
 
-The `yaml-diff` command-line tool is akin to the GNU diff tool except it operates against the *data* contained within two YAML/JSON/Compatible documents.  Immaterial differences -- which are discarded by YAML/JSON parsers -- like white-space, demarcation, and comments are ignored.  One of the two documents can be read from STDIN.  EYAML (encrypted) values can be compared, provided the appropriate keys are available; the decrypted data is never revealed.
+The `yaml-diff` command-line tool is akin to the GNU diff tool except it operates against the *data* contained within two YAML/JSON/Compatible documents.  Immaterial differences -- which are discarded by YAML/JSON parsers -- like white-space, value demarcation, and comments are ignored.  One of the two documents can be read from STDIN.  EYAML (encrypted) values can be compared, provided the appropriate keys are available; the decrypted data is never revealed.
 
 This command-line tool exits with a `0` state when the compared documents are functionally identical (contain precisely the same data).  When there are any differences -- or there is any issue with your command-line arguments -- it instead exits with a `1`.
+
+When you need to know whether two documents have differences in comments, white-space, or value demarcation (like `"` verses `'`), use GNU `diff` or any of its clones.
 
 This page explores the various command-line arguments understood by `yaml-diff`.  For real-world examples of using it, please check [[yaml-diff Examples]].
 
