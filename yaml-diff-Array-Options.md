@@ -1,4 +1,6 @@
 1. [Introduction](#introduction)
+1. [By Position](#by-position)
+1. [By Value](#by-value)
 
 This document is part of the body of knowledge about [[yaml-diff]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
 
