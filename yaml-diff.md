@@ -3,13 +3,17 @@
 
 ## Introduction
 
-The `yaml-diff` command-line tool is akin to the GNU diff tool except it operates against the *data* contained within two YAML/JSON/Compatible documents rather than their textual structure.  Immaterial differences -- which are discarded by YAML/JSON parsers -- like white-space, value demarcation (`"` versus `'`), and comments are ignored.  One of the two documents can be read from STDIN.  EYAML (encrypted) values can be compared, provided the appropriate keys are available; the decrypted data is never revealed.
+The `yaml-diff` command-line tool is akin to the GNU `diff` tool except it compares two YAML/JSON/Compatible documents one node at a time rather than one line at a time.  Hash keys can be in different orders between the two documents and unless the values of the keys differ, the documents will still perfectly match.  Arrays and Arrays of Hashes can be treated in several optional ways to either consider or ignore the ordinal position of their elements or records.  Other immaterial differences -- which are discarded by YAML/JSON parsers -- like white-space, value demarcation (`"` versus `'`), and comments are ignored.  One of the two documents can be read from STDIN.  EYAML (encrypted) values can be compared, provided the appropriate keys are available; the decrypted data is never revealed.
 
 Like GNU diff, this command-line tool exits with a `0` state when the compared documents are functionally identical (contain precisely the same data, disregarding immaterial differences).  When there are any differences -- or there is any issue with your command-line arguments -- it instead exits with a `1`.
 
 When you need to know whether two documents have differences in comments, white-space, or value demarcation (like `"` verses `'`), use GNU `diff` or any of its clones.
 
-This page explores the various command-line arguments understood by `yaml-diff`.  For real-world examples of using it, please check [[yaml-diff Examples]].
+This page explores the various command-line arguments understood by `yaml-diff`.  For real-world examples of using it, please check [[yaml-diff Examples]].  Advanced options are discussed in detail at:
+
+* [[yaml-diff Array Options]]
+* [[yaml-diff Array-of-Hashes Options]]
+* [[yaml-diff Configuration File]]
 
 ## Self-Help Documentation
 
@@ -101,6 +105,9 @@ https://github.com/wwkimball/yamlpath/issues.
 
 For a deeper dive into these options:
 * There are two mandatory `YAML_FILE` positional arguments.  Each are the YAML/JSON/EYAML/Compatible files to compare with the first being the basis.  Exactly one of them may be the `-` pseudo-file, causing the document in that position to be read from STDIN.
+* `--config` (`-c`) is discussed at [[yaml-diff Configuration File]].
+* `--arrays` (`-A`) is discussed at [[yaml-diff Array Options]].
+* `--aoh` (`-O`) is discussed at [[yaml-diff Array-of-Hash Options]].
 * `--same` (`-s`) causes *same* values to be reported along with all differences.
 * `--onlysame` (`-o`) causes *only* same value to be reported, discarding all differences.  Note that -- despite changes not being reported to STDOUT -- this command-line tool will still report `1` as its exit-state when differences exist (rather than `0`).
 * `--pathsep` (`-t`) controls which separator is used when reporting the YAML Paths for each difference.  It is a dot (`.`) by default and can be changed to a forward-slash (`/`).
