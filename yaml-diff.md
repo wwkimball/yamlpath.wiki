@@ -3,9 +3,9 @@
 
 ## Introduction
 
-The `yaml-diff` command-line tool is akin to the GNU diff tool except it operates against the *data* contained within two YAML/JSON/Compatible documents.  Immaterial differences -- which are discarded by YAML/JSON parsers -- like white-space, value demarcation, and comments are ignored.  One of the two documents can be read from STDIN.  EYAML (encrypted) values can be compared, provided the appropriate keys are available; the decrypted data is never revealed.
+The `yaml-diff` command-line tool is akin to the GNU diff tool except it operates against the *data* contained within two YAML/JSON/Compatible documents rather than their textual structure.  Immaterial differences -- which are discarded by YAML/JSON parsers -- like white-space, value demarcation (`"` versus `'`), and comments are ignored.  One of the two documents can be read from STDIN.  EYAML (encrypted) values can be compared, provided the appropriate keys are available; the decrypted data is never revealed.
 
-This command-line tool exits with a `0` state when the compared documents are functionally identical (contain precisely the same data).  When there are any differences -- or there is any issue with your command-line arguments -- it instead exits with a `1`.
+Like GNU diff, this command-line tool exits with a `0` state when the compared documents are functionally identical (contain precisely the same data, disregarding immaterial differences).  When there are any differences -- or there is any issue with your command-line arguments -- it instead exits with a `1`.
 
 When you need to know whether two documents have differences in comments, white-space, or value demarcation (like `"` verses `'`), use GNU `diff` or any of its clones.
 
@@ -16,14 +16,14 @@ This page explores the various command-line arguments understood by `yaml-diff`.
 When the `--help` (`-h`) flag is passed into `yaml-diff`, it produces this output:
 
 ```text
-usage: yaml-diff [-h] [-V] [-a] [-s | -o]
+usage: yaml-diff [-h] [-V] [-c CONFIG] [-A {position,value}]
+                 [-O {deep,dpos,key,position,value}] [-s | -o]
                  [-t ['.', '/', 'auto', 'dot', 'fslash']] [-x EYAML]
                  [-r PRIVATEKEY] [-u PUBLICKEY] [-E] [-d | -v | -q]
                  YAML_FILE YAML_FILE
 
-Calculate the functional difference between two YAML/JSON/Compatible
-documents. Immaterial differences (which YAML/JSON parsers discard) are
-ignored. EYAML can be employed to compare encrypted values.
+Compare YAML/JSON/Compatible documents node by node.  EYAML can be employed to
+compare encrypted values.
 
 positional arguments:
   YAML_FILE             exactly two YAML/JSON/compatible files to compare; use
@@ -32,12 +32,18 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -V, --version         show program's version number and exit
-  -a, --sync-arrays     Synchronize array elements before comparing them,
-                        resulting only in ADD, DELETE, and SAME differences
-                        (no CHANGEs because the positions of elements are
-                        disregarded); Array-of-Hash elements must completely
-                        and perfectly match or they will be deemed additions
-                        or deletions
+  -c CONFIG, --config CONFIG
+                        INI syle configuration file for YAML Path specified
+                        comparison control options
+  -A {position,value}, --arrays {position,value}
+                        default means by which Arrays are compared (overrides
+                        [defaults]arrays but is overridden on a YAML Path
+                        basis via --config|-c); default=position
+  -O {deep,dpos,key,position,value}, --aoh {deep,dpos,key,position,value}
+                        default means by which Arrays-of-Hashes are compared
+                        (overrides [defaults]aoh but is overridden on a YAML
+                        Path basis in [rules] set via --config|-c);
+                        default=position
   -s, --same            Show all nodes which are the same in addition to
                         differences
   -o, --onlysame        Show only nodes which are the same, still reporting
@@ -51,8 +57,8 @@ optional arguments:
   -q, --quiet           suppress all output except system errors
 
 EYAML options:
-  Left unset, the EYAML keys will default to your system or user defaults.
-  Both keys must be set either here or in your system or user EYAML
+  Left unset, the EYAML keys will default to yoursystem or user defaults.
+  Both keys must be set either here or inyour system or user EYAML
   configuration file when using EYAML.
 
   -x EYAML, --eyaml EYAML
@@ -65,14 +71,35 @@ EYAML options:
                         Do not use EYAML to compare encrypted data; rather,
                         treat ENC[...] values as regular strings
 
-Only one YAML_FILE may be the - pseudo-file for reading from STDIN. For more
-information about YAML Paths, please visit
-https://github.com/wwkimball/yamlpath.
+configuration file:
+  The CONFIG file is an INI file with up to three sections:
+  [defaults] Sets equivalents of --arrays|-A and --aoh|-O.
+  [rules]    Each entry is a YAML Path assigning --arrays|-A or --aoh|-O for
+             precise nodes.
+  [keys]     Wherever --aoh=bykey (or -O bykey), each entry is treated as a
+             record with an identity key.  In order to match RHS records to
+             LHS records, a key must be known and is identified on a YAML
+             Path basis via this section.  Where not specified, the first
+             attribute of the first record in the Array-of-Hashes is presumed
+             the identity key for all records in the set.
+
+input files:
+  Only one input file may be the - pseudo-file (read from STDIN).  Because the
+  relative position of the two input files is important, this will not be
+  inferred; you must use - to indicate which document is read from STDIN.
+
+  It doesn't make any sense to compare multi-document files, so only single-
+  document files are supported.
+
+For more information about YAML Paths, please visit
+https://github.com/wwkimball/yamlpath/wiki.
+
+To report issues with this tool or to request enhancements, please visit
+https://github.com/wwkimball/yamlpath/issues.
 ```
 
 For a deeper dive into these options:
 * There are two mandatory `YAML_FILE` positional arguments.  Each are the YAML/JSON/EYAML/Compatible files to compare with the first being the basis.  Exactly one of them may be the `-` pseudo-file, causing the document in that position to be read from STDIN.
-* `--sync-arrays` (`-a`) enables synchronization of Arrays before their elements are compared.  Rather than compare elements by identical index in both documents -- reporting differences between them as changes and any additional elements as additions or deletions -- they can instead be compared by matching up all identical elements and then reporting only those values which are unique to either document (and optionally identical matches via `--same` (`-s`) or `--onlysame` (`-o`)).
 * `--same` (`-s`) causes *same* values to be reported along with all differences.
 * `--onlysame` (`-o`) causes *only* same value to be reported, discarding all differences.  Note that -- despite changes not being reported to STDOUT -- this command-line tool will still report `1` as its exit-state when differences exist (rather than `0`).
 * `--pathsep` (`-t`) controls which separator is used when reporting the YAML Paths for each difference.  It is a dot (`.`) by default and can be changed to a forward-slash (`/`).
