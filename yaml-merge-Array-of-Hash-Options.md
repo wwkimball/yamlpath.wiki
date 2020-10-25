@@ -13,7 +13,7 @@ This document is part of the body of knowledge about [[yaml-merge]], one of the 
 
 ## Introduction
 
-The `yaml-merge` command-line tool enables users to control how it merges Arrays-of-Hashes (AoH).  This is different from merging [regular Arrays, discussed elsewhere](yaml-merge-Array-Options).  By default, every Hash element of the RHS document's Array will be appended to the LHS AoH at the same location.  The available Array merge options include:
+The `yaml-merge` command-line tool enables users to control how it merges Arrays-of-Hashes (AoH).  This is different from merging [regular Arrays, discussed elsewhere](yaml-merge-Array-Options).  By default, every Hash element of the RHS document's Array will be appended to the LHS AoH at the same location.  The available AoH merge options include:
 
 1. `all` (the default) is as described above; every Hash element is appended from the RHS document to the LHS document.
 1. `deep` treats all Hashes as records with a mandatory identity key, deeply merging records with matching identity keys and simply appending the remainder from the RHS document to the LHS document.
