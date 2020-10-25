@@ -1,6 +1,9 @@
 1. [Introduction](#introduction)
 1. [By Position](#by-position)
 1. [By Value](#by-value)
+1. [Configuration File Options](#configuration-file-options)
+    1. [Configuration File Section: defaults](#configuration-file-section-defaults)
+    1. [Configuration File Section: rules](#configuration-file-section-rules)
 
 This document is part of the body of knowledge about [[yaml-diff]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
 
@@ -15,7 +18,7 @@ Each of these scenarios will be explored through comparisons of different arrang
 
 ## By Position
 
-File: **LHS.yaml**
+File: **LHS1.yaml**
 
 ```yaml
 ---
@@ -35,7 +38,7 @@ one_deletion:
   - bravo
 ```
 
-File: **RHS.yaml**
+File: **RHS1.yaml**
 
 ```yaml
 same_elements:
@@ -71,7 +74,7 @@ d one_deletion[1]
 
 ## By Value
 
-File: **LHS.yaml**
+File: **LHS2.yaml**
 
 ```yaml
 ---
@@ -100,7 +103,7 @@ with_change:
   - delta
 ```
 
-File: **RHS.yaml**
+File: **RHS2.yaml**
 
 ```yaml
 ---
@@ -212,3 +215,76 @@ c with_change[1]
 ```
 
 As you can see, a comparison by value is far smaller than by position for these documents.  Once the elements are synchronized, there are actually far fewer differences to report.  When it is more informative to compare Arrays by the distinctiveness of their elements rather than the order of them, use the `value` option.
+
+## Configuration File Options
+
+The `yaml-diff` tool can read per YAML Path comparison options from an INI-Style configuration file via its `--config` (`-c`) argument.  Whereas the `--arrays` (`-A`) argument supplies an overarching mode for comparing Arrays, using a configuration file permits far more precise control whenever you need a different mode for specific parts of the comparison documents.
+
+### Configuration File Section: defaults
+
+The `[defaults]` section permits a key named, `arrays`, which behaves identically to the `--arrays` (`-A`) command-line argument to the `yaml-diff` tool.  The `[defaults]arrays` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like:
+
+File **merge-options.ini**
+
+```ini
+[defaults]
+arrays = position
+```
+
+Note the spaces around the `=` sign are optional but only an `=` sign may be used to separate each key from its value.
+
+### Configuration File Section: rules
+
+The `[rules]` section takes any YAML Paths as keys and any of the Array merge modes that are available to the `--arrays` (`-A`) command-line argument.  This enables extremely fine precision for applying the available modes.
+
+Using the **LHS2.yaml** and **RHS2.yaml** documents as all prior examples, adding a configuration file with these contents:
+
+```ini
+[defaults]
+arrays = value
+
+[rules]
+rearranged_array = position
+with_change = position
+```
+
+... changes the difference report to:
+
+```text
+c rearranged_array[0]
+< alpha
+---
+> charlie
+
+c rearranged_array[1]
+< bravo
+---
+> alpha
+
+c rearranged_array[2]
+< charlie
+---
+> bravo
+
+a with_additions[1]
+> charlie
+
+a with_additions[3]
+> delta
+
+d with_deletions[0]
+< alpha
+
+d with_deletions[2]
+< charlie
+
+c with_change[1]
+< bravo
+---
+> charlie
+```
+
+Notice the following:
+
+1. The default comparison mode for all Arrays was set to `value`; different from the internal default mode, `position`.
+1. The Arrays at "rearranged_array" ("/rearranged_array") and "with_change" ("/with_change") were compared using the `position` mode.
