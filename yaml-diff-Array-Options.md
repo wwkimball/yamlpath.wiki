@@ -224,7 +224,7 @@ The `yaml-diff` tool can read per YAML Path comparison options from an INI-Style
 
 The `[defaults]` section permits a key named, `arrays`, which behaves identically to the `--arrays` (`-A`) command-line argument to the `yaml-diff` tool.  The `[defaults]arrays` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like:
 
-File **merge-options.ini**
+File **diff-options.ini**
 
 ```ini
 [defaults]
@@ -235,7 +235,7 @@ Note the spaces around the `=` sign are optional but only an `=` sign may be use
 
 ### Configuration File Section: rules
 
-The `[rules]` section takes any YAML Paths as keys and any of the Array merge modes that are available to the `--arrays` (`-A`) command-line argument.  This enables extremely fine precision for applying the available modes.
+The `[rules]` section takes any YAML Paths as keys and any of the Array comparison modes that are available to the `--arrays` (`-A`) command-line argument.  This enables extremely fine precision for applying the available modes.
 
 Using the **LHS2.yaml** and **RHS2.yaml** documents as all prior examples, adding a configuration file with these contents:
 
