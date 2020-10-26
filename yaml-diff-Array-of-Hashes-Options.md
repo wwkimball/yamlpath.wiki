@@ -1,0 +1,232 @@
+1. [Introduction](#introduction)
+1. [By Position](#by-position)
+1. [By Value](#by-value)
+1. [By Key](#by-key)
+1. [Deep Comparison by Key](#deep-comparison-by-key)
+1. [Deep Comparison by Position](#deep-comparison-by-position)
+1. [Configuration File Options](#configuration-file-options)
+    1. [Configuration File Section: defaults](#configuration-file-section-defaults)
+    1. [Configuration File Section: rules](#configuration-file-section-rules)
+    1. [Configuration File Section: keys](#configuration-file-section-keys)
+
+This document is part of the body of knowledge about [[yaml-diff]], one of the reference [command-line tools provided by the YAML Path project](https://github.com/wwkimball/yamlpath/wiki/Command-Line-(CLI)-Tools).
+
+## Introduction
+
+The `yaml-diff` command-line tool enables users to control how Arrays-of-Hashes (AoH) are compared.  This is different from merging [regular Arrays, discussed elsewhere](yaml-diff-Array-Options).  The `position` mode is used, by default.  It, and other options, are explored in the following sections.  These include:
+
+1. `position` (the default) each record is treated as a whole unit and any differences between the LHS and RHS elements are reported as changes, no matter how nested the change may be.
+1. `value` treats each element as a whole unit, synchronizing the two Arrays being compared by equal values before they are checked for differences.  The entire Hash must be perfectly identical to be matched up.
+1. `key` treats each element as a record with an identity key, arranging the two Arrays being compared by matching only these key fields.  However, the entire record is treated as a whole unit, so any differences -- no matter how deeply nested in any record -- cause a change of the whole element to be reported.
+1. `deep` treats each element as a record with an identity key, arranging the two Arrays being compared by matching only these key fields before recursively comparing the LHS and RHS records, one node at a time.  Any differences are reported at each node's own YAML Path instead of at the AoH element path.
+1. `dpos` compares each element by position, except they are deeply compared, one node at a time.  Any differences are reported at each node's own YAML Path instead of at the AoH element path.
+
+## By Position
+
+When comparing AoH elements by position, the Hashes are treated a whole units.  Differences in their child nodes are detected but not individually reported.  Rather, the whole of any different Hashes are reported in JSON format.
+
+This is the default comparison mode.  It is not ideal for every use-case, so several other modes are available.
+
+For an example, consider these two documents and their position-based differences:
+
+File:  **LHS1.yaml**
+
+```yaml
+---
+products:
+  - product: doodad
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  - product: dumdow
+    availability:
+      start:
+        date: 2020-10-23
+        time: 08:00
+      stop:
+        date: 2020-11-23
+        time: 17:00
+    dimensions:
+      width: 3
+      height: 3
+      depth: 3
+      weight: 27
+  - product: doohickey
+    availability:
+      start:
+        date: 2020-08-01
+        time: 10:00
+      stop:
+        date: 2020-09-25
+        time: 10:00
+    dimensions:
+      width: 1
+      height: 2
+      depth: 3
+      weight: 4
+  - product: widget
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+    dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+```
+
+File: **RHS1.yaml**
+
+```yaml
+---
+products:
+  - product: doodad
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  - product: dumdow
+    availability:
+      start:
+        date: 2020-10-23
+        time: 08:00
+      stop:
+        date: 2020-11-23
+        time: 17:00
+    dimensions:
+      width: 4
+      height: 3
+      depth: 3
+      weight: 27
+  - product: widget
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+    dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+  - product: doohickey
+    availability:
+      start:
+        date: 2020-08-01
+        time: 10:00
+      stop:
+        date: 2020-09-25
+        time: 10:00
+    dimensions:
+      width: 1
+      height: 2
+      depth: 3
+      weight: 4
+```
+
+At a glance, we might spot a couple of differences, or think there are more differences than there really are, depending on how these documents are compared.  When we instruct `yaml-diff` to compare these by `position`, it produces this report:
+
+```text
+c products[1]
+< {"product": "dumdow", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 3, "height": 3, "depth": 3, "weight": 27}}
+---
+> {"product": "dumdow", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 4, "height": 3, "depth": 3, "weight": 27}}
+
+c products[2]
+< {"product": "doohickey", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
+---
+> {"product": "widget", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}, "dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}}
+
+c products[3]
+< {"product": "widget", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}, "dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}}
+---
+> {"product": "doohickey", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
+```
+
+This report has low granularity.  It displays entire Hashes when there are differences, no matter how small or large.  There is no change to the first Hash between the two documents, so it doesn't appear in the report, at all.  The next record -- at index 1 -- has a very small change to its width property.  Because this is a `position` based report, the entirety of both the LHS and RHS Hashes are returned as having been changed.  The next two elements are arguably identical between the two documents other than their ordinal positions within their respective documents.  They are reported as entire changes because a comparison by position is concerned only with whether the LHS and RHS elements have *any* differences whatsoever at the same Array index.
+
+## By Value
+
+If we compare the same two documents from [By Position](#by-position) using the `value` mode, we get a much smaller report:
+
+```text
+c products[1]
+< {"product": "dumdow", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 3, "height": 3, "depth": 3, "weight": 27}}
+---
+> {"product": "dumdow", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 4, "height": 3, "depth": 3, "weight": 27}}
+```
+
+In this mode, the records for "widget" and "doohickey" were identified as being identical, so they were omitted from the report.  However, like the `position` mode, this `value` mode still has low granularity.  We can see that there was a change to the "dumdow" record but it may be difficult to see precisely what that change is with this mode.
+
+## By Key
+
+## Deep Comparison by Position
+
+## Deep Comparison by Key
+
+## Configuration File Options
+
+The `yaml-diff` tool can read per YAML Path comparison options from an INI-Style configuration file via its `--config` (`-c`) argument.  Whereas the `--aoh` (`-O`) argument supplies an overarching mode for comparing AoHs, using a configuration file permits far more precise control whenever you need a different mode for specific parts of the documents being compared.
+
+### Configuration File Section: defaults
+
+The `[defaults]` section permits a key named, `aoh`, which behaves identically to the `--aoh` (`-O`) command-line argument to the `yaml-diff` tool.  The `[defaults]aoh` setting is overridden by the same-named command-line argument, when supplied.  In practice, this file may look like:
+
+File **merge-options.ini**
+
+```ini
+[defaults]
+aoh = position
+```
+
+Note the spaces around the `=` sign are optional but only an `=` sign may be used to separate each key from its value.
+
+### Configuration File Section: rules
+
+The `[rules]` section takes any YAML Paths as keys and any of the AoH comparison modes that are available to the `--aoh` (`-O`) command-line argument.  This enables extremely fine precision for applying the available modes.
+
+Using the same two documents as all prior examples, adding a configuration file with these contents:
+
+```ini
+[rules]
+TBD
+```
+
+... would produce this report:
+
+```text
+TBD
+```
+
+Notice:
+
+1. TBD
+
+### Configuration File Section: keys
+
+Like the `[rules]` section, the `[keys]` section takes any YAML Paths as keys.  In contrast, each entry specifies the identity key for the AoH at the specified YAML Path, overriding implicit identity key detection for the targeted AoHs.
+
+(more to come)
