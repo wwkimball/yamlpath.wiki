@@ -1,1 +1,1 @@
-[YAML Path at PyPI](https://pypi.org/project/yamlpath/) | [TravisCI Build Status](https://travis-ci.org/wwkimball/yamlpath)
+[YAML Path at PyPI](https://pypi.org/project/yamlpath/) | [TravisCI Build Status](https://travis-ci.com/github/wwkimball/yamlpath)
