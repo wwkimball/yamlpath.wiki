@@ -7,7 +7,7 @@ The `yaml-diff` command-line tool is akin to the GNU `diff` tool except it compa
 
 Like GNU diff, this command-line tool exits with a `0` state when the compared documents are functionally identical (contain precisely the same data, disregarding immaterial differences).  When there are any differences -- or there is any issue with your command-line arguments -- it instead exits with a `1`.
 
-When you need to know whether two documents have differences in comments, white-space, or value demarcation (like `"` verses `'`), use GNU `diff` or any of its clones.  This is because to YAML and JSON parsers -- which are the ultimate consumers of your data files -- these differences don't matter in any way.  Note that `yaml-diff` *will still pick up issues caused by improper white-space, demarcation, or even interfering comments*.  So, for all practical purposes, you really only need to use `yaml-diff`.
+When you need to know whether two documents have differences in comments, white-space, or value demarcation (like `"` verses `'`), use GNU `diff` or any of its clones.  This is because to YAML and JSON parsers -- which are the ultimate consumers of your data files -- these differences don't matter unless they corrupt the nodes or the data they contain.  The `yaml-diff` command-line tool *will pick up issues caused by improper white-space, demarcation, or even interfering comments*.  So, for all practical purposes, you really only need to use `yaml-diff`.
 
 This page explores the various command-line arguments understood by `yaml-diff`.  For real-world examples of using it, please check [[yaml-diff Examples]].  Advanced options are discussed in detail at:
 
