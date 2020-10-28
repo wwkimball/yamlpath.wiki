@@ -185,7 +185,7 @@ Note that `value` is not tricked by any reordering of the child nodes within any
 
 ## By Key
 
-The `key` and `value` difference reports will be identical in most use-cases.  When enforcement of a known identity key is important, use `key`. Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes, use the [[yaml-diff Configuration File]].  However, report granularity is still low with this mode and report output will be only slightly different from that of `value`.  Consider these two variations of the above YAML data files:
+The `key` and `value` difference reports will be identical in most use-cases where the two record sets are largely identical.  When enforcement of a known identity key is important or the `value` comparison mode produces weird results (due to too many differences between the two record sets *and* otherwise equivalent records are in different ordinal positions), use `key`. Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes, use the [[yaml-diff Configuration File]].  However, report granularity is still low with this mode and report output will be only slightly different from that of `value`.  Consider these two variations of the above YAML data files:
 
 File:  **LHS2.yaml**
 
