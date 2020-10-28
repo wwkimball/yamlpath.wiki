@@ -309,7 +309,7 @@ products:
       height: 2
 ```
 
-Note that all of the "product" fields were removed from the RHS document and the "sku" field is missing from the RHS record for the "doohickey" product.
+Note that all of the "product" fields were removed from the RHS document except for the "doohickey" record, which is missing its "sku" field.
 
 When the "products" Array of Hashes in these two documents is compared using the `value` mode, this report is generated:
 
