@@ -106,6 +106,4 @@ a [11]
 > phi
 ```
 
-Note once the elements are synchronized, there are actually far fewer differences between the two documents.
-
-This isn't the best option for every use-case.  For example, this is counter-useful when the elements are time-based observations or an important sequence of specific actions.
+Note once the elements are synchronized, there are actually far fewer differences between the two documents.  By comparing the elements by value rather than position, we can see which elements are unique between the two Arrays.
