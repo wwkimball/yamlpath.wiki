@@ -181,7 +181,188 @@ c products[1]
 
 In this mode, the records for "widget" and "doohickey" were identified as being identical, so they were omitted from the report.  However, like the `position` mode, this `value` mode still has low granularity.  We can see that there was a change to the "dumdow" record but it may be difficult to see precisely what that change is with this mode.
 
+Note that `value` is not tricked by any reordering of the child nodes within any of the elements.  As long as the nodes are identical, their order is irrelevant.
+
 ## By Key
+
+The `key` and `value` difference reports will be identical in most use-cases.  When enforcement of a known identity key is important, use `key`. Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes, use the [[yaml-diff Configuration File]].  However, report granularity is still low with this mode and report output will be only slightly different from that of `value`.  Consider these two variations of the above YAML data files:
+
+File:  **LHS2.yaml**
+
+```yaml
+---
+products:
+  - product: doodad
+    sku: 0-000-0001-0
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  - product: dumdow
+    sku: 0-000-0002-0
+    availability:
+      start:
+        date: 2020-10-23
+        time: 08:00
+      stop:
+        date: 2020-11-23
+        time: 17:00
+    dimensions:
+      width: 3
+      height: 3
+      depth: 3
+      weight: 27
+  - product: doohickey
+    sku: 0-000-0003-0
+    availability:
+      start:
+        date: 2020-08-01
+        time: 10:00
+      stop:
+        date: 2020-09-25
+        time: 10:00
+    dimensions:
+      width: 1
+      height: 2
+      depth: 3
+      weight: 4
+  - product: widget
+    sku: 0-000-0004-0
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+    dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+```
+
+File: **RHS2.yaml**
+
+```yaml
+---
+products:
+  - sku: 0-000-0001-0
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  - sku: 0-000-0002-0
+    availability:
+      start:
+        date: 2020-10-23
+        time: 08:00
+      stop:
+        date: 2020-11-23
+        time: 17:00
+    dimensions:
+      width: 4
+      height: 3
+      depth: 3
+      weight: 27
+  - dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+    sku: 0-000-0004-0
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+  - product: doohickey
+    availability:
+      stop:
+        date: 2020-09-25
+        time: 10:00
+      start:
+        date: 2020-08-01
+        time: 10:00
+    dimensions:
+      weight: 4
+      width: 1
+      depth: 3
+      height: 2
+```
+
+Note that all of the "product" fields were removed from the RHS document and the "sku" field is missing from the RHS record for the "doohickey" product.
+
+When the "products" Array of Hashes in these two documents is compared using the `value` mode, this report is generated:
+
+```text
+c products[0]
+< {"product": "doodad", "sku": "0-000-0001-0", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+---
+> {"sku": "0-000-0001-0", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+
+c products[1]
+< {"product": "dumdow", "sku": "0-000-0002-0", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 3, "height": 3, "depth": 3, "weight": 27}}
+---
+> {"sku": "0-000-0002-0", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 4, "height": 3, "depth": 3, "weight": 27}}
+
+c products[2]
+< {"product": "doohickey", "sku": "0-000-0003-0", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
+---
+> {"dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}, "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}}
+
+c products[3]
+< {"product": "widget", "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}, "dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}}
+---
+> {"product": "doohickey", "availability": {"stop": {"date": "2020-09-25", "time": "10:00"}, "start": {"date": "2020-08-01", "time": "10:00"}}, "dimensions": {"weight": 4, "width": 1, "depth": 3, "height": 2}}
+```
+
+This report doesn't make a lot of sense.  The changes to the earlier records were detected -- by coincidence that the ordinal positions of the same records were identical between both documents -- and the "doohickey" and "widget" records could not be automatically matched up, at all.  This is because the `value` mode falls-back to `position` when records are not identical.
+
+In this case, we need to use the `key` mode.  Contrast the `value` report above with the report generated using the `key` mode:
+
+```text
+c products[0]
+< {"product": "doodad", "sku": "0-000-0001-0", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+---
+> {"sku": "0-000-0001-0", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+
+c products[1]
+< {"product": "dumdow", "sku": "0-000-0002-0", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 3, "height": 3, "depth": 3, "weight": 27}}
+---
+> {"sku": "0-000-0002-0", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 4, "height": 3, "depth": 3, "weight": 27}}
+
+d products[2]
+< {"product": "doohickey", "sku": "0-000-0003-0", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
+
+a products[3]
+> {"product": "doohickey", "availability": {"stop": {"date": "2020-09-25", "time": "10:00"}, "start": {"date": "2020-08-01", "time": "10:00"}}, "dimensions": {"weight": 4, "width": 1, "depth": 3, "height": 2}}
+
+c products[3]
+< {"product": "widget", "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}, "dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}}
+---
+> {"dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}, "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}}
+```
+
+For this case -- when we need to use an identity key to match up otherwise very different record sets -- the records were properly matched up and the real differences were reported, including a delete-add for the record missing its identity key.
 
 ## Deep Comparison by Position
 
