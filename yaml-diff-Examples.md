@@ -84,7 +84,7 @@ c [8]
 
 ### Data-Centric Element Comparisons
 
-When using the `--sync-arrays` (`-a`) option, this output turns very different.  Rather than comparing each element, one-by-one in the order they appear within both Arrays, the elements are instead rearranged to match them together as much as possible.  Doing so produces this output:
+When using the `--arrays=value` (`-A value`) option, this output turns very different.  Rather than comparing each element, one-by-one in the order they appear within both Arrays, the elements are instead rearranged to match them together as much as possible.  Doing so produces this output:
 
 ```text
 d [4]
