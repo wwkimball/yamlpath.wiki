@@ -3,7 +3,9 @@
 1. [Deep Comparison by Position](#deep-comparison-by-position)
 1. [By Value](#by-value)
 1. [By Key](#by-key)
+    1. [Bonus:  Configuration Files with Key Comparisons](#bonus--configuration-files-with-key-comparisons)
 1. [Deep Comparison by Key](#deep-comparison-by-key)
+    1. [Bonus:  Configuration Files with Deep Key Comparisons](#bonus--configuration-files-with-deep-key-comparisons)
 1. [Configuration File Options](#configuration-file-options)
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
@@ -170,7 +172,7 @@ This report has low granularity.  It displays entire Hashes when there are diffe
 
 ## Deep Comparison by Position
 
-If you want a high-granularity version of the same report, use `dpos` (an abbreviation for "deep position" comparison).  Be warned: high-granularity reports can be quite long!  Doing so with the same **LHS1.yaml** and **RHS1.yaml** documents produces this very detailed report:
+If you want a high-granularity version of the same report from [By Position](#by-position), use `dpos` (an abbreviation for "deep position" comparison).  Be warned: high-granularity reports can be quite long!  Doing so with the same **LHS1.yaml** and **RHS1.yaml** documents produces this very detailed report:
 
 ```text
 c products[1].dimensions.width
@@ -459,7 +461,9 @@ c products[3]
 
 For this case -- when we need to use an identity key to match up otherwise very different record sets -- the records were properly matched up and the real differences were reported.  This includes a correct delete-add difference for the "doohickey" record because it is missing the mandatory identity key in the RHS document and could therefore not be matched for direct comparison.
 
-**Bonus**:  What if you want the "doohickey" product to be matched despite the record lacking the mandatory "sku"?  That's easy:  use a [[yaml-diff Configuration File]] like so:
+### Bonus:  Configuration Files with Key Comparisons
+
+What if you want the "doohickey" product from this record set to be matched despite the record lacking the mandatory "sku"?  That's easy:  use a [[yaml-diff Configuration File]] like so:
 
 ```ini
 [rules]
@@ -523,7 +527,11 @@ d products[2].product
 < widget
 ```
 
-We can clearly see that the most common difference between the records is the deletion of the "product" field.  Because the RHS "doohickey" record lacks a "sku", it was still not matched for comparison but was instead marked correctly as a delete-add.  Adding the bonus configuration file further reduces the differences report to:
+We can clearly see that the most common difference between the records is the deletion of the "product" field.  Because the RHS "doohickey" record lacks a "sku", it was still not matched for comparison but was instead marked correctly as a delete-add.
+
+### Bonus:  Configuration Files with Deep Key Comparisons
+
+Adding the same bonus configuration file from [Bonus:  Configuration Files with Key Comparisons](#bonus--configuration-files-with-key-comparisons) further reduces the differences report to:
 
 ```text
 d products[0].product
@@ -543,6 +551,8 @@ d products[3].sku
 d products[2].product
 < widget
 ```
+
+Note that the delete-add difference pair was consolidated to show the "sku" field was removed from the oddball record.
 
 ## Configuration File Options
 
@@ -565,25 +575,10 @@ Note the spaces around the `=` sign are optional but only an `=` sign may be use
 
 The `[rules]` section takes any YAML Paths as keys and any of the AoH comparison modes that are available to the `--aoh` (`-O`) command-line argument.  This enables extremely fine precision for applying the available modes.
 
-Using the same two documents as all prior examples, adding a configuration file with these contents:
-
-```ini
-[rules]
-TBD
-```
-
-... would produce this report:
-
-```text
-TBD
-```
-
-Notice:
-
-1. TBD
+This has already been explored at [Bonus:  Configuration Files with Key Comparisons](#bonus--configuration-files-with-key-comparisons).
 
 ### Configuration File Section: keys
 
 Like the `[rules]` section, the `[keys]` section takes any YAML Paths as keys.  In contrast, each entry specifies the identity key for the AoH at the specified YAML Path, overriding implicit identity key detection for the targeted AoHs.
 
-(more to come)
+See [Bonus:  Configuration Files with Key Comparisons](#bonus--configuration-files-with-key-comparisons) for an example.
