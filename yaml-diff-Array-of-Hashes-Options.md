@@ -1,9 +1,9 @@
 1. [Introduction](#introduction)
 1. [By Position](#by-position)
+1. [Deep Comparison by Position](#deep-comparison-by-position)
 1. [By Value](#by-value)
 1. [By Key](#by-key)
 1. [Deep Comparison by Key](#deep-comparison-by-key)
-1. [Deep Comparison by Position](#deep-comparison-by-position)
 1. [Configuration File Options](#configuration-file-options)
     1. [Configuration File Section: defaults](#configuration-file-section-defaults)
     1. [Configuration File Section: rules](#configuration-file-section-rules)
@@ -166,7 +166,100 @@ c products[3]
 > {"product": "doohickey", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
 ```
 
-This report has low granularity.  It displays entire Hashes when there are differences, no matter how small or large.  There is no change to the first Hash between the two documents, so it doesn't appear in the report, at all.  The next record -- at index 1 -- has a very small change to its width property.  Because this is a `position` based report, the entirety of both the LHS and RHS Hashes are returned as having been changed.  The next two elements are arguably identical between the two documents other than their ordinal positions within their respective documents.  They are reported as entire changes because a comparison by position is concerned only with whether the LHS and RHS elements have *any* differences whatsoever at the same Array index.
+This report has low granularity.  It displays entire Hashes when there are differences, no matter how small or large.  There is no change to the first Hash -- at index 0 -- between the two documents, so it doesn't appear in the report, at all.  The next record -- at index 1 -- has a very small change to its width property.  Because this is a `position` based report, the entirety of both the LHS and RHS Hashes are returned as having been changed.  The next two elements are arguably identical between the two documents other than their ordinal positions within their respective documents.  They are reported as entire changes because a comparison by position is concerned only with whether the LHS and RHS elements have *any* differences whatsoever at the same Array index.
+
+## Deep Comparison by Position
+
+If you want a high-granularity version of the same report, use `dpos` (an abbreviation for "deep position" comparison).  Be warned: high-granularity reports can be quite long!  Doing so with the same **LHS1.yaml** and **RHS1.yaml** documents produces this very detailed report:
+
+```text
+c products[1].dimensions.width
+< 3
+---
+> 4
+
+c products[2].product
+< doohickey
+---
+> widget
+
+c products[2].availability.start.date
+< 2020-08-01
+---
+> 2020-01-01
+
+c products[2].availability.start.time
+< 10:00
+---
+> 12:00
+
+c products[2].availability.stop.date
+< 2020-09-25
+---
+> 2020-01-01
+
+c products[2].availability.stop.time
+< 10:00
+---
+> 16:00
+
+c products[2].dimensions.width
+< 1
+---
+> 9
+
+c products[2].dimensions.height
+< 2
+---
+> 10
+
+c products[2].dimensions.depth
+< 3
+---
+> 1
+
+c products[3].product
+< widget
+---
+> doohickey
+
+c products[3].availability.start.date
+< 2020-01-01
+---
+> 2020-08-01
+
+c products[3].availability.start.time
+< 12:00
+---
+> 10:00
+
+c products[3].availability.stop.date
+< 2020-01-01
+---
+> 2020-09-25
+
+c products[3].availability.stop.time
+< 16:00
+---
+> 10:00
+
+c products[3].dimensions.width
+< 9
+---
+> 1
+
+c products[3].dimensions.height
+< 10
+---
+> 2
+
+c products[3].dimensions.depth
+< 1
+---
+> 3
+```
+
+Identified by their YAML Paths, every single leaf-node-level difference between both documents is reported.  We can see the anticipated -- very small -- change to the "dumdow" element:  its "width" changed from 3 to 4.  The remainder of the report is really just overly accurate noise with this particular data.  Other comparison modes -- [Deep Comparison by Key](#deep-comparison-by-key), in particular -- would be far more useful for this use-case.
 
 ## By Value
 
@@ -402,9 +495,54 @@ c products[3]
 
 Notice that the "doohickey" record was successfully compared against its LHS equivalent, despite lacking a "sku".  This custom configuration changed the identity key of just this specific oddball record from "sku" to "product".  All other records were still matched up by their "sku" values.
 
-## Deep Comparison by Position
-
 ## Deep Comparison by Key
+
+This will be the preferred comparison mode when dealing with record sets -- the AoH elements have identity keys -- which may be in disjointed ordinal positions and which may have minor differences between the comparison documents *or* you need to see the minute differences between the records, no matter how few or many.
+
+Using this mode against **LHS2.yaml** and **RHS2.yaml** (without the bonus configuration file) produces this report:
+
+```text
+d products[0].product
+< doodad
+
+d products[1].product
+< dumdow
+
+c products[1].dimensions.width
+< 3
+---
+> 4
+
+d products[2]
+< {"product": "doohickey", "sku": "0-000-0003-0", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
+
+a products[3]
+> {"product": "doohickey", "availability": {"stop": {"date": "2020-09-25", "time": "10:00"}, "start": {"date": "2020-08-01", "time": "10:00"}}, "dimensions": {"weight": 4, "width": 1, "depth": 3, "height": 2}}
+
+d products[2].product
+< widget
+```
+
+We can clearly see that the most common difference between the records is the deletion of the "product" field.  Because the RHS "doohickey" record lacks a "sku", it was still not matched for comparison but was instead marked correctly as a delete-add.  Adding the bonus configuration file further reduces the differences report to:
+
+```text
+d products[0].product
+< doodad
+
+d products[1].product
+< dumdow
+
+c products[1].dimensions.width
+< 3
+---
+> 4
+
+d products[3].sku
+< 0-000-0003-0
+
+d products[2].product
+< widget
+```
 
 ## Configuration File Options
 
