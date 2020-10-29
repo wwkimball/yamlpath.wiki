@@ -107,7 +107,7 @@ For a deeper dive into these options:
 * There are two mandatory `YAML_FILE` positional arguments.  Each are the YAML/JSON/EYAML/Compatible files to compare with the first being the basis.  Exactly one of them may be the `-` pseudo-file, causing the document in that position to be read from STDIN.
 * `--config` (`-c`) is discussed at [[yaml-diff Configuration File]].
 * `--arrays` (`-A`) is discussed at [[yaml-diff Array Options]].
-* `--aoh` (`-O`) is discussed at [[yaml-diff Array-of-Hash Options]].
+* `--aoh` (`-O`) is discussed at [[yaml-diff Array-of-Hashes Options]].
 * `--same` (`-s`) causes *same* values to be reported along with all differences.
 * `--onlysame` (`-o`) causes *only* same value to be reported, discarding all differences.  Note that -- despite changes not being reported to STDOUT -- this command-line tool will still report `1` as its exit-state when differences exist (rather than `0`).
 * `--pathsep` (`-t`) controls which separator is used when reporting the YAML Paths for each difference.  It is a dot (`.`) by default and can be changed to a forward-slash (`/`).
