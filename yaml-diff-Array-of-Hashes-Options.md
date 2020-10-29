@@ -16,10 +16,10 @@ This document is part of the body of knowledge about [[yaml-diff]], one of the r
 The `yaml-diff` command-line tool enables users to control how Arrays-of-Hashes (AoH) are compared.  This is different from merging [regular Arrays, discussed elsewhere](yaml-diff-Array-Options).  The `position` mode is used, by default.  It, and other options, are explored in the following sections.  These include:
 
 1. `position` (the default) each record is treated as a whole unit and any differences between the LHS and RHS elements are reported as changes, no matter how nested the change may be.
+1. `dpos` compares each element by position, except they are deeply compared, one node at a time.  Any differences are reported at each node's own YAML Path instead of at the AoH element path.
 1. `value` treats each element as a whole unit, synchronizing the two Arrays being compared by equal values before they are checked for differences.  The entire Hash must be perfectly identical to be matched up.
 1. `key` treats each element as a record with an identity key, arranging the two Arrays being compared by matching only these key fields.  However, the entire record is treated as a whole unit, so any differences -- no matter how deeply nested in any record -- cause a change of the whole element to be reported.
 1. `deep` treats each element as a record with an identity key, arranging the two Arrays being compared by matching only these key fields before recursively comparing the LHS and RHS records, one node at a time.  Any differences are reported at each node's own YAML Path instead of at the AoH element path.
-1. `dpos` compares each element by position, except they are deeply compared, one node at a time.  Any differences are reported at each node's own YAML Path instead of at the AoH element path.
 
 ## By Position
 
