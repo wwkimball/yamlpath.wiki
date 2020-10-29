@@ -185,7 +185,7 @@ Note that `value` is not tricked by any reordering of the child nodes within any
 
 ## By Key
 
-The `key` and `value` difference reports will be identical in most use-cases where the two record sets are largely identical.  When enforcement of a known identity key is important or the `value` comparison mode produces weird results (due to too many differences between the two record sets *and* otherwise equivalent records are in different ordinal positions), use `key`. Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes, use the [[yaml-diff Configuration File]].  However, report granularity is still low with this mode and report output will be only slightly different from that of `value`.  Consider these two variations of the above YAML data files:
+The `key` and `value` difference reports will be identical in most use-cases where the two record sets are largely identical.  When enforcement of a known identity key is important or the `value` comparison mode produces weird results (due to too many differences between the two record sets *and* otherwise equivalent records are in different ordinal positions), use `key`. Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes or you need special handling for certain records, use the [[yaml-diff Configuration File]].  However, report granularity is still low with this mode and report output will be only slightly different from that of `value`.  Consider these two variations of the above YAML data files:
 
 File:  **LHS2.yaml**
 
@@ -363,6 +363,42 @@ c products[3]
 ```
 
 For this case -- when we need to use an identity key to match up otherwise very different record sets -- the records were properly matched up and the real differences were reported, including a delete-add for the record missing its identity key.
+
+**Bonus**:  What if you want the "doohickey" product to be matched despite the record lacking the mandatory "sku"?  That's easy:  use a [[yaml-diff Configuration File]] like so:
+
+```ini
+[rules]
+/products = key
+
+[keys]
+/products[product=doohickey] = product
+```
+
+This changes the report to:
+
+```text
+c products[0]
+< {"product": "doodad", "sku": "0-000-0001-0", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+---
+> {"sku": "0-000-0001-0", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+
+c products[1]
+< {"product": "dumdow", "sku": "0-000-0002-0", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 3, "height": 3, "depth": 3, "weight": 27}}
+---
+> {"sku": "0-000-0002-0", "availability": {"start": {"date": "2020-10-23", "time": "08:00"}, "stop": {"date": "2020-11-23", "time": "17:00"}}, "dimensions": {"width": 4, "height": 3, "depth": 3, "weight": 27}}
+
+c products[2]
+< {"product": "doohickey", "sku": "0-000-0003-0", "availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
+---
+> {"product": "doohickey", "availability": {"stop": {"date": "2020-09-25", "time": "10:00"}, "start": {"date": "2020-08-01", "time": "10:00"}}, "dimensions": {"weight": 4, "width": 1, "depth": 3, "height": 2}}
+
+c products[3]
+< {"product": "widget", "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}, "dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}}
+---
+> {"dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}, "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}}
+```
+
+Notice that the "doohickey" record was successfully compared against its LHS equivalent, despite lacking a "sku".  This custom configuration changed the identity key of just this specific oddball record from "sku" to "product".  All other records were still matched up by their "sku" values.
 
 ## Deep Comparison by Position
 
