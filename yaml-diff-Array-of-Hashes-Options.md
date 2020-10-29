@@ -185,7 +185,9 @@ Note that `value` is not tricked by any reordering of the child nodes within any
 
 ## By Key
 
-The `key` and `value` difference reports will be identical in most use-cases where the two record sets are largely identical.  When enforcement of a known identity key is important or the `value` comparison mode produces weird results (due to too many differences between the two record sets *and* otherwise equivalent records are in different ordinal positions), use `key`. Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes or you need special handling for certain records, use the [[yaml-diff Configuration File]].  However, report granularity is still low with this mode and report output will be only slightly different from that of `value`.  Consider these two variations of the above YAML data files:
+When the Array of Hash elements are records with identity keys and you want a low-granularity report of differences, use the `key` comparison mode.  The `value` comparison mode can produce suboptimal results when there are material differences between the two record sets.  This is particularly the case when there are differences in otherwise equivalent records, which also happen to be at different ordinal positions in the two documents.  Further, when the identity key attribute may not be the first attribute of the first record in a particular Array of Hashes or you need special handling for certain records, use the [[yaml-diff Configuration File]].
+
+Consider these two variations of the above YAML data files:
 
 File:  **LHS2.yaml**
 
@@ -311,7 +313,7 @@ products:
 
 Note that all of the "product" fields were removed from the RHS document except for the "doohickey" record, which is missing its "sku" field.
 
-When the "products" Array of Hashes in these two documents is compared using the `value` mode, this report is generated:
+Comparing these two documents with the `value` mode produces this report:
 
 ```text
 c products[0]
@@ -362,7 +364,7 @@ c products[3]
 > {"dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}, "sku": "0-000-0004-0", "availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}}
 ```
 
-For this case -- when we need to use an identity key to match up otherwise very different record sets -- the records were properly matched up and the real differences were reported, including a delete-add for the record missing its identity key.
+For this case -- when we need to use an identity key to match up otherwise very different record sets -- the records were properly matched up and the real differences were reported.  This includes a correct delete-add difference for the "doohickey" record because it is missing the mandatory identity key in the RHS document and could therefore not be matched for direct comparison.
 
 **Bonus**:  What if you want the "doohickey" product to be matched despite the record lacking the mandatory "sku"?  That's easy:  use a [[yaml-diff Configuration File]] like so:
 
