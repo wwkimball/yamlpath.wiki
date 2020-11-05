@@ -19,7 +19,7 @@ There are three types of wildcard segments:
 
 This is a standalone `*` (single star) as a YAML Path segment.  It looks like `some.path.*` or `/some/path/*`.  More segments may follow it.
 
-**This is identical to a Search segment where the search term is `[.!=""]`**.  This is important to remember because this specifically ignores empty-string values (but includes `null` values).  Such a search expression translates to "match every Hash key for which its name is not empty and every Array element which is not empty".  This operator also vertically expands results from Collectors, effectively breaking them out from an Array-per-line to one-Scalar-per-line.  If you place this inside a Collector, the results will still be collected into an Array.
+**This is identical to a Search segment where the search term is `[.!=""]`**.  This is important to remember because this specifically ignores empty-string values (but includes `null` values).  Such a search expression translates to "match every Hash key for which its name is not an empty-string and every Array element which is not an empty-string".  This operator also vertically expands results from Collectors, effectively breaking them out from an Array-per-line to one-Scalar-per-line.  If you place this inside a Collector, the results will still be collected into an Array.
 
 ### Match Every Non-Empty Array Element and Every Non-Empty Hash Key
 
