@@ -1,6 +1,6 @@
 1. [Introduction](#introduction)
 1. [Match Every Immediate Child](#match-every-immediate-child)
-    1. [Match Every Non-Null Array Element and Every Non-Empty Hash Key](#match-every-non-null-array-element-and-every-non-empty-hash-key)
+    1. [Match Every Non-Empty Array Element and Every Non-Empty Hash Key](#match-every-non-empty-array-element-and-every-non-empty-hash-key)
     1. [Expand Collector Results](#expand-collector-results)
 1. [Match Every Leaf Node](#match-every-leaf-node)
     1. [No Matter How Deep](#no-matter-how-deep)
@@ -21,7 +21,7 @@ This is a standalone `*` (single star) as a YAML Path segment.  It looks like `s
 
 This is identical to a Search segment where the search term is `[.!=""]`.  This translates to "match every Hash key for which its name is not empty and every Array element which is not empty".  This operator also vertically expands results from Collectors, effectively breaking them out from an Array-per-line to one-Scalar-per-line.  If you place this inside a Collector, the results will still be collected into an Array.
 
-### Match Every Non-Null Array Element and Every Non-Empty Hash Key
+### Match Every Non-Empty Array Element and Every Non-Empty Hash Key
 
 When you just want every non-empty immediate child:
 
@@ -39,6 +39,7 @@ hash_structure:
   key1: value 1
   key2: value 2
   keyM: ''
+  keyN:
   key3: value 3
   key4: value 4
 ```
@@ -50,11 +51,12 @@ Single star searches return:
 ```text
 alpha
 bravo
+
 charlie
 delta
 ```
 
-Notice that the empty-string element and the null element between "bravo" and "charlie" were both omitted.  The `*` operator matches only non-empty, non-null elements from Arrays.  When you want the empty-string element in the results, use the `**` operator.  However, while `**` will return the empty-string element, it will also not match the null element (nothing matches null).
+Notice that the empty-string element between "bravo" and "charlie" was omitted; you cannot see it in this visual output, but the null value at 0-based index 3 was returned.  The `*` operator matches only non-empty elements from Arrays.  When you want the empty-string element in the results, use the `**` operator; it also returns the null element.
 
 * `hash_structure.*` or `/hash_structure/*`:
 
@@ -62,11 +64,12 @@ Notice that the empty-string element and the null element between "bravo" and "c
 value 1
 value 2
 
+
 value 3
 value 4
 ```
 
-Notice that the empty value for "keyM" was included in the results.  This is because -- against Hash data structures -- the `*` segment matches against *key* names, yielding whatever data they identify.
+Notice that the empty value for "keyM" was included in the results, as was the null value for "keyN".  This is because -- against Hash data structures -- the `*` segment matches against *key* names, yielding whatever data they identify.
 
 ### Expand Collector Results
 
