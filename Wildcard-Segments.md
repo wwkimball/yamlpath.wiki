@@ -56,7 +56,7 @@ charlie
 delta
 ```
 
-Notice that the empty-string element between "bravo" and "charlie" was omitted; you cannot see it in this visual output, but the null value at 0-based index 3 was returned.  The `*` operator matches only non-empty elements from Arrays.  When you want the empty-string element in the results, use the `**` operator; it also returns the null element.
+Notice that the empty-string element between "bravo" and "charlie" was omitted; you cannot see it in this visual output, but the null value at 0-based index 3 was returned as a special control-character, `NULL`, which is printed as the hexadecimal `00`.  The `*` operator matches only non-empty elements from Arrays.  When you want the empty-string element in the results, use the `**` operator; it also returns the null element.
 
 * `hash_structure.*` or `/hash_structure/*`:
 
