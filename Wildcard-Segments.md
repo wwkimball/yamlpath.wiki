@@ -1,6 +1,6 @@
 1. [Introduction](#introduction)
 1. [Match Every Immediate Child](#match-every-immediate-child)
-    1. [Match Every Non-Empty Array Element and Every Non-Empty Hash Key](#match-every-non-empty-array-element-and-every-non-empty-hash-key)
+    1. [Match Every Array Element and Every Hash Key](#match-every-array-element-and-every-hash-key)
     1. [Expand Collector Results](#expand-collector-results)
 1. [Match Every Leaf Node](#match-every-leaf-node)
     1. [No Matter How Deep](#no-matter-how-deep)
@@ -19,11 +19,11 @@ There are three types of wildcard segments:
 
 This is a standalone `*` (single star) as a YAML Path segment.  It looks like `some.path.*` or `/some/path/*`.  More segments may follow it.
 
-**This is identical to a Search segment where the search term is `[.!=""]`**.  This is important to remember because this specifically ignores empty-string values (but includes `null` values).  Such a search expression translates to "match every Hash key for which its name is not an empty-string and every Array element which is not an empty-string".  This operator also vertically expands results from Collectors, effectively breaking them out from an Array-per-line to one-Scalar-per-line.  If you place this inside a Collector, the results will still be collected into an Array.
+**This is identical to a Search segment where the search term is `[.=~/.*/]`**.  Such a search expression translates to "match every Hash key every Array element, regardless their names or values".  As such, every node is returned which is an immediate child of the target.  This is not the same as a (deep) traversal, double star segment.
 
-### Match Every Non-Empty Array Element and Every Non-Empty Hash Key
+### Match Every Array Element and Every Hash Key
 
-When you just want every non-empty immediate child:
+When you just want every immediate child:
 
 ```yaml
 ---
@@ -52,11 +52,12 @@ Single star searches return:
 alpha
 bravo
 
+
 charlie
 delta
 ```
 
-Notice that the empty-string element between "bravo" and "charlie" was omitted.  We cannot see it in this visual output, but the `null` value at 0-based index 3 was returned as a special control-character, `NULL`, which is printed as the hexadecimal `00`.  The `*` operator matches only non-empty-string elements from Arrays; since `null` isn't a string -- empty or otherwise -- it matches.  When you want the empty-string element in the results, use the `**` operator; it also returns the `null` element.
+We cannot see it in this visual output, but the `null` value at 0-based index 3 was returned as a special control-character, `NULL`, which is printed as the hexadecimal `00`.  The `*` operator matches *all* elements from Arrays, even if they won't print a discernible result (for humans); note that downstream STDOUT parsers can pick up the `NULL` control-character and the empty-string at index 2 will be just that, an empty-string on its own line.
 
 * `hash_structure.*` or `/hash_structure/*`:
 
@@ -69,11 +70,11 @@ value 3
 value 4
 ```
 
-Notice that the empty value for "keyM" was included in the results, as was the `null` value for "keyN".  This is because -- against Hash data structures -- the `*` segment matches against *key* names, yielding whatever data they identify.
+Notice that the empty value for "keyM" was included in the results, as was the `null` value for "keyN".  In contrast from Array searches, the `*` segment searches *key* names, yielding whatever data they identify.
 
 ### Expand Collector Results
 
-The `*` segment will also expand [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results (breaking them out of Array form).  For example, `(array_values.*)+(hash_structure.*)` normally returns an Array:
+The `*` segment will also expand [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results (breaking them out of Array form).  If you place this inside a Collector, the results will still be collected into an Array.  For example, `(array_values.*)+(hash_structure.*)` normally returns an Array:
 
 ```text
 ["alpha", "bravo", "charlie", "delta", "value 1", "value 2", "", "value 3", "value 4"]
