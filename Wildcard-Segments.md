@@ -19,7 +19,7 @@ There are three types of wildcard segments:
 
 This is a standalone `*` (single star) as a YAML Path segment.  It looks like `some.path.*` or `/some/path/*`.  More segments may follow it.
 
-**This is identical to a Search segment where the search term is `[.=~/.*/]`**.  Such a search expression translates to "match every Hash key every Array element, regardless their names or values".  As such, every node is returned which is an immediate child of the target.  This is not the same as a (deep) traversal, double star segment.
+**This is identical to a Search segment where the search term is `[.=~/.*/]`**.  Such a search expression translates to "match every Hash key and every Array element child node, regardless their names or values".  As such, every node is returned which is an immediate child of the target.  This is not the same as a (deep) traversal, double star segment.
 
 ### Match Every Array Element and Every Hash Key
 
