@@ -32,7 +32,7 @@ The following search operators are supported in all Hash searches:
 * `$`: returns results which end with a given term.
 * `%`: returns results which contain a given term.
 * `=~`: returns results which match a Regular Expression.  For this special operator, the next non-white-space character becomes the Regular Expression demarcation symbol, marking both the start and end of the expression.  While the most popular symbol is the `/`, virtually any symbol can be used provided the symbol does not appear within the expression.  Note that within the regular expression, escape symbols are not possible and will instead become a literal part of the expression.
-* `!`: inverts the search.  This special symbol can appear anywhere before the search operand, though it is most often placed immediately before the operator it inverts.  Double-inversion is meaningless -- most likely a composition error -- so it is deliberately trapped and will generate an exception.
+* `!`: inverts the search.  This special symbol can appear anywhere before the operand or the operator.  It is most often placed immediately before the operator it inverts.  Double-inversion is meaningless -- most likely a composition error -- so it is deliberately trapped and will generate an exception.
 
 Non-demarcated white-space symbols are removed from search expressions.  When the test value must contain white-space characters, demarcate the test value as any String using `'` or `"` pairs: `hash[OPERAND = "string with spaces"]`.
 
