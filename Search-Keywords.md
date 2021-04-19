@@ -12,6 +12,8 @@ The general form of a keyword-based search is `[KEYWORD(PARAMETERS)]` with optio
 * The following `()` pair is mandatory, even when no parameters are passed.
 * `PARAMETERS` is a comma-delimited set of parameters passed to the search keyword's function.  In documentation, optional parameters are denoted by using a `[]` pair around parameters which can be omitted when not needed.
 
+Some keywords support inversion, where nodes _not_ matching the search are matched instead of those that do.  Inversion is denoted by adding a `!` prefix before the keyword itself, like `[!KEYWORD(PARAMETERS)]`.
+
 ## Available Keywords
 
 The available Search Keywords include:
