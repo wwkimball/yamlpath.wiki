@@ -3,7 +3,7 @@
 
 ## Introduction
 
-In addition to [[Search Expressions]], YAML Path also provides some search **keywords**.  Like programming language keywords, these are reserved words written in a specific notation form so as to avoid interference with other YAML Path expressions.
+In addition to [[Search Expressions]], YAML Path also provides some search **keywords** since version 3.5.0.  Like programming language keywords, these are reserved words written in a specific notation form so as to avoid interference with other YAML Path expressions.
 
 The general form of a keyword-based search is `[KEYWORD(PARAMETERS)]` with optional white-space, where:
 
