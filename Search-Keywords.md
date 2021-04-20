@@ -21,6 +21,7 @@ The available Search Keywords include:
 * `has_child(NAME)`:  Match nodes having a named, immediate child.  This can be inverted.
 * `max(NAME)`: Match nodes having the highest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
 * `min(NAME)`: Match nodes having the lowest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
+* `name()`: Match only the name of the present key, discarding any child nodes.  This cannot be inverted.
 * `parent([STEPS])`:  Step up to the present node's immediate parent, or take multiple STEPS.  This cannot be inverted.
 
 If you'd like to see more search keyword capabilities added to YAML Path, please open a Feature Request Issue with the full description of the capability you seek.  Note however that where YAML Path already supports the described capability through other means, such a request _may_ be rejected after discussing this preceding capability unless it is agreed that the other means is onerous.
