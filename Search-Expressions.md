@@ -149,14 +149,7 @@ What if we wanted to know the availability of all products with a weight of 4?  
 {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}
 ```
 
-That's a lot more useful!  As you can see, the descendent node search yielded the topmost ancestor of each matching descendant.  This has one notable consequence for `products_hash`:  it is impossible to get the name of each matching product from this technique, alone.  This is because the product name node is excluded from the search results by being the ancestor (not part of the search).  However, when combined with `[parent([STEPS])]` from the [[Search Keywords]], you can step up the data hierarchy from the desired result to reveal the otherwise inaccessible product names.  Bear in mind that doing so will yield the entirety of the matching records.  `products_hash.*[dimensions.weight==4][parent()]` gets:
-
-```text
-"doohickey": {"availability": {"start": {"date": "2020-08-01", "time": "10:00"}, "stop": {"date": "2020-09-25", "time": "10:00"}}, "dimensions": {"width": 1, "height": 2, "depth": 3, "weight": 4}}
-"widget": {"availability": {"start": {"date": "2020-01-01", "time": "12:00"}, "stop": {"date": "2020-01-01", "time": "16:00"}}, "dimensions": {"width": 9, "height": 10, "depth": 1, "weight": 4}}
-```
-
-On the other hand, the Array-of-Hashes can return _just_ the matching product names because each Array element is a whole record, including each product's name as part of its record.  This works to get the name of each product with a weight of 4: `products_array[dimensions.weight==4].product`.  Because each record has a `product` field, this produces:
+That's a lot more useful!  As you can see, the descendent node search yielded the topmost ancestor of each matching descendant.  This has one notable consequence for `products_hash`:  it is impossible to get the name of each matching product from this technique, alone.  This is because the product name node is excluded from the search results by being the ancestor (not part of the search).  On the other hand, the Array-of-Hashes can return _just_ the matching product names because each Array element is a whole record, including each product's name as part of its record.  This works to get the name of each product with a weight of 4: `products_array[dimensions.weight==4].product`.  Because each record has a `product` field, this produces:
 
 ```text
 doohickey
