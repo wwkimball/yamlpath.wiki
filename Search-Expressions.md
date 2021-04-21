@@ -38,7 +38,7 @@ Non-demarcated white-space symbols are removed from search expressions.  When th
 
 ## Searching Descendants
 
-The `OPERAND` may be a YAML Path, enabling deep searches against descendent nodes.  Any matching descendants will yield the first descendent node of the ancestor on which the Search Expression was attached.  An illustration can better explain what this means because the precise behavior may seem different -- it really isn't -- between searching Arrays-of-Hashes versus complex Hashes.
+The `OPERAND` may be a YAML Path, enabling deep searches against descendent nodes.  Any matching descendants will yield the node on which the Search Expression was attached.  An illustration can better explain what this means because the precise behavior may seem different -- it really isn't -- between searching Arrays-of-Hashes versus complex Hashes.
 
 Consider this document:
 
