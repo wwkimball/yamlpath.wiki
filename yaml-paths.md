@@ -13,9 +13,9 @@ When the --help (-h) flag is passed into `yaml-paths`, it produces this output:
 
 ```text
 usage: yaml-paths [-h] [-V] -s EXPRESSION [-c EXPRESSION] [-m] [-L] [-F] [-X]
-                  [-P] [-t ['.', '/', 'auto', 'dot', 'fslash']] [-i | -k | -K]
-                  [-a] [-A | -Y | -y | -l] [-e] [-x EYAML] [-r PRIVATEKEY]
-                  [-u PUBLICKEY] [-S] [-d | -v | -q]
+                  [-P] [-n] [-t ['.', '/', 'auto', 'dot', 'fslash']]
+                  [-i | -k | -K] [-a] [-A | -Y | -y | -l] [-e] [-x EYAML]
+                  [-r PRIVATEKEY] [-u PUBLICKEY] [-S] [-d | -v | -q]
                   [YAML_FILE [YAML_FILE ...]]
 
 Returns zero or more YAML Paths indicating where in given YAML/JSON/Compatible
@@ -54,12 +54,17 @@ result printing options:
                         (complex results are emitted as JSON; use --expand to
                         emit only simple values)
   -F, --nofile          omit source file path and name decorators from the
-                        output
+                        output (applies only when searching multiple files)
   -X, --noexpression    omit search expression decorators from the output
   -P, --noyamlpath      omit YAML Paths from the output (useful with --values
                         or to indicate whether a file has any matches without
                         printing them all, perhaps especially with
                         --noexpression)
+  -n, --noescape        omit escape characters from special characters in
+                        printed YAML Paths; this is unsafe for feeding the
+                        resulting YAML Paths into other YAML Path commands
+                        because the symbols that would be escaped have special
+                        meaning to YAML Path processors
 
 key name searching options:
   -i, --ignorekeynames  (default) do not search key names
@@ -103,7 +108,9 @@ EYAML options:
 A search or exception EXPRESSION takes the form of a YAML Path search operator
 -- %, $, =, ^, >, <, >=, <=, =~, or ! -- followed by the search term, omitting
 the left-hand operand. For more information about YAML Paths, please visit
-https://github.com/wwkimball/yamlpath.
+https://github.com/wwkimball/yamlpath/wiki. To report issues with this tool or
+to request enhancements, please visit
+https://github.com/wwkimball/yamlpath/issues.
 ```
 
 For a deeper dive into these options:
@@ -126,6 +133,7 @@ For a deeper dive into these options:
     * `--nofile` (`-F`) omit the file-name and sub-document index from the display results.
     * `--noexpression` (`-X`) omit display of the matching Search Expression.  This decorator is normally displayed only when using more than one.
     * `--noyamlpath` (`-P`) omit display of the matching YAML Path.  This is typically the result most users are after but when you are interested only in the `--values` (`-L`), this -- along with `--nofile` (`-L`), `--noexpression` (`-X`), and `--values` (`-L`) -- can reduce the output to just the values.
+    * `--noescape` (`-n`) omit escape symbols (`\`) from printed YAML Paths, if displayed.  While this option generates user-friendly output, any YAML Paths printed with special -- unescaped -- characters cannot be used as input to other YAML Path parsers and processors lest they generate errors or other unexpected outcomes.
 
 * EYAML (Encrypted YAML) Data Handling
     * `--decrypt` (`-e`) Permit decrypting encrypted values to enable matching them.  When scanning encrypted data *without* setting this option, the encrypted blob is itself searched for matches.
