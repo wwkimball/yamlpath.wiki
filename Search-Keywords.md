@@ -18,7 +18,7 @@ Some keywords support inversion, where nodes _not_ matching the search are match
 
 The available Search Keywords include:
 
-* [`has_child(NAME)`](Search-Keyword--has_child):  Match nodes having a named, immediate child.  This can be inverted.
+* [`has_child(NAME)`](Search-Keyword:-has_child):  Match nodes having a named, immediate child.  This can be inverted.
 * [`max(NAME)`](kw-max): Match nodes having the highest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
 * [`min(NAME)`](kw-min): Match nodes having the lowest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
 * [`name()`](kw-name): Match only the name of the present key, discarding any child nodes.  This cannot be inverted.
