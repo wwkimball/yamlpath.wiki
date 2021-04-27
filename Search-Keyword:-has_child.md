@@ -55,7 +55,7 @@ $ yaml-get --query='/array_of_hashes/*[!has_child(child_two)]' has_child-example
 {"record": "two", "child_one": "value2.1", "child_three": "value2.2"}
 ```
 
-In this use-case, each of these YAML Paths matches exactly one _parent_ Hash, the one lacking a child key named `child_two`.  This is not possible with any of the [[Search Expressions]], so the `[has_child(NAME)]` search keyword fits this need.  If you needed to know only the identifier of the matches, you could add the [`[name()]`](kw-name) search keyword for the first query and simply select the `id` field of the second, like so:
+In this use-case, each of these YAML Paths matches exactly one _parent_ Hash, the one lacking a child key named `child_two`.  This is not possible with any of the [[Search Expressions]], so the `[has_child(NAME)]` search keyword fits this need.  If you needed to know only the identifier of the matches, you could add the [`[name()]`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-name) search keyword for the first query and simply select the `id` field of the second, like so:
 
 ```text
 $ yaml-get --query='/hash_of_hashes/*[!has_child(child_two)][name()]' has_child-examples.yaml
@@ -79,7 +79,7 @@ $ yaml-get --query='array_of_arrays[*!=value2.1]' has_child-examples.yaml
 ["value3.1", "value3.2"]
 ```
 
-Notice that the _entirety_ of the Arrays which lack the sought value are selected.  In this specific case, use whichever YAML Path segments are most intuitive to you.  If we take this a step further and need the index of matches rather than the data, add the [`[name()]`](kw-name) keyword:
+Notice that the _entirety_ of the Arrays which lack the sought value are selected.  In this specific case, use whichever YAML Path segments are most intuitive to you.  If we take this a step further and need the index of matches rather than the data, add the [`[name()]`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-name) keyword:
 
 ```text
 $ yaml-get --query='array_of_arrays.*[!has_child(value2.1)][name()]' has_child-examples.yaml
