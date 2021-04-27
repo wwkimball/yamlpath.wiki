@@ -9,6 +9,7 @@ A YAML Path is comprised of segments.  Each segment indicates part of the naviga
 * [Hash Keys](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys)
 * [Hash Slices](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Slices)
 * [Pass-Through Selections for Arrays of Hashes](https://github.com/wwkimball/yamlpath/wiki/Segment:--Array-of-Hashes-Pass-Through-Selection)
+* [[Search Keywords]]
 * [[Wildcard Segments]]
 
 # Illustration
