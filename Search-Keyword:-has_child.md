@@ -7,18 +7,18 @@
 
 ## Introduction
 
-The `[has_child(NAME)]` search keyword will match nodes which have -- or do not have, when inverted with `!` -- a _child_ node with a given key name or element value.  This differs from a search like `[.=SOME_VALUE]` (from [[Search Expressions]]) in that `[has_child(NAME)]` returns the matching _parent_ (with _all_ of its children) rather than just any matching children nodes.  It is also useful for its inverted mode, enabling users to find nodes that are _missing_ an expected child.  The similar search expression cannot match what isn't there.
+The `[has_child(NAME)]` search keyword will match nodes which have -- or do not have, when inverted with `!` -- a _child_ node with a given key name or element value.  This differs from a search like `[.=SOME_VALUE]` (from [[Search Expressions]]) in that `[has_child(NAME)]` returns the matching _parent_ (with _all_ of its children) rather than just any matching children nodes.  This keyword is particularly useful for its inverted mode, enabling users to find nodes that are _missing_ an expected child, usually to add it as with default data.  By contrast, the similar search expression cannot match what isn't there.
 
 ### Syntax
 
 `[has_child(NAME)]` requires one parameter, `NAME`.  This parameter specifies either:
 
-* The exact name of the required child key when searching Hash (map/dict) data
-* The exact value of the required element when searching Array (sequence/list) data
+* The exact -- case-sensitive -- name of the required child key when searching Hash (map/dict) data.
+* The exact -- case-sensitive -- value of the required element when searching Array (sequence/list) data.
 
 ### Sample Data
 
-To illustrate, the example below will use this sample data as _has_child-examples.yaml_:
+To illustrate, the example commands below will use this sample data as _has_child-examples.yaml_:
 
 ```yaml
 ---
@@ -72,6 +72,8 @@ $ yaml-get --query='hash_of_hashes.*[!has_child(child_two)]' has_child-examples.
 $ yaml-get --query='/array_of_hashes/*[!has_child(child_two)]' has_child-examples.yaml
 {"record": "two", "child_one": "value2.1", "child_three": "value2.2"}
 ```
+
+Notice that the selectors are functionally identical -- disregarding that the two examples are in alternating dot- and forward-slash-notation -- whether searching a Hash of Hashes or an Array of Hashes.  In both cases, we instruct the YAML Path processor to move to the `hash_of_hashes` and `array_of_hashes` parent nodes and then run the search against each of its immediate child nodes.
 
 In this use-case, each of these YAML Paths matches exactly one _parent_ Hash, the one lacking a child key named `child_two`.  This is not possible with any of the [[Search Expressions]], so the `[has_child(NAME)]` search keyword fits this need.  If you needed to know only the identifier of the matches, you could add the [`[name()]`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-name) search keyword for the first query and simply select the `id` field of the second, like so:
 
