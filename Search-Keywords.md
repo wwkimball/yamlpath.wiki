@@ -8,9 +8,9 @@ In addition to [[Search Expressions]], YAML Path also provides some search **key
 The general form of a keyword-based search is `[KEYWORD(PARAMETERS)]` with optional white-space, where:
 
 * The outermost `[]` pair is mandatory.
-* `KEYWORD` is one of the reserved [Available Keywords](#available-keywords).
+* `KEYWORD` -- case-sensitive -- is one of the reserved [Available Keywords](#available-keywords).
 * The following `()` pair is mandatory, even when no parameters are passed.
-* `PARAMETERS` is a comma-delimited set of parameters passed to the search keyword's function.  In documentation, optional parameters are denoted by using a `[]` pair around parameters which can be omitted when not needed.
+* `PARAMETERS` is a comma-delimited set of parameters passed to the search keyword's function.  In documentation, optional parameters are denoted by using a `[]` pair around parameters which can be omitted when not needed.  Individual parameters can be demarcated using quotation (`"`) or apostrophe (`'`) marks to preserve white-space and all special symbols can be escaped using a back-slash (`\`).
 
 Some keywords support inversion, where nodes _not_ matching the search are matched instead of those that do.  Inversion is denoted by adding a `!` prefix before the keyword itself, like `[!KEYWORD(PARAMETERS)]`.
 
