@@ -1,6 +1,13 @@
+1. [Introduction](#introduction)
+1. [Match Parent Hashes Lacking a Specific Child Key](#match-parent-hashes-lacking-a-specific-child-key)
+1. [Match Parent Arrays Lacking a Specific Element](#match-parent-arrays-lacking-a-specific-element)
+1. [Less Useful Against Single-Dimension Arrays](#less-useful-against-single-dimension-arrays)
+
+## Introduction
+
 The `[has_child(NAME)]` search keyword will match nodes which have -- or do not have, when inverted with `!` -- a _child_ node with a given key name or element value.  This differs from a search like `[.=SOME_VALUE]` (from [[Search Expressions]]) in that `[has_child(NAME)]` returns the matching _parent_ (with _all_ of its children) rather than just any matching children nodes.  It is also useful for its inverted mode, enabling users to find nodes that are missing an expected child.  The similar search expression cannot match what isn't there.
 
-To illustrate, consider this sample data:
+To illustrate, the example below will use this sample data as _has_child-examples.yaml_:
 
 ```yaml
 ---
