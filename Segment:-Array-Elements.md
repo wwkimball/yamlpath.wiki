@@ -1,4 +1,4 @@
-When your YAML data contains an Array, select an element via its 0-based index.  There are two forms of this type of segment selector:
+When your YAML data contains an Array (sequence/list), select an element via its 0-based index or from the end via its negative index with -1 being the last, -2 being second-to-last, and so on.  There are two forms of this type of segment selector:
 
 * When using dotted notation, an element selector is the element index number wrapped in square brackets:  `[0]`
 * When using forward-slash notation, an element selector is the bare element index number:  `/0`
