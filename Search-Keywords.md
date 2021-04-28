@@ -3,12 +3,12 @@
 
 ## Introduction
 
-In addition to [[Search Expressions]], YAML Path also provides some search **keywords** since version 3.5.0.  Like programming language keywords, these are reserved words written in a specific notation form so as to avoid interference with other YAML Path expressions.
+In addition to [[Search Expressions]], YAML Path also provides some search **keywords** since version 3.5.0.  Like programming language keywords, these are reserved words written in a specific notation so as to avoid interference with other YAML Path expressions and segments.
 
 The general form of a keyword-based search is `[KEYWORD(PARAMETERS)]` with optional white-space, where:
 
 * The outermost `[]` pair is mandatory.
-* `KEYWORD` -- case-sensitive -- is one of the reserved [Available Keywords](#available-keywords).
+* `KEYWORD` -- lower-case, case-sensitive -- is one of the reserved [Available Keywords](#available-keywords).
 * The following `()` pair is mandatory, even when no parameters are passed.
 * `PARAMETERS` is a comma-delimited set of parameters passed to the search keyword's function.  In documentation, optional parameters are denoted by using a `[]` pair around parameters which can be omitted when not needed.  Individual parameters can be demarcated using quotation (`"`) or apostrophe (`'`) marks to preserve white-space and all special symbols can be escaped using a back-slash (`\`).
 
