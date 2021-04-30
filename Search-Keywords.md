@@ -85,14 +85,14 @@ $ yaml-get --query='products_array.*.dimensions.weight' test_get_nodes.yaml
 4
 ```
 
-Then, expand the query to collect those weights and use the `[max()]` Search Keyword to select the maximum among them:
+This reduces the data to only the values we need to compare.  Expand the query to collect those weights and use the `[max()]` Search Keyword to select the maximum among them:
 
 ```text
 $ yaml-get --query='(products_array.*.dimensions.weight)[max()]' test_get_nodes.yaml
 10
 ```
 
-Next, add the `[parent()]` Search Keyword to walk up two levels of the result's node ancestry to select its product record:
+That is the maximum value but not the _name_ of the product that has that maximum value.  We need data on the parent of the result, which we can get to.  Just add the `[parent()]` Search Keyword to walk up two levels of the result's node ancestry to select its product record:
 
 ```text
 $ yaml-get --query='(products_array.*.dimensions.weight)[max()][parent(2)]' test_get_nodes.yaml
