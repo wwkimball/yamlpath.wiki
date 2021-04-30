@@ -1,5 +1,6 @@
 1. [Introduction](#introduction)
 1. [Available Keywords](#available-keywords)
+1. [Descendant Searches](#descendant-searches)
 
 ## Introduction
 
@@ -25,3 +26,82 @@ The available Search Keywords include:
 * [`parent([STEPS])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-parent):  Step up to the present node's immediate parent, or take multiple STEPS.  This cannot be inverted.
 
 If you'd like to see more search keyword capabilities added to YAML Path, please open a Feature Request Issue with the full description of the capability you seek.  Note however that where YAML Path already supports the described capability through other means, such a request _may_ be rejected after discussing this preceding capability unless it is agreed that the other means is onerous.
+
+## Descendant Searches
+
+Search Keywords evaluate the data of the present node -- real or virtual [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results -- or its immediate children; they do not support [descendent searches like Search Expressions](https://github.com/wwkimball/yamlpath/wiki/Search-Expressions#searching-descendants) do.  They don't need to.  Take for example the following data and subsequent query:
+
+```yaml
+products_array:
+  - product: doodad
+    availability:
+      start:
+        date: 2020-10-10
+        time: 08:00
+      stop:
+        date: 2020-10-29
+        time: 17:00
+    dimensions:
+      width: 5
+      height: 5
+      depth: 5
+      weight: 10
+  - product: doohickey
+    availability:
+      start:
+        date: 2020-08-01
+        time: 10:00
+      stop:
+        date: 2020-09-25
+        time: 10:00
+    dimensions:
+      width: 1
+      height: 2
+      depth: 3
+      weight: 4
+  - product: widget
+    availability:
+      start:
+        date: 2020-01-01
+        time: 12:00
+      stop:
+        date: 2020-01-01
+        time: 16:00
+    dimensions:
+      width: 9
+      height: 10
+      depth: 1
+      weight: 4
+```
+
+What if you wanted the _name_ of _whichever product has the maximum weight dimension_?  Start by querying the weight of all products:
+
+```text
+$ yaml-get --query='products_array.*.dimensions.weight' test_get_nodes.yaml
+10
+4
+4
+```
+
+Then, expand the query to collect those weights and use the `[max()]` Search Keyword to select the maximum among them:
+
+```text
+$ yaml-get --query='(products_array.*.dimensions.weight)[max()]' test_get_nodes.yaml
+10
+```
+
+Next, add the `[parent()]` Search Keyword to walk up two levels of the result's node ancestry to select its product record:
+
+```text
+$ yaml-get --query='(products_array.*.dimensions.weight)[max()][parent(2)]' test_get_nodes.yaml
+{"product": "doodad", "availability": {"start": {"date": "2020-10-10", "time": "08:00"}, "stop": {"date": "2020-10-29", "time": "17:00"}}, "dimensions": {"width": 5, "height": 5, "depth": 5, "weight": 10}}
+```
+
+And finally, expand the query one last time to get the product name -- what our original query asks for -- by selecting the `product` key:
+
+```text
+$ yaml-get --query='(products_array.*.dimensions.weight)[max()][parent(2)].product' test_get_nodes.yaml
+doodad
+```
+
+The answer to our original question is:  **doodad**.  We found this without needing a descendent search because we are able to perform the comparison right at the level it was needed and then walk back up the node hierarchy to get whichever data element(s) we really wanted from the result.
