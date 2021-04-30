@@ -74,7 +74,9 @@ products_array:
       weight: 4
 ```
 
-What if you wanted the _name_ of _whichever product has the maximum weight dimension_?  Start by querying the weight of all products:
+What if you wanted the _name_ of _whichever product has the maximum weight dimension_?  The answer comes from a single query, `(products_array.*.dimensions.weight)[max()][parent(2)].product`.  Let's take a look at how this query is constructed, one step at a time.
+
+Start by querying the weight of all products:
 
 ```text
 $ yaml-get --query='products_array.*.dimensions.weight' test_get_nodes.yaml
