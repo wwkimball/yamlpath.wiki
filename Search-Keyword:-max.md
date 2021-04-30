@@ -2,7 +2,7 @@
    1. [Syntax](#syntax)
    1. [Sample Data](#sample-data)
 1. [Maximum from an Array of Hashes](#maximum-from-an-array-of-hashes)
-1. [Second Maximum](#second-maximum)
+   1. [Second Maximum](#second-maximum)
 
 ## Introduction
 
@@ -110,7 +110,7 @@ $ yaml-get --query='/prices_aoh[max(price)]/product' max-examples.yaml
 whatchamacallit
 ```
 
-## Second Maximum
+### Second Maximum
 
 This requires version 3.6.0 or higher.
 
@@ -122,4 +122,16 @@ $ yaml-get --query='(prices_aoh)-(prices_aoh[max(price)])[max(price)]' max-examp
 {"product": "fob", "price": 4.99}
 ```
 
-Notice in this case that there are two matches because both happen to share the same maximum "price" after the first-maximum has been removed from evaluation.
+Notice in this case that there are two matches because both happen to share the same maximum "price" after the first-maximum has been removed from evaluation.  If you wanted only the first match, add [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) and [Array Index](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Elements) Segments:
+
+```text
+$ yaml-get --query='((prices_aoh)-(prices_aoh[max(price)])[max(price)])[0]' max-examples.yaml
+{"product": "doohickey", "price": 4.99}
+```
+
+As before, if you really only wanted to see the second-highest price, add another [Hash Key](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys) Segment to select the `price` node of the returned Hash (map/dict):
+
+```text
+$ yaml-get --query='((prices_aoh)-(prices_aoh[max(price)])[max(price)])[0].price' max-examples.yaml
+4.99
+```
