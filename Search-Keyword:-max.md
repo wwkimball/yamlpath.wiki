@@ -1,7 +1,7 @@
 1. [Introduction](#introduction)
    1. [Syntax](#syntax)
    1. [Sample Data](#sample-data)
-1. [Maximum from an Array of Hashes](#maximum-from-an-array-of-hashes)
+1. [Maximum from Groups of Hashes](#maximum-from-groups-of-hashes)
    1. [Second Maximum](#second-maximum)
 
 ## Introduction
@@ -91,22 +91,38 @@ bad_prices_array:
   - null
 ```
 
-## Maximum from an Array of Hashes
+## Maximum from Groups of Hashes
 
-A search against an Array of Hashes (sequence-of-maps / list-of-dicts) occurs at the Array node.  In the sample data above, that would be the `prices_aoh` node, like so:
+There are two groups of Hashes (maps/dicts) in the sample data:
+
+* Arrays of Hashes (sequence-of-maps / list-of-dicts) at `prices_aoh` and `bad_prices_aoh`; and
+* Hashes of Hashes (map-of-maps / dict-of-dicts) at `prices_hash` and `prices_hash`.
+
+Each type of grouping has pros and cons versus the other type.  The `[max(NAME)]` Search Keyword can handle both in the same way.
+
+Any search against either type occurs at the parent node of the grouping.  In the sample data above, that would be the `prices_aoh` or `prices_hash` nodes, like so:
 
 ```text
 $ yaml-get --query='/prices_aoh[max(price)]' max-examples.yaml
 {"product": "whatchamacallit", "price": 9.95}
+
+$ yaml-get --query='/prices_hash[max(price)]' max-examples.yaml
+{"price": 9.95}
 ```
 
-Should you want only the maximum price value or only the name of the matching "product", add another [Hash Key Segment](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys):
+Should you want only the maximum price value or only the name of the matching "product", add another [Hash Key Segment](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys) for the Array of Hashes and -- for the name -- a [`[name()]`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-name) Search Keyword for the Hash of Hashes because its children are uniquely identified their key names rather than the value of their own child identifier key:
 
 ```text
 $ yaml-get --query='/prices_aoh[max(price)]/price' max-examples.yaml
 9.95
 
+$ yaml-get --query='/prices_hash[max(price)]/price' max-examples.yaml
+9.95
+
 $ yaml-get --query='/prices_aoh[max(price)]/product' max-examples.yaml
+whatchamacallit
+
+$ yaml-get --query='/prices_hash[max(price)][name()]' max-examples.yaml
 whatchamacallit
 ```
 
