@@ -29,7 +29,9 @@ If you'd like to see more search keyword capabilities added to YAML Path, please
 
 ## Descendant Searches
 
-Search Keywords evaluate the data of the present node -- real or virtual [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results -- or its immediate children; they do not support [descendent searches like Search Expressions](https://github.com/wwkimball/yamlpath/wiki/Search-Expressions#searching-descendants) do.  They don't need to.  Take for example the following data and subsequent query:
+Search Keywords evaluate the data of the present node -- real or virtual [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) results -- or its immediate children; they do not support [descendant searches like Search Expressions](https://github.com/wwkimball/yamlpath/wiki/Search-Expressions#searching-descendants) do.  Using Search Keywords, you gain a different way of evaluating descendant node data with the added flexibility of moving up or down the data hierarchy as needed.
+
+Take for example the following data and subsequent query:
 
 ```yaml
 products_array:
