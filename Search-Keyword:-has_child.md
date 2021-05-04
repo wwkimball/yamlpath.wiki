@@ -70,7 +70,7 @@ $ yaml-get --query='hash_of_hashes.*[!has_child(child_two)]' has_child-examples.
 {"child_one": "value2.1", "child_three": "value2.3"}
 
 $ yaml-get --query='/array_of_hashes/*[!has_child(child_two)]' has_child-examples.yaml
-{"record": "two", "child_one": "value2.1", "child_three": "value2.3"}
+{"id": "two", "child_one": "value2.1", "child_three": "value2.3"}
 ```
 
 Notice that the selectors are functionally identical -- disregarding that the two examples are in alternating dot- and forward-slash-notation -- whether searching a Hash of Hashes or an Array of Hashes.  In both cases, we instruct the YAML Path processor to move to the `hash_of_hashes` and `array_of_hashes` parent nodes and then run the search against each of its immediate child nodes.
