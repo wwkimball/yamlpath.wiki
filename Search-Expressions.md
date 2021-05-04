@@ -6,7 +6,7 @@
 
 YAML Path provides some segment types which support search **expressions**.  This is different from [[Search Keywords]].
 
-The general form of a search is `KEY[OPERAND OPERATOR TERM]` with white-space being optional, where:
+The general form of a search expression is `KEY[OPERAND OPERATOR TERM]` with white-space being optional, where:
 
 * `KEY` is the name of the node (Hash, Array, or Array of Hashes) to search; leave empty for searching the document root.
 * `[` and `]` are both required.
