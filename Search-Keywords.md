@@ -20,8 +20,8 @@ Some keywords support inversion, where nodes _not_ matching the search are match
 The available Search Keywords include:
 
 * [`has_child(NAME)`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-has_child):  Match nodes having a named, immediate child.  This can be inverted.
-* [`max(NAME)`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-max): Match nodes having the highest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
-* [`min(NAME)`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-min): Match nodes having the lowest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
+* [`max([NAME])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-max): Match nodes having the highest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
+* [`min([NAME])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-min): Match nodes having the lowest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
 * [`name()`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-name): Match only the name of the present key, discarding any child nodes.  This cannot be inverted.
 * [`parent([STEPS])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-parent):  Step up to the present node's immediate parent, or take multiple STEPS.  This cannot be inverted.
 
