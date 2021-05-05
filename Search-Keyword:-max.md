@@ -174,12 +174,16 @@ CRITICAL:  Required YAML Path does not match any nodes, 'bare[!max()]'.
 
 This requires version 3.6.0 or higher.
 
-For fun, what if you wanted only the second-maximum (second-highest) matches?  Using a simple [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors), you can easily get the maximum of all data that is _not_ the maximum, like so:
+For fun, what if you wanted only the second-maximum (second-highest) matches?  Using a simple [Collector](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) -- and continuing to demonstrate against both Array-of-Hash and Hash-of-Hash groups -- you can easily get the maximum of all data that is _not_ the maximum, like so:
 
 ```text
 $ yaml-get --query='(prices_aoh[!max(price)])[max(price)]' max-examples.yaml
 {"product": "doohickey", "price": 4.99}
 {"product": "fob", "price": 4.99}
+
+$ yaml-get --query='(prices_hash[!max(price)])[max(price)]' max-examples.yaml
+{"price": 4.99}
+{"price": 4.99}
 ```
 
 Should you have a more complex use-case, you could also employ [Collector Math](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors#collector-math) to subtract the first-maximum (the highest) match from some source data and then get the maximum of the _remaining_ entries, like so:
@@ -188,6 +192,11 @@ Should you have a more complex use-case, you could also employ [Collector Math](
 $ yaml-get --query='(prices_aoh)-(prices_aoh[max(price)])[max(price)]' max-examples.yaml
 {"product": "doohickey", "price": 4.99}
 {"product": "fob", "price": 4.99}
+
+$ # Notice that Hash-of-Hash results require an extra wildcard segment due to the nature of the collected data
+$ yaml-get --query='(prices_hash)-(prices_hash[max(price)]).*[max(price)]' max-examples.yaml
+{"price": 4.99}
+{"price": 4.99}
 ```
 
 Notice in either case there are two matches.  This is because both happen to share the same maximum "price" after the first-maximum has been removed from evaluation.  If you wanted only the first of these matches, [Collect](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors) the output and access the first result via an [Array Index](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Elements) Segment:
@@ -195,11 +204,17 @@ Notice in either case there are two matches.  This is because both happen to sha
 ```text
 $ yaml-get --query='((prices_aoh[!max(price)])[max(price)])[0]' max-examples.yaml
 {"product": "doohickey", "price": 4.99}
+
+$ yaml-get --query='((prices_hash[!max(price)])[max(price)])[0]' max-examples.yaml
+{"price": 4.99}
 ```
 
 As before, if you really only wanted to see the second-highest price, add another [Hash Key](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Keys) Segment to select the `price` node of the returned Hash (map/dict):
 
 ```text
 $ yaml-get --query='((prices_aoh[!max(price)])[max(price)])[0].price' max-examples.yaml
+4.99
+
+$ yaml-get --query='((prices_hash[!max(price)])[max(price)])[0].price' max-examples.yaml
 4.99
 ```
