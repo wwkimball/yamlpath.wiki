@@ -141,7 +141,7 @@ And we have our answer!
 
 ## Array Element Indexes
 
-Perhaps less interesting, the `[name()]` search keyword can also yield the exactly element index at which an Array (sequence/list) match exists at.  This isn't especially useful when you already know the index of any particular element, as with:
+Perhaps less interesting, the `[name()]` search keyword can also yield the element _index_ at which an Array (sequence/list) match exists.  This isn't especially useful when you already know the index of any particular element, as with:
 
 ```text
 $ yaml-get --query='/array[1]' name-examples.yaml
