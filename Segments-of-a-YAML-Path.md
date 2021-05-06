@@ -1,4 +1,4 @@
-A YAML Path is comprised of segments.  Each segment indicates part of the navigation instructions through the source data.  Some segment types select a single precise node while others are capable of selecting more than one.  Most segment types move the internal pointer through the source data, adjusting the basis for the next segment.  YAML Path defines these segment types:
+A YAML Path is comprised of segments.  Each segment indicates part of the navigation instructions through the source data.  Some segment types select a single precise node while others are capable of selecting zero, one, or more than one.  Most segment types move the internal pointer through the source data, adjusting the basis for the next segment.  Not all do.  YAML Path defines these segment types:
 
 * [Anchors](https://github.com/wwkimball/yamlpath/wiki/Segment:-Anchors)
 * [Array Elements](https://github.com/wwkimball/yamlpath/wiki/Segment:-Array-Elements)
@@ -11,6 +11,13 @@ A YAML Path is comprised of segments.  Each segment indicates part of the naviga
 * [Pass-Through Selections for Arrays of Hashes](https://github.com/wwkimball/yamlpath/wiki/Segment:--Array-of-Hashes-Pass-Through-Selection)
 * [[Search Keywords]]
 * [[Wildcard Segments]]
+
+YAML Paths support one of two segment separators per path:
+
+* Dot (`.`); as in:  `segment1.segment2.segment3`
+* Forward-Slash (`/`) as in: `/segment1/segment2/segment3`
+
+For any YAML Path, these two types of segment separators cannot be mixed.  When using the forward-slash separator, the first character of the YAML Path MUST be a forward-slash.  When using the dot separator, this is optional; the first character does _not_ need to be a dot.
 
 # Illustration
 
