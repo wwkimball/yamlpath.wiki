@@ -39,7 +39,7 @@ A YAMLPath instance is initialized as follows:
 * From another YAMLPath:  `path_copy = YAMLPath(my_path)`
 * From nothing:  `null_path = YAMLPath(None)`
 
-The optional `pathsep` positional argument is not required unless the parser infers the wrong segment separator, which is extremely rare and usually due to malformed or irregular YAML Paths, like a dot-separated path for which the first segment happens to start with an unescaped forward-slash.
+The optional `pathsep` positional argument is not required unless the parser infers the wrong segment separator, which is extremely rare and usually due to malformed or irregular YAML Paths, like a dot-separated path for which the first segment happens to start with an unescaped forward-slash or a forward-slash separated YAML Path for which the first character is not a forward-slash.
 
 ### Supported Operators
 
@@ -62,13 +62,78 @@ Instances of YAMLPath support the following properties:
 
 Instances of YAMLPath support these additional publicly-accessible methods:
 
-* `append`: (MUTATING) Append a new, pre-escaped YAML Path segment to the present YAML Path, changing it in-place; use `YAMLPath.escape_path_section(...)` to pre-escape the entire new segment or a user-controlled part (section) of it
-* `pop`: (MUTATING) Remove and access the last segment of the present YAML Path
+* `append`: (MUTATING) Append a new, pre-escaped YAML Path segment to the present YAML Path, changing it in-place; use `YAMLPath.escape_path_section(...)` to pre-escape the entire new segment or a user-controlled part (section) of it.  This method's signature and documentation follow:
+
+```python
+    def append(self, segment: str) -> "YAMLPath":
+        """
+        Append a new -- pre-escaped -- segment to this YAML Path.
+
+        Parameters:
+        1. segment (str) The new -- pre-escaped -- segment to append to this
+           YAML Path.  Do NOT include any seperator with this value; it will be
+           added for you.
+
+        Returns:  (YAMLPath) The adjusted YAMLPath
+        """
+```
+
+* `pop`: (MUTATING) Remove and access the last segment of the present YAML Path.  This method's signature and documentation include:
+
+```python
+    def pop(self) -> PathSegment:
+        """
+        Pop the last segment off this YAML Path.
+
+        This mutates the YAML Path and returns the removed segment PathSegment.
+
+        Returns:  (PathSegment) The removed segment
+        """
+```
 
 ### Public Static Methods
 
 The YAMLPath class provides the following public static methods:
 
-* `ensure_escaped`
-* `escape_path_section`
-* `strip_path_prefix`
+* `ensure_escaped`:  A general utility method which performs simple String substitution to replace every occurrence of a set of characters with their escaped-variant.  This method's signature and documentation are:
+
+```python
+    @staticmethod
+    def ensure_escaped(value: str, *symbols: str) -> str:
+        r"""
+        Escape all instances of a symbol within a value.
+
+        Ensures all instances of a symbol are escaped (via \) within a value.
+        Multiple symbols can be processed at once.
+        """
+```
+
+* `escape_path_section`:  Another utility method which is used against sections of a YAML Path segment -- like the portion of a segment before _or_ between `[]` characters but excluding the `[]` pair -- by employing `ensure_escaped` to escape every character that has a special meaning to the YAML Path parser.  In other words, if you needed to add a new segment to a YAML Path via `+` or `.append(...)`, you'd use this utility method to pre-escape the sections of the new segment which could contain special characters.  Take for example:  `new_path = my_path + "{}[{}]".format(YAMLPath.escape_path_section(key_name), YAMLPath.escape_path_section(my_search_expression))`.  Had you attempted `new_path = my_path + YAMLPath.escape_path_section(key_name + "[" + my_search_expression + "]")`, you would inadvertently escape the required `[]` pair, which would break the Search Expression.  The signature and documentation for this method include:
+
+```python
+    @staticmethod
+    def escape_path_section(section: str, pathsep: PathSeperators) -> str:
+        """
+        Escape all special symbols present within a YAML Path segment.
+
+        Renders inert via escaping all symbols within a string which have
+        special meaning to YAML Path.  The resulting string can be consumed as
+        a YAML Path section without triggering unwanted additional processing.
+        """
+```
+
+* `strip_path_prefix`:  A utility method which removes a given YAML Path prefix from another YAML Path.  This is helpful whenever you need to do something with the tail end of a YAML Path, having removed a known prefix.  This method has the following signature and documentation:
+
+```python
+    @staticmethod
+    def strip_path_prefix(path: "YAMLPath", prefix: "YAMLPath") -> "YAMLPath":
+        """
+        Remove a prefix from a YAML Path.
+
+        Parameters:
+        1. path (YAMLPath) The path from which to remove the prefix.
+        2. prefix (YAMLPath) The prefix to remove (except "/").
+
+        Returns:  (YAMLPath) The trimmed YAML Path.
+        """
+```
