@@ -1,5 +1,10 @@
 1. [Introduction](#introduction)
 1. [Public API](#public-api)
+  1. [Initialization](#initialization)
+  1. [Supported Operators](#supported-operators)
+  1. [Properties](#properties)
+  1. [Other Public Instance Methods](#other-public-instance-methods)
+  1. [Public Static Methods](#public-static-methods)
 
 ## Introduction
 
