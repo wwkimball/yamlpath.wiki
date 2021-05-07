@@ -110,10 +110,16 @@ The YAMLPath class provides the following public static methods:
 
         Ensures all instances of a symbol are escaped (via \) within a value.
         Multiple symbols can be processed at once.
+
+        Parameters:
+        1. value (str) The String in which to escape special characters
+        2. *symbols (str) List of special characters to escape
+
+        Returns:  (str) `value` with all `symbols` escaped
         """
 ```
 
-* `escape_path_section`:  Another utility method which is used against sections of a YAML Path segment -- like the portion of a segment before _or_ between `[]` characters but excluding the `[]` pair -- by employing `ensure_escaped` to escape every character that has a special meaning to the YAML Path parser.  In other words, if you needed to add a new segment to a YAML Path via `+` or `.append(...)`, you'd use this utility method to pre-escape the sections of the new segment which could contain special characters.  Take for example:  `new_path = my_path + "[{}]".format(YAMLPath.escape_path_section(my_search_expression))`.  Had you attempted `new_path = my_path + YAMLPath.escape_path_section("[{}]".format(my_search_expression))`, you would incorrectly escape the required `[]` pair, which would break the Search Expression.  The signature and documentation for this method include:
+* `escape_path_section`:  Another utility method which is used against sections of a YAML Path segment -- like the portion of a segment before _or_ between `[]` characters but excluding the `[]` pair -- by employing `ensure_escaped` to escape every character that has a special meaning to the YAML Path parser.  In other words, if you needed to add a new segment to a YAML Path via `+` or `.append(...)`, you'd use this utility method to pre-escape the sections of the new segment which could contain special characters.  Take for example:  `new_path = my_path + "[{}]".format(YAMLPath.escape_path_section(my_search_expression, my_path.seperator))`.  Had you attempted `new_path = my_path + YAMLPath.escape_path_section("[{}]".format(my_search_expression), my_path.seperator)`, you would incorrectly escape the required `[]` pair, which would break the Search Expression.  The signature and documentation for this method include:
 
 ```python
     @staticmethod
@@ -124,6 +130,13 @@ The YAMLPath class provides the following public static methods:
         Renders inert via escaping all symbols within a string which have
         special meaning to YAML Path.  The resulting string can be consumed as
         a YAML Path section without triggering unwanted additional processing.
+
+        Parameters:
+        1. section (str) The portion of a YAML Path segment to escape
+        2. pathsep (PathSeperators) The YAML Path segment seperator symbol to
+           also escape, when present
+
+        Returns:  (str) `section` with all special symbols escaped
         """
 ```
 
