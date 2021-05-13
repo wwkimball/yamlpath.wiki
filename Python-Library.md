@@ -24,7 +24,7 @@ Note that these examples use `ConsolePrinter` to handle STDOUT and STDERR messag
 
 This library is based on [ruamel.yaml](https://sourceforge.net/projects/ruamel-yaml/) and thus requires a prepared instance of its [YAML parser](https://yaml.readthedocs.io/en/latest/example.html).  A convenience method is available for preparing this parser for you:  [Parsers.get_yaml_editor() from the Parsers helper class](https://github.com/wwkimball/yamlpath/blob/master/yamlpath/common/parsers.py).
 
-As [mentioned above](#examples), you must also provide some kind of logging facility, even if you won't be writing a command-line tool.  This example will illustration how to set up a quiet version of the `ConsolePrinter`, which will only emit critical failure messages.
+As [mentioned above](#examples), you must also provide some kind of logging facility, even if you won't be writing a command-line tool.  This example will illustrate how to set up a quiet version of the `ConsolePrinter`, which will only emit critical failure messages.
 
 ```python
 from types import SimpleNamespace
