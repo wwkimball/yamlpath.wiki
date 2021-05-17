@@ -3,6 +3,7 @@
    1. [Sample Data](#sample-data)
 1. [First Parent](#first-parent)
 1. [Second (or more) Parent](#second-or-more-parent)
+1. [Bonus: Matching a Range of Values](#bonus-matching-a-range-of-values)
 
 ## Introduction
 
@@ -72,3 +73,14 @@ Uvarovite
 ```
 
 The query is agnostic to whether the matches are silicates or non-silicates.  To wit, it matches one of each from the sample data.
+
+## Bonus: Matching a Range of Values
+
+How would you match minerals in the sample data for which the Mohs Hardness is _between_ 4 and 5?  You can use [Collector Math](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors#collector-math) to set the limits of your value range.  To do so, collect all nodes greater than the lower limit of your range and subtract from the result those nodes that are greater than the upper limit.
+
+```text
+$ yaml-get --query='minerals.*.*(([mohs_hardness[0]>=4])-([mohs_hardness[1]>5]))[name()]' parent-examples.yaml
+Flourite
+```
+
+Of the available minerals, only *Flourite* has a Mohs Hardness between 4 and 5.  
