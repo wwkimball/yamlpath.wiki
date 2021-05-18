@@ -76,7 +76,7 @@ The query is agnostic to whether the matches are silicates or non-silicates.  To
 
 ## Bonus: Matching a Range of Values
 
-How would you match minerals in the sample data for which the Mohs Hardness is _between_ 4 and 5?  You can use [Collector Math](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors#collector-math) to set the limits of your value range.  To do so, collect all nodes greater than the lower limit of your range and subtract from the result those nodes that are greater than the upper limit.
+How would you match minerals in the sample data for which the Mohs Hardness is _between_ 4 and 5?  You can use [Collector Math](https://github.com/wwkimball/yamlpath/wiki/Segment:-Collectors#collector-math) to set the limits of your value range.  To do so, collect all nodes greater than (or greather-than-or-equal-to, depending on your use-case) the lower limit of your range and subtract from the result those nodes that are greater than (or greather-than-or-equal-to, depending on your use-case) the upper limit.
 
 ```text
 $ yaml-get --query='minerals.*.*(([mohs_hardness[0]>=4])-([mohs_hardness[1]>5]))[name()]' parent-examples.yaml
