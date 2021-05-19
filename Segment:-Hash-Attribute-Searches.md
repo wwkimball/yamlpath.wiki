@@ -35,7 +35,7 @@ When searching an array-of-hashes, indicate which attribute to search and the se
 * Searching for `warriors` with a `power_level` of exactly 5,280 using `warriors[power_level = 5280]` would return two Hash results:
 
 ```
-{"name": "Chichi Shiranui", "power_level": 5280, "style": "Dragon fury"}
+{"name": "Chi-chi Shiranui", "power_level": 5280, "style": "Dragon fury"}
 {"name": "Krillin Bogard", "power_level": 5280, "style": "Fatal ball"}
 ```
 
