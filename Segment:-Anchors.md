@@ -1,4 +1,5 @@
 1. [Introduction](#introduction)
+   1. [Sample Data](#sample-data)
 1. [More About YAML Merge Keys](#more-about-yaml-merge-keys)
 1. [Especially Useful for Anchor Lists](#especially-useful-for-anchor-lists)
 
@@ -8,7 +9,9 @@ When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](
 
 Demarcating the Anchor segment with a `[]` pair is optional; `&alias` and `[&alias]` are identical.  Using one form or another is a stylistic choice.  For example, users tend to prefer the square-bracketed form when accessing an Alias from an Array (sequence/list).
 
-For example:
+### Sample Data
+
+Unless otherwise stated, the following examples will be based on this sample data:
 
 ```yaml
 ---
