@@ -232,7 +232,7 @@ publications:
         - Billy Bob Joe Frank
 ```
 
-Note that Hash Anchor names come *after* the name of the Hash being Anchored *and* the name of the Anchor does not need to match the name of the key defining the reusable Hash; this is the reverse of Scalar Anchors.  Notice also the *YAML Merge Operator*, `<<:`, later in the document.  When present in YAML files, the YAML Merge Operator is an instruction to embed the full contents of the same-named Anchored Hash.  Any keys following this instruction override the same-named keys from the Anchored Hash; new keys extend the Hash for that instance.  This is all separate from the capabilities provided by the `yaml-merge` tool.
+Note that Hash Anchor names come *after* the name of the Hash being Anchored *and* the name of the Anchor does not need to match the name of the key defining the reusable Hash; this is the reverse of Scalar Anchors.  Notice also the *YAML Merge Key*, `<<:`, later in the document.  When present in YAML files, the YAML Merge Key is an instruction to embed the full contents of the same-named Anchored Hash.  Any keys following this instruction override the same-named keys from the Anchored Hash; new keys extend the Hash for that instance.  This is all separate from the capabilities provided by the `yaml-merge` tool.
 
 To explore this concept, consider these queries and their results:
 
@@ -249,7 +249,7 @@ yaml-get --query="/publications/books/'A Tech Manual'" LHS2.yaml
 
 You can see the that each book record always has all of the fields provided by the `&defaults` Anchored Hash, even when the data for the book is not specified.  Further, novel fields in a book record extend the definition of the record, beyond the fields provided by the default.
 
-Note that it is convention to place the Hash Merge Operator as the first child of a Hash being internally merged. However, the operator could be at any child position within the Hash.  The specification (draft) for this operator specifically stipulates that a YAML Hash Merge Operator will never cause any existing keys already defined within the target Hash to be overwritten.  This holds true when merging multiple Anchored Hashes into the same Hash; only the first instance of any given unused key from the Anchored Hash is merged in, and any locally-defined keys always override same-named keys from the Anchored Hash.
+Note that it is convention to place the Hash Merge Key as the first child of a Hash being internally merged. However, the operator could be at any child position within the Hash.  The specification (draft) for this operator specifically stipulates that a YAML Hash Merge Key will never cause any existing keys already defined within the target Hash to be overwritten.  This holds true when merging multiple Anchored Hashes into the same Hash; only the first instance of any given unused key from the Anchored Hash is merged in, and any locally-defined keys always override same-named keys from the Anchored Hash.
 
 Hash Anchors get even more delightfully complex than this, enabling further specialization and reuse of Hash fragments.  Let's say that book and magazine publications share *some* attributes, but not *all*.  Further, let's assume our data provider keeps book data apart from magazine data in some back-end storage solution.  Should we need to merge such data together for further aggregation or analysis, we could encounter an Anchor merge conflict.
 
@@ -304,7 +304,7 @@ publications:
       publication_year: 2020
 ```
 
-We are now composing our records by using Anchored Hash fragments.  In our fictional case, each record uses both fragments but this needn't always be the case.  Purely for demonstration, **LHS2b.yaml** presents the YAML Merge Operator's arguments (both Aliases) in two styles:  block and flow.  By convention, flow style is normally used but the two forms are equivalent.  The `yaml-merge` tool uses the flow style when writing out its results.
+We are now composing our records by using Anchored Hash fragments.  In our fictional case, each record uses both fragments but this needn't always be the case.  Purely for demonstration, **LHS2b.yaml** presents the YAML Merge Key's arguments (both Aliases) in two styles:  block and flow.  By convention, flow style is normally used but the two forms are equivalent.  The `yaml-merge` tool uses the flow style when writing out its results.
 
 Excepting that the `&defaults` Anchored Hash is now a fragment, performing the same queries as before against **LHS2b.yaml** yields the same answers:
 
