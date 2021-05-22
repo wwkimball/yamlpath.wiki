@@ -1,27 +1,51 @@
 1. [Introduction](#introduction)
-1. [Includes YAML Merge Keys](#includes-yaml-merge-keys)
+1. [More About YAML Merge Keys](#more-about-yaml-merge-keys)
 1. [Especially Useful for Anchor Lists](#especially-useful-for-anchor-lists)
 
 ## Introduction
 
-When your YAML data contains Anchors, you can select them by their unique name.  For example:
+When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](https://yaml.org/type/merge.html) -- you can select them by their unique name.  Note that an `&` prefix must be used whether accessing the defining Anchor or any of its Aliases or Merge Keys.  Despite a YAML Alias normally being prefixed with a `*` rather than an `&` in the YAML data, you must still access them with an `&` prefix in this YAML Path segment type.  Demarcating the Anchor segment with a `[]` pair is optional.
+
+For example:
 
 ```yaml
+---
+aliases:
+  - &reusable_value This value can be used multiple times
+
 anchored_hash: &anchor1
   with: child
   nodes: and values
+  including: *reusable_value
 
-another_anchored_hash:
+non_anchored_hash:
   <<: *anchor1
   with: its
   own: children
 ```
 
-Select the entire anchored hash, `anchored_hash`, via the name of its anchor:  `&anchor1` or `/&anchor1`  Note that Anchors are identified via the required `&` symbol.
+All of the Anchors and their Aliases in the sample data can be directly accessed as:
 
-## Includes YAML Merge Keys
+1. `aliases[&reusable_value]` or `aliases[&reusable_value]`
+1. `&anchor1` or `/&anchor1`
+1. `&anchor1.&reusable_value` or `/&anchor1/&reusable_value`
+1. `non_anchored_hash.&reusable_value` or `/non_anchored_hash/&reusable_value`
+1. `non_anchored_hash.&anchor1` or `/non_anchored_hash/&anchor1`
+1. `non_anchored_hash.&anchor1.&reusable_value` or `/non_anchored_hash/&anchor1/&reusable_value`
 
-In addition to scalar Anchors, [YAML Merge Keys](https://yaml.org/type/merge.html) are also directly accessible using this segment type.  In the sample YAML data above, `&anchor1` is used as a YAML Merge Key in `another_anchored_hash`.  It can be directly accessed -- say, to delete it or compare its original key-value pairs against the importing Hash for changes -- via a YAML Path like `another_anchored_hash[&anchor1]` or `/another_anchored_hash/&anchor1`.
+## More About YAML Merge Keys
+
+[YAML Merge Keys](https://yaml.org/type/merge.html) can be directly addressed using this segment type.  In the sample YAML data above, `&anchor1` is used as a YAML Merge Key in `non_anchored_hash`.  It can be directly accessed via a YAML Path like `non_anchored_hash[&anchor1]` or `/non_anchored_hash/&anchor1`.
+
+Unless using a YAML Path to create or destroy a YAML Merge Key, there is limited use in reading from them, though it is possible.  The query would return the original data from the source Anchored Hash.  Be aware that doing so _ignores any overrides of those key-value pairs_ in the immediate Hash!  From the sample data above, these two queries demonstrate this important distinction:
+
+```text
+$ yaml-get --query='/non_anchored_hash/with' sample.yaml
+its
+
+$ yaml-get --query='/non_anchored_hash/&anchor1/with' sample.yaml
+child
+```
 
 ## Especially Useful for Anchor Lists
 
