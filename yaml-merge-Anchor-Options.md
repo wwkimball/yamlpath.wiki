@@ -232,7 +232,7 @@ publications:
         - Billy Bob Joe Frank
 ```
 
-Note that Hash Anchor names come *after* the name of the Hash being Anchored *and* the name of the Anchor does not need to match the name of the key defining the reusable Hash; this is the reverse of Scalar Anchors.  Notice also the *YAML Merge Key*, `<<:`, later in the document.  When present in YAML files, the YAML Merge Key is an instruction to embed only those keys (and their values) from the same-named Anchored Hash which are not locally defined for the target Hash (only copy keys not already defined).  This is all separate from the capabilities provided by the `yaml-merge` tool.
+Note that Hash Anchor names come *after* the name of the Hash being Anchored *and* the name of the Anchor does not need to match the name of the key defining the reusable Hash; this is the reverse of Scalar Anchors.  Notice also the *YAML Merge Key*, `<<:`, later in the document.  When present in YAML files, the YAML Merge Key is an instruction to embed only those keys (and their values) from the source Anchored Hash which are not locally defined for the target Hash (only copy keys not already defined).  This is all separate from the capabilities provided by the `yaml-merge` tool.
 
 To explore this concept, consider these queries and their results:
 
