@@ -4,7 +4,7 @@
 
 ## Introduction
 
-When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](https://yaml.org/type/merge.html) -- you can select them by their unique name.  Note that an `&` prefix must be used whether accessing the defining Anchor or any of its Aliases or Merge Keys.  Despite a YAML Alias normally being prefixed with a `*` rather than an `&` in the YAML data, you must still access them with an `&` prefix in this YAML Path segment type.  Demarcating the Anchor segment with a `[]` pair is optional.
+When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](https://yaml.org/type/merge.html) -- you can select them by their unique name.  Note that an `&` prefix must be used whether accessing the defining Anchor or any of its Aliases.  Despite a YAML Alias normally being prefixed with a `*` rather than an `&` in the YAML data, you must still access them with an `&` prefix in this YAML Path segment type.  Demarcating the Anchor segment with a `[]` pair is optional.
 
 For example:
 
@@ -35,9 +35,9 @@ All of the Anchors and their Aliases in the sample data can be directly accessed
 
 ## More About YAML Merge Keys
 
-[YAML Merge Keys](https://yaml.org/type/merge.html) can be directly addressed using this segment type.  In the sample YAML data above, `&anchor1` is used as a YAML Merge Key in `non_anchored_hash` via the `<<:` merge key.  It can be directly accessed via a YAML Path like `non_anchored_hash[&anchor1]` or `/non_anchored_hash/&anchor1`.
+Aliases in [YAML Merge Keys](https://yaml.org/type/merge.html) can be directly addressed using this segment type.  In the sample YAML data above, `&anchor1` is used as an Alias (`*anchor1`) in `non_anchored_hash` via the `<<:` YAML Merge Key.  It can be directly accessed via a YAML Path like `non_anchored_hash[&anchor1]` or `/non_anchored_hash/&anchor1`.
 
-Unless using a YAML Path to create or destroy a YAML Merge Key, there is limited use in reading from them, though it is possible.  The query would return the original data from the source Anchored Hash.  Be aware that doing so _ignores any overrides of those key-value pairs_ in the immediate Hash!  From the sample data above, these two queries demonstrate this important distinction:
+Unless using a YAML Path to create or destroy a YAML Merge Key entry, there is limited use in reading from them, though it is possible.  The query would return the _original_ data from the source Anchored Hash.  Be aware that doing so _ignores any overrides of those key-value pairs_ in the immediate Hash!  From the sample data above, these two queries demonstrate this important distinction:
 
 ```text
 $ yaml-get --query='/non_anchored_hash/with' sample.yaml
