@@ -9,6 +9,8 @@ When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](
 
 Demarcating the Anchor segment with a `[]` pair is optional; `&alias` and `[&alias]` are identical.  Using one form or another is a stylistic choice.  For example, users tend to prefer the square-bracketed form when accessing an Alias from an Array (sequence/list).
 
+Please visit [[yaml-merge Anchor Options]] for a deep exploration of YAML Aliases, Anchors, and Merge Keys.  While it is written in the context of document merging, the document provides very detailed explanations of these powerful, native YAML features with abundant examples.
+
 ### Sample Data
 
 Unless otherwise stated, the following examples will be based on this sample data:
