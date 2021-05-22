@@ -64,4 +64,4 @@ aliases:
   - &anchorD 5280
 ```
 
-You could select the value, `Another value`, by using its array element index -- if you knew it -- or more simply by its known anchor name, like so:  `aliases[&anchorB]` or `/aliases[&anchorB]`.  Please note that the `&` symbol is always required to indicate an Anchor name.  Further, the `[]` pair is always required when selecting from an Array (AKA: sequence, list).
+You could select the value, `Another value`, by using its array element index -- if you knew it -- or more simply by its known anchor name, like so:  `aliases[&anchorB]` or `/aliases[&anchorB]`.  Please note that the `&` symbol is always required to indicate an Anchor name.  Further, the `[]` pair is optional, even when selecting from an Array (AKA: sequence, list); you can use a proper YAML Path separator, instead.
