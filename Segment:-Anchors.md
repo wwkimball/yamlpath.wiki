@@ -26,7 +26,7 @@ non_anchored_hash:
 
 All of the Anchors and their Aliases in the sample data can be directly accessed as:
 
-1. `aliases[&reusable_value]` or `aliases[&reusable_value]`
+1. `aliases[&reusable_value]` or `/aliases[&reusable_value]`
 1. `&anchor1` or `/&anchor1`
 1. `&anchor1.&reusable_value` or `/&anchor1/&reusable_value`
 1. `non_anchored_hash.&reusable_value` or `/non_anchored_hash/&reusable_value`
