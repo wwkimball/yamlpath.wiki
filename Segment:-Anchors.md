@@ -35,7 +35,7 @@ All of the Anchors and their Aliases in the sample data can be directly accessed
 
 ## More About YAML Merge Keys
 
-[YAML Merge Keys](https://yaml.org/type/merge.html) can be directly addressed using this segment type.  In the sample YAML data above, `&anchor1` is used as a YAML Merge Key in `non_anchored_hash`.  It can be directly accessed via a YAML Path like `non_anchored_hash[&anchor1]` or `/non_anchored_hash/&anchor1`.
+[YAML Merge Keys](https://yaml.org/type/merge.html) can be directly addressed using this segment type.  In the sample YAML data above, `&anchor1` is used as a YAML Merge Key in `non_anchored_hash` via the `<<:` merge key.  It can be directly accessed via a YAML Path like `non_anchored_hash[&anchor1]` or `/non_anchored_hash/&anchor1`.
 
 Unless using a YAML Path to create or destroy a YAML Merge Key, there is limited use in reading from them, though it is possible.  The query would return the original data from the source Anchored Hash.  Be aware that doing so _ignores any overrides of those key-value pairs_ in the immediate Hash!  From the sample data above, these two queries demonstrate this important distinction:
 
