@@ -4,7 +4,9 @@
 
 ## Introduction
 
-When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](https://yaml.org/type/merge.html) -- you can select them by their unique name.  Note that an `&` prefix must be used whether accessing the defining Anchor or any of its Aliases.  Despite a YAML Alias normally being prefixed with a `*` rather than an `&` in the YAML data, you must still access them with an `&` prefix in this YAML Path segment type.  Demarcating the Anchor segment with a `[]` pair is optional; `&alias` and `[&alias]` are identical.
+When your YAML data contains Anchors and Aliases -- including [YAML Merge Keys](https://yaml.org/type/merge.html) -- you can select them by their unique name.  Note that an `&` prefix must be used whether accessing the defining Anchor or any of its Aliases.  Despite a YAML Alias normally being prefixed with a `*` rather than an `&` in the YAML data, you must still access them with an `&` prefix in this YAML Path segment type.
+
+Demarcating the Anchor segment with a `[]` pair is optional; `&alias` and `[&alias]` are identical.  Using one form or another is a stylistic choice.  For example, users tend to prefer the square-bracketed form when accessing an Alias from an Array (sequence/list).
 
 For example:
 
