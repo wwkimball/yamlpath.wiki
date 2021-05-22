@@ -247,7 +247,7 @@ yaml-get --query="/publications/books/'A Tech Manual'" LHS2.yaml
 {"publication_year": 1998, "contributing_authors": ["Jane Doe", "Billy Bob Joe Frank"], "author": "UNKNOWN", "publisher": "UNKNOWN"}
 ```
 
-You can see the that each book record always has all of the fields provided by the `&defaults` Anchored Hash, even when the data for the book is not specified.  Further, novel fields in a book record extend the definition of the record, beyond the fields provided by the default.
+You can see that each book record always has all of the fields provided by the `&defaults` Anchored Hash, even when the data for the book is not specified.  Further, novel fields in a book record extend the definition of the record, beyond the fields provided by the default.
 
 Note that it is convention to place the Hash Merge Key as the first child of a Hash being internally merged. However, the operator could be at any child position within the Hash.  The specification (draft) for this operator specifically stipulates that a YAML Hash Merge Key will never cause any existing keys already defined within the target Hash to be overwritten.  This holds true when merging multiple Anchored Hashes into the same Hash; only the first instance of any given unused key from the Anchored Hash is merged in, and any locally-defined keys always override same-named keys from the Anchored Hash.
 
