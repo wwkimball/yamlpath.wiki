@@ -18,7 +18,7 @@ Sets are also represented differently than Arrays in both YAML and JSON.  Some e
 ? Bracelet
 ```
 
-Note that for Python (and thus, the YAML Path reference implementations of this project), the `!!set` tag **must** be used.  Without it, the values will be internally recast as Hash keys with no values.  While unrelated, JSON uses such a representation for Sets:
+Note that a `?` symbol is used for each Set value rather than an Array's `-` symbol for each of its elements.  Note also that for Python (and thus, the YAML Path reference implementations of this project), the `!!set` tag **must** be used.  Without it, the values will be internally recast as Hash keys with no values.  While unrelated, JSON uses such a representation for Sets:
 
 ```json
 { "Ring": null, "Necklace": null, "Bracelet": null }
