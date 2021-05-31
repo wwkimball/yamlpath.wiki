@@ -62,6 +62,7 @@ Instances of YAMLPath support the following properties:
 * `seperator` [sic]: Access or mutate the path separator used whenever the YAML Path is "stringified" (usually for printing)
 * `escaped`: (READ-ONLY) Access the parsed, processor-ready segments of the YAML Path
 * `unescaped`: (READ-ONLY) Access the parsed, print-ready segments of the YAML Path
+* `is_root`: (READ-ONLY) Indicates whether the YAML Path points to the document root
 
 ### Other Public Instance Methods
 
