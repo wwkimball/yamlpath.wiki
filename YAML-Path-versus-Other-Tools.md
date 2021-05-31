@@ -4,7 +4,7 @@ A common question about YAML Path is, "How does YAML Path stack up against (anot
 
 ## YAML Path Contrasts
 
-The following pages demonstrate how YAML Path is similar to, and differs from, its alternatives.  If you'd like to see more, please [open a Discussion](https://github.com/wwkimball/yamlpath/discussions) so we can explore your experience.
+The following pages demonstrate how YAML Path is similar to, and different from, its alternatives.  If you'd like to see more, please [open a Discussion](https://github.com/wwkimball/yamlpath/discussions) so we can explore your experience.
 
 Available Contrasts:
 
