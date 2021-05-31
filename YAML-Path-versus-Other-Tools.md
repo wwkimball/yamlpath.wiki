@@ -9,5 +9,6 @@ The following pages demonstrate how YAML Path is similar to, and different from,
 Available Contrasts:
 
 * [[YAML Path versus JSONPath]]
-* [[YAML Path versus yq]]
 * [[YAML Path versus jq]]
+* [[YAML Path versus yq]]
+* [[YAML Path versus XPath]]
