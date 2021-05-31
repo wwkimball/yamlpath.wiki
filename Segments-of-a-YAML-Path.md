@@ -15,6 +15,7 @@ A YAML Path is comprised of segments.  Each segment indicates part of the naviga
 * [Hash Slices](https://github.com/wwkimball/yamlpath/wiki/Segment:-Hash-Slices)
 * [Pass-Through Selections for Arrays of Hashes](https://github.com/wwkimball/yamlpath/wiki/Segment:--Array-of-Hashes-Pass-Through-Selection)
 * [[Search Keywords]]
+* [Set Values](https://github.com/wwkimball/yamlpath/wiki/Segment:-Set-Values)
 * [[Wildcard Segments]]
 
 YAML Paths support one of two segment separators per path:
