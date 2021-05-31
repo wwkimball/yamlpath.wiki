@@ -19,6 +19,7 @@ precision is required, an INI-Style configuration file can be provided via the `
 * [[yaml-merge Hash Options]]
 * [[yaml-merge Array-of-Hash Options]]
 * [[yaml-merge Anchor Options]]
+* [[yaml-merge Set Options]]
 * [[yaml-merge Configuration File]]
 
 This page explores the various command-line arguments understood by `yaml-merge`. For real-world examples of using it, please check [[yaml-merge Examples]].
@@ -29,9 +30,11 @@ When the `--help` (`-h`) flag is passed to `yaml-merge`, it generate the followi
 
 ```text
 usage: yaml-merge [-h] [-V] [-c CONFIG] [-a {stop,left,right,rename}]
-                  [-A {all,left,right,unique}] [-H {deep,left,right}]
-                  [-O {all,deep,left,right,unique}] [-m YAML_PATH]
-                  [-o OUTPUT | -w OVERWRITE] [-b] [-D {auto,json,yaml}] [-S]
+                  [-A {all,left,right,unique}] [-E {left,right,unique}]
+                  [-H {deep,left,right}] [-O {all,deep,left,right,unique}]
+                  [-m YAML_PATH] [-o OUTPUT | -w OVERWRITE] [-b]
+                  [-D {auto,json,yaml}]
+                  [-M {condense_all,merge_across,matrix_merge}] [-l] [-S]
                   [-d | -v | -q]
                   [YAML_FILE [YAML_FILE ...]]
 
@@ -40,7 +43,7 @@ together, including complex data provided via STDIN.
 
 positional arguments:
   YAML_FILE             one or more YAML files to merge, order-significant;
-                        use - to read from STDIN
+                        omit or use - to read from STDIN
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -57,6 +60,10 @@ optional arguments:
                         default means by which Arrays are merged together
                         (overrides [defaults]arrays but is overridden on a
                         YAML Path basis via --config|-c); default=all
+  -E {left,right,unique}, --sets {left,right,unique}
+                        default means by which Sets are merged together
+                        (overrides [defaults]sets but is overridden on a
+                        YAML Path basis via --config|-c); default=unique
   -H {deep,left,right}, --hashes {deep,left,right}
                         default means by which Hashes are merged together
                         (overrides [defaults]hashes but is overridden on a
@@ -71,50 +78,67 @@ optional arguments:
                         YAML Path indicating where in left YAML_FILE the right
                         YAML_FILE content is to be merged; default=/
   -o OUTPUT, --output OUTPUT
-                        Write the merged result to the indicated nonexistent
+                        write the merged result to the indicated nonexistent
                         file
   -w OVERWRITE, --overwrite OVERWRITE
-                        Write the merged result to the indicated file; will
+                        write the merged result to the indicated file; will
                         replace the file when it already exists
   -b, --backup          save a backup OVERWRITE file with an extra .bak
                         file-extension; applies only to OVERWRITE
   -D {auto,json,yaml}, --document-format {auto,json,yaml}
-                        Force the merged result to be presented in one of the
+                        force the merged result to be presented in one of the
                         supported formats or let it automatically match the
                         known file-name extension of OUTPUT|OVERWRITE (when
                         provided), or match the type of the first document;
                         default=auto
-  -S, --nostdin         Do not implicitly read from STDIN, even when there are
+  -M {condense_all,merge_across,matrix_merge}, --multi-doc-mode {condense_all,merge_across,matrix_merge}
+                        control how multi-document files and streams are
+                        merged together, with or without condensing them as
+                        part of the merge
+  -l, --preserve-lhs-comments
+                        while all comments are normally dicarded during a
+                        merge, this option will attempt to preserve
+                        comments in the left-most YAML_FILE; may produce
+                        unexpected comment-to-data associations or
+                        spurious new-lines and all other document comments
+                        are still discarded
+  -S, --nostdin         do not implicitly read from STDIN, even when there are
                         no - pseudo-files in YAML_FILEs with a non-TTY session
   -d, --debug           output debugging details
   -v, --verbose         increase output verbosity
   -q, --quiet           suppress all output except errors (implied when
                         -o|--output is not set)
 
-            The CONFIG file is an INI file with up to three sections:
-            [defaults] Sets equivalents of -a|--anchors, -A|--arrays,
-                       -H|--hashes, and -O|--aoh.
-            [rules]    Each entry is a YAML Path assigning -A|--arrays,
-                       -H|--hashes, or -O|--aoh for precise nodes.
-            [keys]     Wherever -O|--aoh=DEEP, each entry is treated as a
-                       record with an identity key.  In order to match RHS
-                       records to LHS records, a key must be known and is
-                       identified on a YAML Path basis via this section.
-                       Where not specified, the first attribute of the first
-                       record in the Array-of-Hashes is presumed the identity
-                       key for all records in the set.
+configuration file:
+  The CONFIG file is an INI file with up to three sections:
+  [defaults] Sets equivalents of --anchors|-a, --arrays|-A, --hashes|-H, and
+             --aoh|-O.
+  [rules]    Each entry is a YAML Path assigning --arrays|-A, --hashes|-H,
+             or --aoh|-O for precise nodes.
+  [keys]     Wherever --aoh=DEEP (or -O deep), each entry is treated as a
+             record with an identity key.  In order to match RHS records to
+             LHS records, a key must be known and is identified on a YAML
+             Path basis via this section.  Where not specified, the first
+             attribute of the first record in the Array-of-Hashes is presumed
+             the identity key for all records in the set.
 
-            The left-to-right order of YAML_FILEs is significant.  Except
-            when this behavior is deliberately altered by your options, data
-            from files on the right overrides data in files to their left.
-            Only one input file may be the - pseudo-file (read from STDIN).
-            When no YAML_FILEs are provided, - will be inferred as long as you
-            are running this program without a TTY (unless you set
-            --nostdin|-S).  Any file, including input from STDIN, may be a
-            multi-document YAML or JSON file.
+input files:
+  The left-to-right order of YAML_FILEs is significant.  Except when this
+  behavior is deliberately altered by your options, data from files on the
+  right overrides data in files to their left.
 
-            For more information about YAML Paths, please visit
-            https://github.com/wwkimball/yamlpath.
+  Only one input file may be the - pseudo-file (read from STDIN).  When no
+  YAML_FILEs are provided, - will be inferred as long as you are running
+  this program without a TTY (unless you set --nostdin|-S).
+
+  Any file, including input from STDIN, may be a multi-document YAML, JSON,
+  or compatible file.
+
+For more information about YAML Paths, please visit
+https://github.com/wwkimball/yamlpath/wiki.
+
+To report issues with this tool or to request enhancements, please visit
+https://github.com/wwkimball/yamlpath/issues.
 ```
 
 For a deep dive into each of these options:
@@ -122,6 +146,7 @@ For a deep dive into each of these options:
 * `--config` (`-c`) is discussed at [[yaml-merge Configuration File]].
 * `--anchors` (`-a`) is discussed at [[yaml-merge Anchor Options]].
 * `--arrays` (`-A`) is discussed at [[yaml-merge Array Options]].
+* `--sets` (`-E`) is discusssed at [[yaml-merge Set Options]].
 * `--hashes` (`-H`) is discussed at [[yaml-merge Hash Options]].
 * `--aoh` (`-O`) is discussed at [[yaml-merge Array-of-Hash Options]].
 * `--mergeat` (`-m`) enables directing all RHS content to one or more LHS destinations indicated via YAML Path.  This enables users to merge data fragments or even arbitrary data structure from the RHS rather than premade, otherwise complete documents.  Specifying a YAML Path which matches zero nodes will result in the missing structure being created on-the-fly, if possible.
