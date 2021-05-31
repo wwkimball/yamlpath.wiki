@@ -28,4 +28,4 @@ This "looks like a Hash where all values are `null`" representation is simply be
 
 ### Accessing Set Values
 
-Because the position of each value within an unordered Set is not guaranteed, the values cannot be accessed by an index like Array elements.  Instead, values are accessed only by their literal value.  From the sample data above, to access the `Necklace` value, use:  `Ring` (dot notation) or `/Ring` (forward-slash notation).  Demarcation (`"` or `'` pairs) and escape symbols (`\`) for special characters within a value is supported.
+Because the position of each value within an unordered Set is not guaranteed, the values cannot be accessed by an index like Array elements.  Instead, values are accessed only by their literal value.  From the sample data above, to access the `Necklace` value, use:  `Necklace` (dot notation) or `/Necklace` (forward-slash notation).  Demarcation (`"` or `'` pairs) and escape symbols (`\`) for special characters within a value is supported.
