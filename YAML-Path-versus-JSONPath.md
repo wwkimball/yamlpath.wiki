@@ -103,7 +103,7 @@ Sample Data:
 `/store//price`        | `$.store..price`                        | `/store/**/price`    | the price of everything in the store
 `//book[3]`            | `$..book[2]`                            | `/**/book[2]`        | the third book
 `//book[last()]`       | `$..book[(@.length-1)]`, `$..book[-1:]` | `/**/book[-1]`       | the last book in order
-`//book[position()<3]` | `$..book[0,1], `$..book[:2]`            | `/**/book[0:2]`      | the first two books
+`//book[position()<3]` | `$..book[0,1]`, `$..book[:2]`           | `/**/book[0:2]`      | the first two books
 `//book[isbn]`         | `$..book[?(@.isbn)]`                    | `/**/book[.=isbn]`   | filter all books with ISBN Number
 `//book[price<10]`     | `$..book[?(@.price<10)]`                | `/**/book[price<10]` | filter all books cheaper than 10
 `//*`                  | `$..*`                                  | `/**`                | every node in the data
