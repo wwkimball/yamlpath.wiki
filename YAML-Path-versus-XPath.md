@@ -14,6 +14,7 @@ There are some notable differences:
 * XPath uses a double forward-slash (`//`) to recursively evaluate every descendent node.  YAML Path uses a double-star (`**`) for the same.
 * XPath permits relative paths by omitting the leading `/`.  YAML Path permits relative paths only through the use of `()` pairs wherein the first character of a forward-path delimited YAML Path must still be a `/`; though the sub-path's "root" will be the context of the preceding outer path, making the sub-path relative.
 * XPath stipulates that the first element of any list be indexed as `1`.  YAML Path uses `0` for the same.
+* XPath uses `()` to select elements from Arrays.  YAML Path uses `[]` (explicit) or a bare integer (implicit) as a path segment for the same.
 
 And there are some XPath features that are not present in YAML Path:
 
