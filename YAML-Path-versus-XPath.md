@@ -22,3 +22,4 @@ And there are some XPath features that are not present in YAML Path:
 * Most XPath functions
 * Math operators:  `+` and `-` (except when used for Collector Math), `*`, `div`, `mod`
 * Logic operators:  `and`, `or`
+* Variable creation for use only within the Path expression (including on-the-fly Maps and Arrays), though YAML Path does permit on-the-fly edits to the underlying document by specifying a path to nodes which do not already exist (tool permitting)
