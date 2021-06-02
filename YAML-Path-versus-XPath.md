@@ -4,14 +4,14 @@ To get the obvious out of the way:  XPath and YAML Path operate against exclusiv
 
 On the surface, YAML Path shares much syntax with XPath:
 
-* `/` separates navigation segments ("steps" in XPath), though YAML Path alternatively permits `.` to be used.
+* `/` separates navigation segments ("steps" in XPath), though YAML Path alternatively [permits `.` to be used](https://github.com/wwkimball/yamlpath/wiki/Segments-of-a-YAML-Path#yaml-path-standard).
 * `[]` filters nodes by a predicate expression.
-* `*` selects every node that is an immediate child of the present, though YAML Path permits "skeletons" to employ this character.
+* `*` selects every node that is an immediate child of the present, though YAML Path permits ["skeletons" to employ this character](https://github.com/wwkimball/yamlpath/wiki/Wildcard-Segments).
 
 There are some notable differences:
 
 * XPath uses `|` to indicate a union of two paths.  YAML Path uses `(PATH)+(PATH)` for the same.
-* XPath uses a double forward-slash (`//`) to recursively evaluate every descendent node.  YAML Path uses a double-star (`**`) for the same.
+* XPath uses a double forward-slash (`//`) to recursively evaluate every descendant node.  YAML Path uses a double-star (`**`) for the same.
 * XPath permits relative paths by omitting the leading `/`.  YAML Path permits relative paths only through the use of `()` pairs wherein the first character of a forward-path delimited YAML Path must still be a `/`; though the sub-path's "root" will be the context of the preceding outer path, making the sub-path relative.
 * XPath stipulates that the first element of any list be indexed as `1`.  YAML Path uses `0` for the same.
 * XPath uses `()` to select elements from Arrays.  YAML Path uses `[]` (explicit) or a bare integer (implicit) as a path segment for the same.
