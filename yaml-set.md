@@ -15,19 +15,19 @@ When the `--help` (`-h`) flag is passed into `yaml-set`, it produces this output
 
 ```text
 usage: yaml-set [-h] [-V] -g YAML_PATH
-                [-a VALUE | -A ANCHOR | -f FILE | -i | -R LENGTH | -N | -D]
-                [-F {bare,boolean,default,dquote,float,folded,int,literal,squote}]
+                [-a VALUE | -A ANCHOR | -K ANCHOR | -f FILE | -i | -R LENGTH | -N | -D]
+                [-F {bare,boolean,date,default,dquote,float,folded,int,literal,squote,timestamp}]
                 [-c CHECK] [-s YAML_PATH] [-m] [-b]
-                [-t ['.', '/', 'auto', 'dot', 'fslash']] [-M CHARS] [-H ANCHOR]
-                [-T TAG] [-e] [-x EYAML] [-r PRIVATEKEY] [-u PUBLICKEY] [-S]
-                [-d | -v | -q]
+                [-t ['.', '/', 'auto', 'dot', 'fslash']] [-M CHARS]
+                [-H ANCHOR] [-T TAG] [-e] [-x EYAML] [-r PRIVATEKEY]
+                [-u PUBLICKEY] [-S] [-d | -v | -q]
                 [YAML_FILE]
 
 Changes one or more Scalar values in a YAML/JSON/Compatible document at a
 specified YAML Path. Matched values can be checked before they are replaced to
 mitigate accidental change. When matching singular results, the value can be
-archived to another key before it is replaced. Further, EYAML can be employed to
-encrypt the new values and/or decrypt an old value before checking it.
+archived to another key before it is replaced. Further, EYAML can be employed
+to encrypt the new values and/or decrypt an old value before checking it.
 
 positional arguments:
   YAML_FILE             the YAML file to update; omit or use - to read from
@@ -36,7 +36,7 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -V, --version         show program's version number and exit
-  -F {bare,boolean,default,dquote,float,folded,int,literal,squote}, --format {bare,boolean,default,dquote,float,folded,int,literal,squote}
+  -F {bare,boolean,date,default,dquote,float,folded,int,literal,squote,timestamp}, --format {bare,boolean,date,default,dquote,float,folded,int,literal,squote,timestamp}
                         override automatic formatting of the new value
   -c CHECK, --check CHECK
                         check the value before replacing it
@@ -48,20 +48,21 @@ optional arguments:
   -b, --backup          save a backup YAML_FILE with an extra .bak file-
                         extension
   -t ['.', '/', 'auto', 'dot', 'fslash'], --pathsep ['.', '/', 'auto', 'dot', 'fslash']
-                        indicate which YAML Path seperator to use when rendering
-                        results; default=dot
+                        indicate which YAML Path seperator to use when
+                        rendering results; default=dot
   -M CHARS, --random-from CHARS
                         characters from which to build a value for --random;
-                        default=all upper- and lower-case letters and all digits
+                        default=all upper- and lower-case letters and all
+                        digits
   -H ANCHOR, --anchor ANCHOR
-                        when --aliasof|-A points to a value which is not already
-                        Anchored, a new Anchor with this name is created;
-                        renames an existing Anchor if already set
+                        when --aliasof|-A points to a value which is not
+                        already Anchored, a new Anchor with this name is
+                        created; renames an existing Anchor if already set
   -T TAG, --tag TAG     assign a custom YAML (data-type) tag to the changed
-                        nodes; can be used without other input options to assign
-                        or change a tag
-  -S, --nostdin         Do not implicitly read from STDIN, even when there is no
-                        YAML_FILE with a non-TTY session
+                        nodes; can be used without other input options to
+                        assign or change a tag
+  -S, --nostdin         Do not implicitly read from STDIN, even when there is
+                        no YAML_FILE with a non-TTY session
   -d, --debug           output debugging details
   -v, --verbose         increase output verbosity
   -q, --quiet           suppress all output except errors
@@ -72,10 +73,17 @@ required settings:
 
 input options:
   -a VALUE, --value VALUE
-                        set the new value from the command-line instead of STDIN
+                        set the new value from the command-line instead of
+                        STDIN
   -A ANCHOR, --aliasof ANCHOR
-                        set the value as a YAML Alias of an existing Anchor, by
-                        name (merely copies the target value for non-YAML files)
+                        set the value as a YAML Alias of an existing scalar
+                        value Anchor by its source ANCHOR YAML Path (merely
+                        copies the target value for non-YAML files)
+  -K ANCHOR, --mergekey ANCHOR
+                        assign a YAML Merge Key to target Hash(es) by the
+                        source Hash's ANCHOR YAML Path (merely copies unique
+                        key-value pairs from the source Hash into the target
+                        Hash for non-YAML files)
   -f FILE, --file FILE  read the new value from file (discarding any trailing
                         new-lines)
   -i, --stdin           accept the new value from STDIN (best for sensitive
@@ -87,9 +95,9 @@ input options:
                         --mustexist|-m
 
 EYAML options:
-  Left unset, the EYAML keys will default to your system or user defaults. You
-  do not need to supply a private key unless you enable --check and the old
-  value is encrypted.
+  Left unset, the EYAML keys will default to your system or user defaults.
+  You do not need to supply a private key unless you enable --check and the
+  old value is encrypted.
 
   -e, --eyamlcrypt      encrypt the new value using EYAML
   -x EYAML, --eyaml EYAML
