@@ -54,7 +54,7 @@ But what if the user needed only the very first result?  While there are means t
 
 # Collector Math
 
-Certainly more interesting than merely converting multi-result output into single List results, Collectors can also be combined using simple Set math.  `+` performs a union.  `-` calculates the difference.  For the next several illustrations, this contrived automation sample data will be used:
+Certainly more interesting than merely converting multi-result output into single List results, Collectors can also be combined using simple Set math.  `+` performs a union.  `-` calculates the difference.  As of version 3.7.0, `&` calculates the intersection.  For the next several illustrations, this contrived automation sample data will be used:
 
 ```yaml
 standard:
