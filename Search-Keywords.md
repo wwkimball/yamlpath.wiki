@@ -19,11 +19,13 @@ Some keywords support inversion, where nodes _not_ matching the search are match
 
 The available Search Keywords include:
 
+* [`distinct([NAME])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-distinct):  [New in version 3.7.0] Match exactly one of every value within collections, discarding duplicates; i.e.:  [1, 2, 2, 3] has distinct values, [1, 2, 3].  This cannot be inverted.
 * [`has_child(NAME)`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-has_child):  Match nodes having a named, immediate child.  This can be inverted.
 * [`max([NAME])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-max): Match nodes having the highest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
 * [`min([NAME])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-min): Match nodes having the lowest value in the named child field.  More than one node will be returned when they each have the same value.  This can be inverted.
 * [`name()`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-name): Match only the name of the present key, discarding any child nodes.  This cannot be inverted.
 * [`parent([STEPS])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-parent):  Step up to the present node's immediate parent, or take multiple STEPS.  This cannot be inverted.
+* [`unique([NAME])`](https://github.com/wwkimball/yamlpath/wiki/Search-Keyword:-unique):  [New in version 3.7.0] Match only values which have no duplicates within collections; i.e.:  [1, 2, 2, 3] has unique values, [1, 3].  This can be inverted.
 
 If you'd like to see more search keyword capabilities added to YAML Path, please open a Feature Request Issue with the full description of the capability you seek.  Note however that where YAML Path already supports the described capability through other means, such a request _may_ be rejected after discussing this preceding capability unless it is agreed that the other means is onerous.
 
