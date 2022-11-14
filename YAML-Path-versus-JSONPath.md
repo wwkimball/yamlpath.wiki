@@ -45,7 +45,7 @@ YAML Path is more comprehensive in its addressing capabilities than is JSONPath,
  `()`                            | N/A                | `()` (Collectors)                                               | Grouping
  `\|`                            | `[,]`              | `()+()` (Collector Math)                                        | Union operator
  `except`                        | N/A                | `()-()` (Collector Math)                                        | Difference (subtraction) operator
- `intersect`                     | N/A                | N/A                                                             | Intersection operator
+ `intersect`                     | N/A                | `()&()` (Collector Math)                                        | Intersection operator
  N/A                             | `[start:end:step]` | `[start:end]`                                                   | Array slice operator
  `[]`                            | `?()`              | `[]` (Search Expressions)                                       | Filter (script) expression
  N/A                             | `()`               | N/A                                                             | Script expression, using the underlying script engine
