@@ -2,7 +2,7 @@
    1. [Syntax](#syntax)
    1. [Sample Data](#sample-data)
 1. [Get Only Distinct Values](#get-only-distinct-values)
-1. [Contrasted With `[unique(NAME)]`](#contrasted-with--unique-name)
+1. [Contrasted With `[unique(NAME)]`](#contrasted-with-uniquename)
 
 ## Introduction
 
